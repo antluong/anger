@@ -1,8 +1,7 @@
 /* COLOR PALETTE */
 
 :root {
-    --bg-color-1: #101010;
-    --bg-color-2: #191919;
+    --bg-color-1: #000000;
     --font: #F2E8DE;
     --accent-1: #E10600;
     --accent-2: #690B13;
@@ -23,13 +22,12 @@
     padding: 0;
 }
 
-img {
-    max-width: 100%;
-    height: auto;
-}
-
 html {
     font-size: 100%;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 
@@ -38,447 +36,178 @@ html {
 body {
     background-color: var(--bg-color-1);
     color: var(--font);
-    font-family: "Noto Serif Display", Georgia, serif;
-    font-size: 1.5rem;
+
+    font-family: "Courier New", monospace;
+    font-size: 1rem;
     line-height: 1.8;
-
-    min-height: 100vh;
-    overflow-x: hidden;
-}
-
-button {
-    background-color: transparent;
-    border: none;
-    cursor: pointer;
 }
 
 
-/* ~~~~~~~~~~~~~~~~~~~~~ MAIN PAGE ~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* ~~~~~~~~~~~~~~~~~~~~~ PROLOGUE ~~~~~~~~~~~~~~~~~~~~~~~~ */
 
-/* ~~~~~~~~~~~~~~~~~~~~~ MAIN PAGE ~~~~~~~~~~~~~~~~~~~~~~~~ */
-
-.p1 {
-    position: relative;
+.prologue {
     width: 100%;
     min-height: 100vh;
     min-height: 100dvh;
 
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
 
-    background-color: var(--bg-color-1);
-
-    overflow: hidden;
-    isolation: isolate;
+    padding: 3rem 2rem;
 }
 
 
-/* Animated background */
+/* DIARY TEXT */
 
-/* Slow background movement */
-
-@keyframes background-breathing {
-
-    0%, 100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.06) translate(1%, -1%);
-    }
-
-}
-
-.p1::before {
-    content: "";
-    position: absolute;
-    inset: -5%;
-
-    background-image: url("photos/background.png");
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
-
-    z-index: -2;
-    pointer-events: none;
-
-    animation: background-breathing 12s ease-in-out infinite;
-}
-
-/* TITLE SECTION */
-
-.title {
-    position: relative;
-    top: 2rem;
-    left: 0;
-
+.diary {
     width: 100%;
-    padding: 1rem 2rem;
-    margin-bottom: 2rem;
-
-    text-align: center;
-    z-index: 5;
-    pointer-events: none;
+    max-width: 65rem;
+    text-align: left;
 }
 
-.title h1 {
-    font-size: clamp(1.5rem, 4vw, 3rem);
-    font-weight: 400;
-    letter-spacing: 0.2rem;
+#typing-text {
+    font-size: 1.8rem;
+    line-height: 2;
 
-     color: var(--font);
-    text-shadow: 2px 2px 15px var(--accent-2);
-
-    animation:
-        title-appear 3s ease both,
-        emotional-pulse 4s 3s ease-in-out infinite;
-
-    transition: color 1s ease;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
 }
 
 
-/* ~~~~~~~~~~~~~~~~~~~~~ EYE SECTION ~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* TYPEWRITER CURSOR */
 
-.scene {
-    position: relative;
-
-    width: 100%;
-   
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    overflow: hidden;
-}
-
-
-/* Clickable image */
-
-.eye-button {
-    position: relative;
-
-    display: block;
-    width: 80%;
-    max-width: 90rem;
-
-    background-color: transparent;
-    border: none;
-
-    transform-origin: 72% 36%;
-    transition: transform 0.8s ease;
-}
-
-
-/* Blend the image into the background */
-
-#child-eye {
-    display: block;
-
-    width: 100%;
-    height: auto;
-    max-height: 85vh;
-
-    object-fit: contain;
-
-    mask-image:
-        linear-gradient(
-            to right,
-            transparent 0%,
-            black 20%,
-            black 78%,
-            transparent 100%
-        ),
-        linear-gradient(
-            to bottom,
-            transparent 0%,
-            black 25%,
-            black 75%,
-            transparent 100%
-        );
-
-    mask-composite: intersect;
-}
-
-/* Hover effect */
-
-.eye-button:hover {
-    transform: scale(1.03);
-}
-
-
-/* Keyboard accessibility */
-
-.eye-button:focus-visible {
-    outline: 2px solid var(--accent-1);
-    outline-offset: 5px;
-}
-
-
-/* ~~~~~~~~~~~~~~~~~~~~~ ANIMATIONS ~~~~~~~~~~~~~~~~~~~~~~~~ */
-
-
-/* Zoom into the pupil */
-
-#eye-scene.entering .eye-button {
-    animation: zoom-in 5s ease-in-out forwards;
-}
-
-@keyframes zoom-in {
-
-    0% {
-        transform: scale(1);
-        opacity: 1;
-    }
-
-    70% {
-        opacity: 1;
-    }
-
-    100% {
-        transform: scale(4);
-        opacity: 0;
-    }
-
-}
-
-
-/* Background follows the eye */
-
-.p1:has(#eye-scene.entering)::before {
-    animation: background-zoom 5s ease-in-out forwards;
-}
-
-@keyframes background-zoom {
-
-    from {
-        transform: scale(1.06);
-        opacity: 1;
-    }
-
-    to {
-        transform: scale(1.8);
-        opacity: 0;
-    }
-
-}
-
-
-/* Remove clipping during the zoom */
-
-#eye-scene.entering {
-    overflow: visible;
-}
-
-
-/* Title disappears during the transition */
-
-.p1:has(#eye-scene.entering) .title {
-    opacity: 0;
-    transition: opacity 2s ease;
-}
-
-/* ~~~~~~~~~~~~~~~~~~~~~ MOVING RED THREADS ~~~~~~~~~~~~~~~~~~~~~~~~ */
-
-.moving-threads {
-    position: absolute;
-    inset: -5%;
-
-    width: 110%;
-    height: 110%;
-
-    pointer-events: none;
-    z-index: 2;
-}
-
-.thread {
-    fill: none;
-    stroke: var(--accent-1);
-    stroke-width: 3;
-    stroke-linecap: round;
-    opacity: 0.4;
-
-    transform-origin: center;
-    filter: drop-shadow(0 0 4px var(--accent-2));
-}
-
-.thread-1 {
-    stroke-width: 4;
-    animation: thread-movement 8s ease-in-out infinite;
-}
-
-.thread-2 {
-    stroke-width: 5;
-    animation: thread-movement 10s ease-in-out infinite reverse;
-
-}
-
-.thread-3 {
-    stroke-width: 2.5;
-    opacity: 0.6;
-    animation: thread-movement 12s ease-in-out infinite;
-}
-
-.thread-4 {
-    stroke-width: 3.5;
-    stroke: var(--accent-2);
-    animation: thread-movement 14s ease-in-out infinite reverse;
-}
-
-
-
-
-/* Slow thread movement */
-
-@keyframes thread-movement {
-
-    0%, 100% {
-        transform: translate(0, 0) rotate(0deg);
-    }
-
-    50% {
-        transform: translate(30px, -60px) rotate(5deg);
-    }
-
-}
-
-
-/* Threads disappear into the memory */
-
-.p1:has(#eye-scene.entering) .moving-threads {
-    opacity: 0;
-    transition: opacity 5s ease;
-}
-
-/* ~~~~~~~~~~~~~~~~~~~~~ TITLE ANIMATION ~~~~~~~~~~~~~~~~~~~~~~~~ */
-
-
-/* The title slowly emerges from darkness */
-
-@keyframes title-appear {
-
-    from {
-        opacity: 0;
-        letter-spacing: 0.4rem;
-        filter: blur(8px);
-    }
-
-    to {
-        opacity: 1;
-        letter-spacing: 0.2rem;
-        filter: blur(0);
-    }
-
-}
-
-
-/* Emotional heartbeat */
-
-@keyframes emotional-pulse {
-
-    0%, 100% {
-        text-shadow: 2px 2px 5px var(--accent-2);
-        transform: translateX(0);
-    }
-
-    45% {
-        text-shadow:
-            2px 2px 10px var(--accent-1),
-            0 0 25px var(--accent-2);
-    }
-
-    47% {
-        transform: translateX(-1px);
-    }
-
-    49% {
-        transform: translateX(1px);
-    }
-
-    51% {
-        transform: translateX(0);
-    }
-
-}
-
-
-/* Change title color when hovering over the eye */
-
-.p1:has(.eye-button:hover) .title h1 {
+#typing-text.typing::after {
+    content: "|";
     color: var(--accent-1);
+
+    animation: cursor-blink 1s step-end infinite;
+}
+
+@keyframes cursor-blink {
+
+    50% {
+        opacity: 0;
+    }
+
+}
+
+
+/* ENTER BUTTON */
+
+#enter-button {
+    display: block;
+
+    margin-top: 3rem;
+
+    color: var(--accent-3);
+    font-size: 1.8rem;
+    text-align: right;
+    text-decoration: none;
+
+    animation: fade-in 3s ease;
+    transition: color 0.5s ease;
+}
+
+#enter-button:hover {
+    color: var(--accent-1);
+}
+
+
+/* FADE IN */
+
+@keyframes fade-in {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
 }
 
 
 /* ~~~~~~~~~~~~~~~~~~~~~ RESPONSIVE DESIGN ~~~~~~~~~~~~~~~~~~~~~~~~ */
 
+/* ~~~~~~~~~~~~~~~~~~~~~ RESPONSIVE DESIGN ~~~~~~~~~~~~~~~~~~~~~~~~ */
 
-/* Tablet and small laptop */
+
+/* TABLET AND SMALL LAPTOP */
 
 @media (max-width: 1146px) {
 
-    .eye-button {
-        width: 95%;
+    .diary {
+        max-width: 85%;
     }
 
-    .title h1 {
-        font-size: 2.5rem;
+    #typing-text {
+        font-size: 1.5rem;
+        line-height: 1.8;
     }
 
-}
-
-
-/* Mobile */
-
-@media (max-width: 750px) {
-
-    .title {
-    
-        padding: 1rem;
-        margin-bottom: 0.5rem;
-    }
-
-    .title h1 {
-        font-size: 1.8rem;
-        letter-spacing: 0.1rem;
-    }
-
-    .eye-button {
-        width: 100%;
-    }
-
-    #child-eye {
-        max-height: 75vh;
-    }
-
-}
-
-
-/* Small mobile */
-
-@media (max-width: 480px) {
-
-    .title h1 {
+    #enter-button {
         font-size: 1.5rem;
     }
 
-    #child-eye {
-        max-height: 70vh;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+
+    .prologue {
+        padding: 3rem 1.5rem;
+    }
+
+    .diary {
+        max-width: 100%;
+    }
+
+    #typing-text {
+        font-size: 1.15rem;
+        line-height: 1.8;
+    }
+
+    #enter-button {
+        font-size: 1.2rem;
+        margin-top: 2rem;
     }
 
 }
 
 
-/* REDUCED MOTION */
+/* SMALL MOBILE */
 
-@media (prefers-reduced-motion: reduce) {
+@media (max-width: 480px) {
 
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
+    .prologue {
+        padding: 2rem 1.5rem;
     }
 
+    #typing-text {
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+    #enter-button {
+        font-size: 1.1rem;
+    }
+
+}
+
+/* PAGE TRANSITION */
+
+body {
+    transition: opacity 2s ease-in-out;
+}
+
+body.leaving {
+    opacity: 0;
+}
+
+#enter-button {
+    cursor: pointer;
 }

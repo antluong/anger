@@ -4,73 +4,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>What Hurt You, Hurt Me</title>
+
     <link rel="stylesheet" href="style.css">
     <script src="main.js" defer></script>
 </head>
 
 <body>
 
-    <main class="p1" id="p1">
+    <main class="prologue">
 
-      <!-- Moving red threads -->
+        <!-- Diary text -->
 
-<svg class="moving-threads"
-    viewBox="0 0 1440 900"
-    preserveAspectRatio="none"
-    aria-hidden="true">
+        <div class="diary">
 
-  <path class="thread thread-1"
-    d="M-100 850 C350 500, 800 200, 1540 50">
-</path>
+            <p id="typing-text">
+                
+            </p>
 
- <path class="thread thread-2"
-    d="M-100 880 C350 1030, 800 580, 1540 830">
-</path>
+            <a href="pages/page1/index.html" id="enter-button" hidden>
+                Where did it all begin?
+            </a>
 
-    <path class="thread thread-3"
-        d="M100 -50 C-100 300, 500 600, 200 950">
-    </path>
-
-    <path class="thread thread-4"
-        d="M1300 -50 C1000 300, 1600 600, 1200 950">
-    </path>
-    <path class="thread thread-5"
-    d="M-100 50 C350 200, 950 700, 1540 850">
-</path>
-
-  <path class="thread thread-6"
-    d="M-100 200 C350 50, 800 500, 1540 250">
-</path>
-
-</svg>
-
-
-        <!-- Project title -->
-        <div class="title">
-            <h1>What Hurt You, Hurt Me</h1>
         </div>
+        <!-- Typewriter sound -->
 
-        <!-- The eye -->
-        <section id="eye-scene" class="scene">
+<audio id="typing-sound" preload="auto">
+    <source src="audio/typing-synced.mp3" type="audio/mpeg">
+</audio>
 
-            <button id="eye-button" class="eye-button" type="button">
+<!-- BACKGROUND MUSIC -->
 
-                <img id="child-eye"
-                    src="photos/an-eye.png"
-                    alt="A child's eye">
-
-            </button>
-
-        </section>
-        
-
-        <!-- Background music -->
-        <audio id="background-audio" loop preload="auto">
-            <source src="audio/main-page.mp3" type="audio/mpeg">
-        </audio>
-
-      
+<audio id="background-music" loop preload="auto">
+    <source src="audio/typing-bg.mp3" type="audio/mpeg">
+</audio>
 
     </main>
 
