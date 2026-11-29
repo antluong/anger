@@ -3,22 +3,14 @@
 const typingText = document.getElementById("typing-text");
 const enterButton = document.getElementById("enter-button");
 const typingSound = document.getElementById("typing-sound");
+const backgroundMusic = document.getElementById("background-music");
+const startPrompt = document.getElementById("start-prompt");
+
+
+/* AUDIO SETTINGS */
 
 typingSound.volume = 0.2;
-
-const backgroundMusic = document.getElementById("background-music");
-
 backgroundMusic.volume = 0.08;
-
-backgroundMusic.play().catch(() => {
-
-    document.addEventListener("click", function () {
-
-        backgroundMusic.play().catch(() => {});
-
-    }, { once: true });
-
-});
 
 
 /* DIARY CONTENT */
@@ -49,6 +41,10 @@ const lineDelay = 800;
 const startDelay = 1500;
 
 let index = 0;
+let started = false;
+let starting = false;
+let finished = false;
+let leaving = false;
 
 typingText.textContent = "";
 
@@ -61,12 +57,7 @@ let currentTime = startDelay;
 
 for (const character of message) {
 
-    // Save the exact time of each character
-
     timeline.push(currentTime);
-
-
-    // Calculate the next character's time
 
     if (character === ".") {
 
@@ -89,6 +80,10 @@ for (const character of message) {
 
 function finishTyping() {
 
+    if (finished) return;
+
+    finished = true;
+
     typingText.textContent = message;
 
     typingText.classList.remove("typing");
@@ -106,12 +101,9 @@ function finishTyping() {
 
 function syncTyping() {
 
-    // Get the actual audio playback time
+    if (finished) return;
 
     const audioTime = typingSound.currentTime * 1000;
-
-
-    // Reveal characters according to the timeline
 
     while (
         index < message.length &&
@@ -123,9 +115,6 @@ function syncTyping() {
         index++;
 
     }
-
-
-    // Continue checking the audio time
 
     if (index < message.length) {
 
@@ -140,6 +129,21 @@ function syncTyping() {
 }
 
 
+/* FINISH IF AUDIO ENDS EARLY */
+
+typingSound.addEventListener("ended", finishTyping);
+
+typingSound.addEventListener("error", function () {
+
+    if (started) {
+
+        finishTyping();
+
+    }
+
+});
+
+
 /* SILENT MODE */
 
 function silentTyping() {
@@ -147,6 +151,8 @@ function silentTyping() {
     const beginning = performance.now();
 
     function update() {
+
+        if (finished) return;
 
         const elapsed = performance.now() - beginning;
 
@@ -180,8 +186,87 @@ function silentTyping() {
 
 /* START EXPERIENCE */
 
-typingText.classList.add("typing");
+async function startExperience(fromClick = false) {
 
+    if (started || starting) return;
+
+    starting = true;
+
+    startPrompt.hidden = true;
+
+    // Reset both audio files
+
+    typingSound.currentTime = 0;
+    backgroundMusic.currentTime = 0;
+
+
+    // Attempt to play both sounds together
+
+    const results = await Promise.allSettled([
+
+        typingSound.play(),
+
+        backgroundMusic.play()
+
+    ]);
+
+    starting = false;
+
+
+    // If typing sound plays successfully
+
+    if (results[0].status === "fulfilled") {
+
+        started = true;
+
+        typingText.classList.add("typing");
+
+        requestAnimationFrame(syncTyping);
+
+    } else {
+
+        // Stop background music if typing fails
+
+        backgroundMusic.pause();
+
+        if (
+            !fromClick &&
+            results[0].reason?.name === "NotAllowedError"
+        ) {
+
+            // Autoplay blocked — show prompt
+
+            startPrompt.hidden = false;
+
+        } else {
+
+            // Audio unavailable — continue silently
+
+            console.warn("Typing audio failed:", results[0].reason);
+
+            started = true;
+
+            typingText.classList.add("typing");
+
+            silentTyping();
+
+        }
+
+    }
+
+}
+
+
+/* START AFTER USER INTERACTION */
+
+startPrompt.addEventListener("click", function () {
+
+    startExperience(true);
+
+});
+
+
+/* AUTOMATIC START */
 
 if (
     window.matchMedia(
@@ -191,27 +276,14 @@ if (
 
     typingText.textContent = message;
 
-    typingText.classList.remove("typing");
-
     enterButton.hidden = false;
 
 } else {
 
-    typingSound.play().then(function () {
-
-        // Start synchronized typing
-
-        requestAnimationFrame(syncTyping);
-
-    }).catch(function () {
-
-        // Continue silently if autoplay is blocked
-
-        silentTyping();
-
-    });
+    startExperience();
 
 }
+
 
 /* TRANSITION TO PAGE 1 */
 
@@ -219,16 +291,40 @@ enterButton.addEventListener("click", function (event) {
 
     event.preventDefault();
 
+    if (leaving) return;
+
+    leaving = true;
+
+
+    // Respect reduced motion
+
+    if (
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches
+    ) {
+
+        window.location.href = enterButton.href;
+
+        return;
+
+    }
+
+
     // Fade out the screen
 
     document.body.classList.add("leaving");
 
-    // Gradually fade out background music
+
+    // Fade out background music
 
     const fadeAudio = setInterval(function () {
 
         backgroundMusic.volume = Math.max(
-            0, backgroundMusic.volume - 0.005
+
+            0,
+            backgroundMusic.volume - 0.005
+
         );
 
         if (backgroundMusic.volume === 0) {
@@ -242,9 +338,14 @@ enterButton.addEventListener("click", function (event) {
     }, 100);
 
 
-    // Move to Page 1 after 2 seconds
+    // Move to Page 1
 
     setTimeout(function () {
+
+        clearInterval(fadeAudio);
+
+        typingSound.pause();
+        backgroundMusic.pause();
 
         window.location.href = enterButton.href;
 
