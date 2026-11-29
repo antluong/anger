@@ -55,6 +55,8 @@ button {
 
 /* ~~~~~~~~~~~~~~~~~~~~~ MAIN PAGE ~~~~~~~~~~~~~~~~~~~~~~~~ */
 
+/* ~~~~~~~~~~~~~~~~~~~~~ MAIN PAGE ~~~~~~~~~~~~~~~~~~~~~~~~ */
+
 .p1 {
     position: relative;
     width: 100%;
@@ -66,14 +68,44 @@ button {
     justify-content: center;
     align-items: center;
 
+    background-color: var(--bg-color-1);
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+
+/* Animated background */
+
+/* Slow background movement */
+
+@keyframes background-breathing {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.06) translate(1%, -1%);
+    }
+
+}
+
+.p1::before {
+    content: "";
+    position: absolute;
+    inset: -5%;
+
     background-image: url("photos/background.png");
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
 
-    overflow: hidden;
-}
+    z-index: -2;
+    pointer-events: none;
 
+    animation: background-breathing 12s ease-in-out infinite;
+}
 
 /* TITLE SECTION */
 
@@ -151,45 +183,24 @@ button {
 
     object-fit: contain;
 
-    /* Smooth all four edges */
-
     mask-image:
         linear-gradient(
             to right,
             transparent 0%,
-            black 15%,
-            black 70%,
+            black 20%,
+            black 78%,
             transparent 100%
         ),
         linear-gradient(
             to bottom,
             transparent 0%,
-            black 15%,
+            black 25%,
             black 75%,
             transparent 100%
         );
 
     mask-composite: intersect;
-
-    -webkit-mask-image:
-        linear-gradient(
-            to right,
-            transparent 0%,
-            black 15%,
-            black 80%,
-            transparent 100%
-        ),
-        linear-gradient(
-            to bottom,
-            transparent 0%,
-            black 15%,
-            black 85%,
-            transparent 100%
-        );
-
-    -webkit-mask-composite: source-in;
 }
-
 
 /* Hover effect */
 
@@ -222,7 +233,7 @@ button {
         opacity: 1;
     }
 
-    80% {
+    70% {
         opacity: 1;
     }
 
@@ -231,6 +242,114 @@ button {
         opacity: 0;
     }
 
+}
+
+
+/* Background follows the eye */
+
+.p1:has(#eye-scene.entering)::before {
+    animation: background-zoom 5s ease-in-out forwards;
+}
+
+@keyframes background-zoom {
+
+    from {
+        transform: scale(1.06);
+        opacity: 1;
+    }
+
+    to {
+        transform: scale(1.8);
+        opacity: 0;
+    }
+
+}
+
+
+/* Remove clipping during the zoom */
+
+#eye-scene.entering {
+    overflow: visible;
+}
+
+
+/* Title disappears during the transition */
+
+.p1:has(#eye-scene.entering) .title {
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+/* ~~~~~~~~~~~~~~~~~~~~~ MOVING RED THREADS ~~~~~~~~~~~~~~~~~~~~~~~~ */
+
+.moving-threads {
+    position: absolute;
+    inset: -5%;
+
+    width: 110%;
+    height: 110%;
+
+    pointer-events: none;
+    z-index: 2;
+}
+
+.thread {
+    fill: none;
+    stroke: var(--accent-1);
+    stroke-width: 3;
+    stroke-linecap: round;
+    opacity: 0.4;
+
+    transform-origin: center;
+    filter: drop-shadow(0 0 4px var(--accent-2));
+}
+
+.thread-1 {
+    stroke-width: 4;
+    animation: thread-movement 8s ease-in-out infinite;
+}
+
+.thread-2 {
+    stroke-width: 5;
+    animation: thread-movement 10s ease-in-out infinite reverse;
+
+}
+
+.thread-3 {
+    stroke-width: 2.5;
+    opacity: 0.6;
+    animation: thread-movement 12s ease-in-out infinite;
+}
+
+.thread-4 {
+    stroke-width: 3.5;
+    stroke: var(--accent-2);
+    animation: thread-movement 14s ease-in-out infinite reverse;
+}
+
+
+
+
+/* Slow thread movement */
+
+@keyframes thread-movement {
+
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate(30px, -60px) rotate(5deg);
+    }
+
+}
+
+
+/* Threads disappear into the memory */
+
+.p1:has(#eye-scene.entering) .moving-threads {
+    opacity: 0;
+    transition: opacity 5s ease;
 }
 
 /* ~~~~~~~~~~~~~~~~~~~~~ TITLE ANIMATION ~~~~~~~~~~~~~~~~~~~~~~~~ */

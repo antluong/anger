@@ -9,6 +9,20 @@ const backgroundAudio = document.getElementById("background-audio");
 
 backgroundAudio.volume = 0.25;
 
+// Try to play music when the page opens
+
+backgroundAudio.play().catch(function () {
+
+    // Play music after the first user interaction
+
+    document.addEventListener("click", function () {
+
+        backgroundAudio.play().catch(console.error);
+
+    }, { once: true });
+
+});
+
 
 /* CLICK THE EYE */
 
