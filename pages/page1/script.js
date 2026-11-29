@@ -47,7 +47,7 @@ eyeButton.addEventListener("click", function () {
     // Move to the next page
     setTimeout(function () {
 
-        window.location.href = "pages/page2/index.html";
+        window.location.href = "../page2/index.html";
 
     }, reducedMotion ? 0 : 5000);
 
