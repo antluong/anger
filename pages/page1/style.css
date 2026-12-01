@@ -55,7 +55,6 @@ button {
 
 /* ~~~~~~~~~~~~~~~~~~~~~ MAIN PAGE ~~~~~~~~~~~~~~~~~~~~~~~~ */
 
-/* ~~~~~~~~~~~~~~~~~~~~~ MAIN PAGE ~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 .p1 {
     position: relative;
@@ -75,7 +74,6 @@ button {
 }
 
 
-/* Animated background */
 
 /* Slow background movement */
 
@@ -131,13 +129,30 @@ button {
      color: var(--font);
     text-shadow: 2px 2px 15px var(--accent-2);
 
-    animation:
-        title-appear 3s ease both,
-        emotional-pulse 4s 3s ease-in-out infinite;
+    opacity: 0;
+    filter: blur(5px);
 
-    transition: color 1s ease;
+ 
+     transition:
+        opacity 1.5s ease-in-out,
+        filter 1.5s ease-in-out,
+        color 1s ease;
 }
 
+/* Question appears */
+
+.title h1.visible {
+    opacity: 1;
+    filter: blur(0);
+}
+
+
+/* Question disappears */
+
+.title h1.fade-out {
+    opacity: 0;
+    filter: blur(5px);
+}
 
 /* ~~~~~~~~~~~~~~~~~~~~~ EYE SECTION ~~~~~~~~~~~~~~~~~~~~~~~~ */
 
@@ -237,12 +252,20 @@ button {
         opacity: 1;
     }
 
+
+
+
     70% {
+        transform: scale(6);
         opacity: 1;
     }
-
+      
+     90% {
+        transform: scale(9);
+        opacity: 0.7;
+    }
     100% {
-        transform: scale(4);
+        transform: scale(10);
         opacity: 0;
     }
 
@@ -252,7 +275,7 @@ button {
 /* Background follows the eye */
 
 .p1:has(#eye-scene.entering)::before {
-    animation: background-zoom 5s ease-in-out forwards;
+    animation: background-zoom 6s ease-in-out forwards;
 }
 
 @keyframes background-zoom {
@@ -333,7 +356,6 @@ button {
 
 
 
-
 /* Slow thread movement */
 
 @keyframes thread-movement {
@@ -353,7 +375,7 @@ button {
 
 .p1:has(#eye-scene.entering) .moving-threads {
     opacity: 0;
-    transition: opacity 5s ease;
+    transition: opacity 6s ease;
 }
 
 /* ~~~~~~~~~~~~~~~~~~~~~ TITLE ANIMATION ~~~~~~~~~~~~~~~~~~~~~~~~ */

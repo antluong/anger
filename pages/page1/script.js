@@ -49,6 +49,109 @@ eyeButton.addEventListener("click", function () {
 
         window.location.href = "../page2/index.html";
 
-    }, reducedMotion ? 0 : 5000);
+    }, reducedMotion ? 0 : 6000);
 
 });
+
+/* ~~~~~~~~~~~~~~~~~ ANIMATED QUESTIONS ~~~~~~~~~~~~~~~~~ */
+
+
+/* SELECT QUESTION TEXT */
+
+const questionText = document.getElementById("question-text");
+
+
+/* QUESTION CONTENT */
+
+const questions = [
+
+    "Look closely.",
+    
+    "What lies behind the eye?",
+
+    "Whose pain do you see?",
+
+    
+
+];
+
+
+/* DISPLAY TIME FOR EACH QUESTION */
+
+const questionDuration = [
+
+    3000,
+
+    4000,
+
+    6000
+
+];
+
+
+/* ANIMATION SETTINGS */
+
+let questionIndex = 0;
+
+const fadeDuration = 1500;
+
+
+/* SHOW EACH QUESTION */
+
+function showQuestion() {
+
+    // Stop changing questions when entering the eye
+
+    if (eyeScene.classList.contains("entering")) {
+
+        return;
+
+    }
+
+
+    // Display the current question
+
+    questionText.textContent = questions[questionIndex];
+
+
+    // Fade in
+
+    questionText.classList.remove("fade-out");
+    questionText.classList.add("visible");
+
+
+    // Keep the last question visible
+
+    if (questionIndex === questions.length - 1) {
+
+        return;
+
+    }
+
+
+    // Wait before fading out
+
+    setTimeout(function () {
+
+        questionText.classList.remove("visible");
+        questionText.classList.add("fade-out");
+
+
+        // Wait until the fade-out finishes
+
+        setTimeout(function () {
+
+            questionIndex++;
+
+            showQuestion();
+
+        }, fadeDuration);
+
+    }, questionDuration[questionIndex]);
+
+}
+
+
+/* START QUESTION ANIMATION */
+
+setTimeout(showQuestion, 1000);
