@@ -242,7 +242,7 @@ button {
 /* Zoom into the pupil */
 
 #eye-scene.entering .eye-button {
-    animation: zoom-in 5s ease-in-out forwards;
+    animation: zoom-in 6s ease-in-out forwards;
 }
 
 @keyframes zoom-in {
