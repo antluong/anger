@@ -328,7 +328,29 @@ const shapes = [
     C 925 512, 995 518, 1100 400
     `,
 
-    // 07 — THREAD
+    // 07 — RECOGNIZE
+    // The thread becomes less tangled.
+    // Pain begins to turn into awareness.
+
+    `
+M 0 400
+
+C 100 355, 170 350, 245 390
+C 320 430, 390 425, 460 380
+
+C 530 300, 650 280, 760 315
+C 870 350, 920 400, 885 445
+
+C 845 495, 750 505, 635 475
+C 520 445, 415 385, 335 410
+
+C 265 435, 280 505, 365 550
+C 460 600, 570 605, 670 560
+
+C 765 515, 835 450, 900 445
+C 965 440, 1030 430, 1100 400
+`,
+    // 08 — THREAD
     // dịu hơn, thoáng hơn, chuẩn bị chuyển vàng
 
     `
@@ -1632,13 +1654,13 @@ const memoryDoor =
 const openDoorButton =
     document.getElementById("open-door");
 
-const doorSoundControl =
-    document.getElementById("sound-button");
-
 
 // =========================================
 // AUDIO ELEMENTS
 // =========================================
+
+const backgroundMusic =
+    document.getElementById("background-music");
 
 const ambientAudio =
     document.getElementById("ambient-audio");
@@ -1657,7 +1679,10 @@ const heartbeatAudio =
 // AUDIO SETTINGS
 // =========================================
 
-const AMBIENT_VOLUME = 0.1;
+const MUSIC_VOLUME = 0.16;
+
+
+const AMBIENT_VOLUME = 0.05;
 
 const DOOR_VOLUME = 0.4;
 
@@ -1670,6 +1695,8 @@ const AUDIO_FADE_DURATION = 1500;
 
 // Initial audio volume
 
+backgroundMusic.volume = MUSIC_VOLUME;
+
 ambientAudio.volume = AMBIENT_VOLUME;
 
 doorAudio.volume = DOOR_VOLUME;
@@ -1681,7 +1708,7 @@ heartbeatAudio.volume = 0;
 
 // Audio states
 
-let soundEnabled = true;
+const soundEnabled = true;
 
 let doorOpened = false;
 
@@ -1710,6 +1737,12 @@ function safePlay(audio) {
 
 }
 
+// =========================================
+// BACKGROUND MUSIC — SMOOTH FADE IN
+// =========================================
+
+
+
 
 // Stop all audio
 
@@ -1723,6 +1756,8 @@ function stopAllAudio() {
 
     }
 
+    backgroundMusic.pause();
+
     ambientAudio.pause();
 
     doorAudio.pause();
@@ -1732,7 +1767,6 @@ function stopAllAudio() {
     heartbeatAudio.pause();
 
 }
-
 
 // =========================================
 // SMOOTH AUDIO TRANSITION
@@ -1885,24 +1919,33 @@ function updateJourneyAudio(index) {
 
         case 5:
 
-            argumentTarget = 0.15;
+            argumentTarget = 0.20;
 
-            heartbeatTarget = 0.25;
-
-            break;
-
-
-        // Root of pain
-        // Quiet and reflection.
-
-        case 6:
-
-            argumentTarget = 0;
-
-            heartbeatTarget = 0.04;
+            heartbeatTarget = 0.30;
 
             break;
 
+
+       // Recognizing the pattern
+
+case 6:
+
+    argumentTarget = 0;
+
+    heartbeatTarget = 0.12;
+
+    break;
+
+
+// Root of pain — Before you
+
+case 7:
+
+    argumentTarget = 0;
+
+    heartbeatTarget = 0.04;
+
+    break;
 
         // Between memories
 
@@ -1927,90 +1970,8 @@ function updateJourneyAudio(index) {
 // SOUND ON / OFF
 // =========================================
 
-function updateSoundControl() {
-
-    doorSoundControl.textContent =
-
-        soundEnabled
-
-            ? "Sound: On"
-
-            : "Sound: Off";
 
 
-    doorSoundControl.setAttribute(
-
-        "aria-pressed",
-
-        String(soundEnabled)
-
-    );
-
-}
-
-
-doorSoundControl.addEventListener("click", () => {
-
-    soundEnabled = !soundEnabled;
-
-    updateSoundControl();
-
-
-    // Turn sound OFF
-
-    if (!soundEnabled) {
-
-        stopAllAudio();
-
-        return;
-
-    }
-
-
-    // Turn sound ON
-
-    safePlay(ambientAudio);
-
-
-    // If the door is currently opening,
-    // resume its sound.
-
-    if (doorOpened && !doorFinished) {
-
-        if (!doorAudio.ended) {
-
-            safePlay(doorAudio);
-
-        }
-
-        argumentAudio.volume = 0;
-
-        heartbeatAudio.volume = 0;
-
-        safePlay(argumentAudio);
-
-        safePlay(heartbeatAudio);
-
-    }
-
-
-    // Resume the current memory's audio.
-
-    if (doorFinished) {
-
-        argumentAudio.volume = 0;
-
-        heartbeatAudio.volume = 0;
-
-        safePlay(argumentAudio);
-
-        safePlay(heartbeatAudio);
-
-        updateJourneyAudio(active);
-
-    }
-
-});
 
 
 // =========================================
@@ -2162,11 +2123,28 @@ journey.inert = true;
 // Prepare the red thread.
 
 createThread();
+// =========================================
+// AUTOPLAY BACKGROUND MUSIC
+// =========================================
+
+safePlay(backgroundMusic);
+
+
+// Fallback if the browser blocks autoplay.
+
+document.addEventListener("click", () => {
+
+    if (backgroundMusic.paused) {
+
+        safePlay(backgroundMusic);
+
+    }
+
+}, { once: true });
 
 
 // Set initial audio control.
 
-updateSoundControl();
 
 
 // IMPORTANT:

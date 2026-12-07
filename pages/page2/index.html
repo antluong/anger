@@ -31,25 +31,28 @@
                  CONTINUOUS RED THREAD
                  ============================= -->
 
-            <svg id="threads" viewBox="0 0 7700 800" preserveAspectRatio="none" aria-hidden="true">
+            <svg id="threads" viewBox="0 0 8800 800" preserveAspectRatio="none" aria-hidden="true">
 
                 <defs>
 
                     <!-- Red-to-gold transformation -->
 
-                    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="7700" y2="0">
+                    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="8800" y2="0">
 
-                        <stop offset="0%" stop-color="#E10600" />
+                       <linearGradient id="ink"
+    gradientUnits="userSpaceOnUse"
+    x1="0" y1="0"
+    x2="8800" y2="0">
 
-                        <stop offset="89.7%" stop-color="#E10600" />
+    <stop offset="0%" stop-color="#E10600" />
+    <stop offset="85%" stop-color="#E10600" />
+    <stop offset="89%" stop-color="#690B13" />
+    <stop offset="92%" stop-color="#9C573C" />
+    <stop offset="95%" stop-color="#B88746" />
+    <stop offset="100%" stop-color="#D9B583" />
 
-                        <stop offset="92.1%" stop-color="#690B13" />
+</linearGradient>
 
-                        <stop offset="95%" stop-color="#9C573C" />
-
-                        <stop offset="97.4%" stop-color="#B88746" />
-
-                        <stop offset="100%" stop-color="#D9B583" />
 
                     </linearGradient>
 
@@ -77,7 +80,7 @@
                     <h1>The Red Thread</h1>
 
                     <p>
-                        You learned how anger felt.
+                        You learned how anger felt before you could speak.
                     </p>
 
                 </div>
@@ -199,11 +202,32 @@
 
 
             <!-- =============================
-                 SCENE 07
+     SCENE 07
+     RECOGNIZING THE PATTERN
+     ============================= -->
+
+            <section id="recognize" class="scene" data-scene="6" style="--left: 6600;">
+
+                <img src="photos/regconize.png" alt="A person following a red thread through memories of the past">
+
+                <div class="words">
+
+                    <h2>The pattern</h2>
+
+                    <p>
+                        You begin to notice
+                        the pain is not random.
+                    </p>
+
+                </div>
+
+            </section>
+            <!-- =============================
+                 SCENE 08
                  THE ROOT OF PAIN
                  ============================= -->
 
-            <section id="root" class="scene last" data-scene="6" style="--left: 6600;">
+            <section id="root" class="scene last" data-scene="7" style="--left: 7700;">
 
                 <img src="photos/thread.png"
                     alt="A symbolic red thread connecting a pregnant mother and her unborn child">
@@ -250,35 +274,37 @@
 
     </footer>
 
-<!-- ======================================
+    <!-- ======================================
      OPENING SCENE — DARK HALLWAY
 ======================================= -->
 
-<div id="door-scene">
+    <div id="door-scene">
 
-    <div id="hallway">
+        <div id="hallway">
 
-        <div class="left-wall"></div>
+            <div class="left-wall"></div>
 
-        <div class="right-wall"></div>
+            <div class="right-wall"></div>
 
-        <div class="hallway-floor"></div>
+            <div class="hallway-floor"></div>
 
-        <div id="camera">
+            <div id="camera">
 
-            <div class="doorway">
+                <div class="doorway">
 
-                <div class="room"></div>
+                    <div class="room"></div>
 
-                <div class="room-light"></div>
+                    <div class="room-light"></div>
 
-                <div id="door">
+                    <div id="door">
 
-                    <div class="door-panel panel-top"></div>
+                        <div class="door-panel panel-top"></div>
 
-                    <div class="door-panel panel-bottom"></div>
+                        <div class="door-panel panel-bottom"></div>
 
-                    <div class="door-handle"></div>
+                        <div class="door-handle"></div>
+
+                    </div>
 
                 </div>
 
@@ -286,82 +312,69 @@
 
         </div>
 
+        <div class="hallway-shadow"></div>
+
+        <div class="door-content">
+
+            <p class="door-thought">
+
+                You hear them again...
+
+            </p>
+
+            <button id="open-door" type="button">
+
+                Open the door
+
+            </button>
+
+        </div>
+
     </div>
 
-    <div class="hallway-shadow"></div>
-
-    <div class="door-content">
-
-        <p class="door-thought">
-
-            You hear them again...
-
-        </p>
-
-        <button id="open-door" type="button">
-
-            Open the door
-
-        </button>
-
-    </div>
-
-</div>
 
 
-<!-- ======================================
-     AUDIO CONTROL
-======================================= -->
-
-<div class="audio-control">
-
-    <button id="sound-button"
-        type="button"
-        aria-pressed="true">
-
-        Sound: On
-
-    </button>
-
-</div>
-
-
-<!-- ======================================
+    <!-- ======================================
      AUDIO FILES
 ======================================= -->
 
-<audio id="ambient-audio" preload="auto" loop>
+    <!-- Background music — The Flashback -->
 
-    <source src="audio/ambient.mp3"
-        type="audio/mpeg">
+    <audio id="background-music" preload="auto" autoplay loop>
 
-</audio>
+        <source src="audio/flashback.mp3" type="audio/mpeg">
 
+    </audio>
 
-<audio id="door-audio" preload="auto">
+    <audio id="ambient-audio" preload="auto" loop>
 
-    <source src="audio/door.mp3"
-        type="audio/mpeg">
+        <source src="audio/ambient.mp3" type="audio/mpeg">
 
-</audio>
-
-
-<audio id="argument-audio" preload="auto" loop>
-
-    <source src="audio/argument.mp3"
-        type="audio/mpeg">
-
-</audio>
+    </audio>
 
 
-<audio id="heartbeat-audio" preload="auto" loop>
+    <audio id="door-audio" preload="auto">
 
-    <source src="audio/heartbeat.mp3"
-        type="audio/mpeg">
+        <source src="audio/door.mp3" type="audio/mpeg">
 
-</audio>
+    </audio>
+
+
+    <audio id="argument-audio" preload="auto" loop>
+
+        <source src="audio/argument.mp3" type="audio/mpeg">
+
+    </audio>
+
+
+    <audio id="heartbeat-audio" preload="auto" loop>
+
+        <source src="audio/heartbeat.mp3" type="audio/mpeg">
+
+    </audio>
 
 
 </body>
 
 </html>
+<section id="root" class="scene last" data-scene="7" style="--left: 7700;">

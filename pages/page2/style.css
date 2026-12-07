@@ -229,7 +229,7 @@ a:focus-visible,
 
     position: relative;
 
-    width: 700vw;
+    width: 800vw;
     height: 100%;
 
     background: var(--black);
@@ -295,12 +295,28 @@ a:focus-visible,
 
 }
 
-#root {
+/* Recognizing the pattern */
+
+#recognize {
 
     left: 600vw;
 
 }
 
+#recognize img {
+
+    width: var(--image-size);
+
+}
+
+
+/* The root of pain */
+
+#root {
+
+    left: 700vw;
+
+}
 
 /* =========================================
    08. ORIGINAL ARTWORK
@@ -1269,45 +1285,6 @@ body.door-active footer {
 }
 
 
-/* =========================================
-   MINIMAL SOUND CONTROL
-========================================= */
-
-.audio-control {
-    position: fixed;
-
-    bottom: 20px;
-    right: 25px;
-
-    z-index: 120;
-}
-
-
-#sound-button {
-    background: transparent;
-
-    border: none;
-
-    color: rgba(242, 232, 222, 0.5);
-
-    font-family: Arial, sans-serif;
-
-    font-size: 11px;
-
-    letter-spacing: 1px;
-
-    padding: 10px;
-
-    transition: color 0.5s ease;
-}
-
-
-#sound-button:hover {
-    color: var(--ivory);
-
-    box-shadow: none;
-}
-
 
 /* =========================================
    MOBILE DOOR
@@ -1327,13 +1304,7 @@ body.door-active footer {
         bottom: 14%;
     }
 
-    .audio-control {
-        top: 10px;
-        right: 10px;
-        bottom: auto;
-    }
-
-}
+   }
 
 
 /* =========================================
