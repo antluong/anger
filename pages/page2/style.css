@@ -1,0 +1,1354 @@
+
+/* =========================================
+   WHAT HURT YOU, HURT ME
+   PAGE 2 — THE RED THREAD
+   VERSION 3
+   ========================================= */
+
+
+/* =========================================
+   01. OFFICIAL COLOR PALETTE
+   ========================================= */
+
+:root {
+
+    --black: #100B0C;
+    --red: #E10600;
+    --crimson: #690B13;
+    --ivory: #F2E8DE;
+    --gold: #D9B583;
+
+    /* Main settings */
+
+    --image-size: 58vw;
+    --fade-duration: 2s;
+    --thread-width: 0.8px;
+
+}
+
+
+/* =========================================
+   02. RESET
+   ========================================= */
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+
+html,
+body {
+
+    margin: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background: var(--black);
+    color: var(--ivory);
+
+    font-family: Georgia, serif;
+
+}
+
+
+/* =========================================
+   03. HEADER AND FOOTER
+   ========================================= */
+
+header,
+footer {
+
+    position: fixed;
+
+    left: 0;
+    right: 0;
+
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 12px 4vw;
+
+    font: 11px system-ui;
+
+    letter-spacing: 0.15em;
+
+    opacity: 0.5;
+
+    transition: opacity 0.5s ease;
+
+}
+
+
+/* Header */
+
+header {
+
+    top: 0;
+
+    background: linear-gradient(
+        #100b0cee,
+        transparent
+    );
+
+}
+
+
+/* Footer */
+
+footer {
+
+    bottom: 0;
+
+    gap: 20px;
+
+    background: linear-gradient(
+        transparent,
+        #100b0cee
+    );
+
+}
+
+
+/* Reveal navigation when needed */
+
+header:hover,
+footer:hover,
+header:focus-within,
+footer:focus-within {
+
+    opacity: 1;
+
+}
+
+
+/* =========================================
+   04. BUTTONS AND LINKS
+   ========================================= */
+
+button,
+a {
+
+    color: var(--ivory);
+
+    background: transparent;
+
+    border: 1px solid #9d7774;
+
+    border-radius: 4px;
+
+    padding: 9px 14px;
+
+    cursor: pointer;
+
+    font: inherit;
+
+    text-decoration: none;
+
+    transition:
+        color 0.5s ease,
+        border-color 0.5s ease,
+        box-shadow 0.5s ease;
+
+}
+
+
+button:hover,
+a:hover {
+
+    color: var(--gold);
+
+    border-color: var(--gold);
+
+    box-shadow:
+        0 0 12px #d9b58322;
+
+}
+
+
+/* Keyboard accessibility */
+
+button:focus-visible,
+a:focus-visible,
+#journey:focus-visible {
+
+    outline: 2px solid var(--gold);
+
+    outline-offset: -3px;
+
+}
+
+
+/* =========================================
+   05. HORIZONTAL JOURNEY
+   ========================================= */
+
+#journey {
+
+    position: absolute;
+
+    inset: 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scrollbar-width: none;
+
+    overscroll-behavior-x: contain;
+
+}
+
+
+#journey::-webkit-scrollbar {
+
+    display: none;
+
+}
+
+
+/* =========================================
+   06. PANORAMIC WORLD
+   ========================================= */
+
+/*
+    There are seven memories.
+
+    Each memory occupies 100vw.
+
+    Total width = 700vw.
+*/
+
+#world {
+
+    position: relative;
+
+    width: 700vw;
+    height: 100%;
+
+    background: var(--black);
+
+    isolation: isolate;
+
+}
+
+
+/* =========================================
+   07. MEMORY SCENES
+   ========================================= */
+
+.scene {
+
+    position: absolute;
+
+    top: 0;
+
+    width: 100vw;
+    height: 100%;
+
+    pointer-events: none;
+
+}
+
+
+/* Position each memory */
+
+#parents {
+
+    left: 0;
+
+}
+
+#violence {
+
+    left: 100vw;
+
+}
+
+#friends {
+
+    left: 200vw;
+
+}
+
+#network {
+
+    left: 300vw;
+
+}
+
+#fall {
+
+    left: 400vw;
+
+}
+
+#couple {
+
+    left: 500vw;
+
+}
+
+#root {
+
+    left: 600vw;
+
+}
+
+
+/* =========================================
+   08. ORIGINAL ARTWORK
+   ========================================= */
+
+.scene img {
+
+    position: absolute;
+
+    /* Position near the center */
+
+    left: 50%;
+    top: 46%;
+
+    transform: translate(-50%, -50%);
+
+
+    /* Official image size */
+
+    width: var(--image-size);
+
+    height: auto;
+
+    max-height: 63vh;
+
+    object-fit: contain;
+
+
+    /* Image starts completely hidden */
+
+    opacity: 0;
+
+
+    /* Dark cinematic atmosphere */
+
+    filter: brightness(0.85);
+
+
+    /* Blend image edges into darkness */
+
+    -webkit-mask-image: radial-gradient(
+        ellipse at center,
+        black 55%,
+        transparent 95%
+    );
+
+    mask-image: radial-gradient(
+        ellipse at center,
+        black 55%,
+        transparent 95%
+    );
+
+
+    /* Official fade duration: 2 seconds */
+
+    transition:
+        opacity var(--fade-duration) ease-in-out,
+        filter var(--fade-duration) ease-in-out;
+
+
+    z-index: 1;
+
+    user-select: none;
+
+    pointer-events: none;
+
+}
+
+
+/* =========================================
+   09. REVEAL THE CURRENT MEMORY
+   ========================================= */
+
+/*
+    JavaScript adds the "active" class
+    when the thread reaches a memory.
+
+    Removing "active" makes it fade out.
+*/
+
+.scene.active img {
+
+    opacity: 1;
+
+    filter:
+        brightness(0.95)
+        saturate(0.85);
+
+}
+
+
+/* =========================================
+   10. INDIVIDUAL IMAGE SETTINGS
+   ========================================= */
+
+/*
+    All six main images use 36vw.
+
+    Each image can be adjusted separately
+    without affecting the other images.
+*/
+
+
+/* Parents */
+
+#parents img {
+
+    width: var(--image-size);
+
+}
+
+
+/* Childhood violence */
+
+#violence img {
+
+    width: var(--image-size);
+
+}
+
+
+/* School bullying */
+
+#friends img {
+
+    width: var(--image-size);
+
+}
+
+
+/* Social media */
+
+#network img {
+
+    width: var(--image-size);
+
+}
+
+
+/* Losing yourself */
+
+#fall img {
+
+    width: var(--image-size);
+
+}
+
+
+/* Repeating the cycle */
+
+#couple img {
+
+    width: var(--image-size);
+
+}
+
+
+/* Final memory — The Root of Pain */
+
+#root img {
+
+    width: 23vw;
+
+    max-height: 52vh;
+
+    -webkit-mask-image: radial-gradient(
+        ellipse at center,
+        black 65%,
+        transparent 100%
+    );
+
+    mask-image: radial-gradient(
+        ellipse at center,
+        black 65%,
+        transparent 100%
+    );
+
+}
+
+
+/* =========================================
+   11. STORY TEXT
+   ========================================= */
+
+.words {
+
+    position: absolute;
+
+    bottom: 15%;
+
+    left: 15%;
+    right: 15%;
+
+    z-index: 4;
+
+    text-align: center;
+
+    opacity: 0;
+
+    transition:
+        opacity var(--fade-duration) ease-in-out;
+
+    text-shadow:
+        0 2px 12px black,
+        0 0 20px black;
+
+    pointer-events: none;
+
+}
+
+
+/* Reveal text with the current memory */
+
+.scene.active .words {
+
+    opacity: 1;
+
+}
+
+
+/* Titles */
+
+.words h1,
+.words h2 {
+
+    margin: 0 0 12px;
+
+    font-size: clamp(
+        20px,
+        2vw,
+        32px
+    );
+
+    font-weight: 400;
+
+    letter-spacing: 0.05em;
+
+    line-height: 1.3;
+
+}
+
+
+/* Story sentences */
+
+.words p {
+
+    margin: 0 0 15px;
+
+    font-size: clamp(
+        13px,
+        1.2vw,
+        18px
+    );
+
+    line-height: 1.6;
+
+    color: var(--ivory);
+
+}
+
+
+/* =========================================
+   12. THE FINAL MEMORY
+   ========================================= */
+
+#root .words h2 {
+
+    color: var(--gold);
+
+}
+
+
+/* Continue to Page 3 */
+
+.words a {
+
+    display: inline-block;
+
+    pointer-events: auto;
+
+    margin-top: 10px;
+
+    color: var(--gold);
+
+    border-color: var(--gold);
+
+    font-size: 14px;
+
+}
+
+
+/* Hide link when final memory is inactive */
+
+.scene:not(.active) a {
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+}
+
+
+/* =========================================
+   13. THE CONTINUOUS RED THREAD
+   ========================================= */
+
+#threads {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 2;
+
+    pointer-events: none;
+
+    overflow: visible;
+
+}
+
+
+/* Main thread */
+
+
+
+.strand {
+    fill: none;
+
+    stroke: url(#ink);
+
+    stroke-width: 0.8px;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    vector-effect: non-scaling-stroke;
+
+    filter:
+        drop-shadow(0 2px 2px #000000cc)
+        drop-shadow(0 0 9px #E1060055);
+}
+
+
+/*
+    Darker thread sections.
+
+    JavaScript can use this class
+    to simulate thread depth.
+*/
+
+.under {
+
+    opacity: 0.25;
+
+    stroke-width: 2px;
+
+}
+
+/* =========================================
+   MINIMAL FOOTER
+   ========================================= */
+
+footer {
+    position: fixed;
+
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+
+    background: transparent;
+
+    opacity: 0.5;
+
+    pointer-events: none;
+}
+
+footer small {
+    color: var(--ivory);
+
+    font-size: 11px;
+
+    letter-spacing: 0.15em;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   15. MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    :root {
+
+        --image-size: 65vw;
+
+        --thread-width: 1.8px;
+
+    }
+
+
+    header {
+
+        font-size: 10px;
+
+        letter-spacing: 0.05em;
+
+    }
+
+
+    footer {
+
+        gap: 12px;
+
+        padding-bottom: 20px;
+
+    }
+
+
+    .scene img {
+
+        max-height: 40vh;
+
+        top: 46%;
+
+    }
+
+
+    #root img {
+
+        width: 48vw;
+
+        max-height: 48vh;
+
+    }
+
+
+    .words {
+
+        bottom: 18%;
+
+        left: 8%;
+        right: 8%;
+
+    }
+
+
+    .words h1,
+    .words h2 {
+
+        font-size: 22px;
+
+    }
+
+
+    .words p {
+
+        font-size: 14px;
+
+    }
+
+
+    button,
+    a {
+
+        padding: 8px 12px;
+
+    }
+
+}
+
+
+/* =========================================
+   16. ACCESSIBILITY — REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
+
+/* =========================================
+   PAGE 2 — COMBINED VERSION
+   DARK HALLWAY AND DOOR OPENING
+========================================= */
+
+
+/* Door animation settings */
+
+:root {
+    --door-duration: 5s;
+    --door-angle: -40deg;
+    --camera-zoom: 4;
+}
+
+
+/* Make hidden elements completely disappear */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   DARK HALLWAY
+========================================= */
+
+#door-scene {
+    position: fixed;
+    inset: 0;
+
+    background: #050404;
+
+    overflow: hidden;
+
+    z-index: 100;
+
+    transition: opacity 1.5s ease;
+}
+
+
+#hallway {
+    position: absolute;
+    inset: 0;
+
+    background: radial-gradient(
+        ellipse at 50% 55%,
+        #351012 0%,
+        #180B0C 30%,
+        #080506 55%,
+        #030303 85%
+    );
+
+    overflow: hidden;
+}
+
+
+/* Left hallway wall */
+
+.left-wall {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        #020202 10%,
+        #0B0808 65%,
+        #2A1113 100%
+    );
+
+    clip-path: polygon(
+        0 0,
+        39% 18%,
+        39% 100%,
+        0 100%
+    );
+}
+
+
+/* Right hallway wall */
+
+.right-wall {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        #381416,
+        #12090A 45%,
+        #020202 95%
+    );
+
+    clip-path: polygon(
+        61% 18%,
+        100% 0,
+        100% 100%,
+        61% 100%
+    );
+}
+
+
+/* Hallway floor */
+
+.hallway-floor {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        #351012,
+        #050404
+    );
+
+    clip-path: polygon(
+        39% 93%,
+        61% 93%,
+        100% 100%,
+        0 100%
+    );
+}
+
+
+/* =========================================
+   CAMERA ZOOM
+========================================= */
+
+#camera {
+    position: absolute;
+    inset: 0;
+
+    transform: scale(1);
+
+    transform-origin: 50% 58%;
+
+    transition:
+        transform var(--door-duration) ease;
+}
+
+
+/* =========================================
+   DOOR FRAME
+========================================= */
+
+.doorway {
+    position: absolute;
+
+    top: 18%;
+    left: 50%;
+
+    width: clamp(130px, 23vw, 380px);
+    height: 82%;
+
+    transform: translateX(-50%);
+
+    border: 6px solid #321719;
+
+    background: var(--crimson);
+
+    perspective: 1000px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 0 8px #E10600,
+        0 0 35px rgba(225, 6, 0, 0.35),
+        0 0 80px rgba(105, 11, 19, 0.4);
+}
+
+
+/* =========================================
+   ROOM BEHIND THE DOOR
+========================================= */
+
+.room {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        url("photos/parents.png");
+
+    background-size: auto 50%;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    background-color: var(--black);
+
+    opacity: 0;
+
+    transition: opacity 3s ease;
+}
+
+
+/* Red light */
+
+.room-light {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        100deg,
+        #690B13,
+        #E10600 65%,
+        #FF4940
+    );
+
+    opacity: 1;
+
+    transition: opacity 5s ease;
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   WOODEN DOOR
+========================================= */
+
+#door {
+    position: absolute;
+    inset: 0;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            rgba(0, 0, 0, 0.15) 3px,
+            transparent 6px
+        ),
+        linear-gradient(
+            100deg,
+            #080505,
+            #170C0D 85%,
+            #301516
+        );
+
+    border: 3px solid #211011;
+
+    /* Left hinge */
+
+    transform-origin: left center;
+
+    /* Initially half-open */
+
+    transform: rotateY(var(--door-angle));
+
+    backface-visibility: hidden;
+
+    box-shadow:
+        8px 0 25px rgba(0, 0, 0, 0.9),
+        inset 0 0 50px black;
+
+    transition:
+        transform var(--door-duration) ease;
+
+    cursor: pointer;
+}
+
+
+/* Wooden door panels */
+
+.door-panel {
+    position: absolute;
+
+    left: 12%;
+    width: 76%;
+
+    border: 2px solid #281416;
+
+    box-shadow:
+        inset 0 0 20px black,
+        0 0 5px black;
+}
+
+
+.panel-top {
+    top: 6%;
+    height: 38%;
+}
+
+
+.panel-bottom {
+    bottom: 6%;
+    height: 38%;
+}
+
+
+/* Door handle */
+
+.door-handle {
+    position: absolute;
+
+    top: 53%;
+    right: 5%;
+
+    width: 14px;
+    height: 7px;
+
+    border-radius: 3px;
+
+    background: #59403A;
+
+    box-shadow: 2px 3px 5px black;
+}
+
+
+/* =========================================
+   HALLWAY SHADOW
+========================================= */
+
+.hallway-shadow {
+    position: absolute;
+    inset: 0;
+
+    background: radial-gradient(
+        ellipse at 50% 55%,
+        transparent 18%,
+        rgba(0, 0, 0, 0.35) 50%,
+        rgba(0, 0, 0, 0.97) 100%
+    );
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   OPENING MESSAGE
+========================================= */
+
+.door-content {
+    position: absolute;
+
+    bottom: 12%;
+    left: 50%;
+
+    width: 90%;
+
+    transform: translateX(-50%);
+
+    text-align: center;
+
+    transition: opacity 1.5s ease;
+}
+
+
+.door-thought {
+    color: var(--ivory);
+
+    font-size: clamp(20px, 3vw, 32px);
+
+    font-style: italic;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 25px;
+
+    text-shadow: 0 0 15px black;
+}
+
+
+#open-door {
+    background: rgba(16, 11, 12, 0.75);
+
+    color: var(--ivory);
+
+    border: 1px solid var(--crimson);
+
+    padding: 14px 30px;
+
+    letter-spacing: 3px;
+
+    transition: 0.5s ease;
+}
+
+
+#open-door:hover {
+    background: var(--crimson);
+
+    border-color: var(--red);
+
+    box-shadow: 0 0 20px var(--crimson);
+}
+
+
+/* =========================================
+   DOOR OPENING ANIMATION
+========================================= */
+
+
+/* Camera moves forward */
+
+#door-scene.open #camera {
+    transform: scale(var(--camera-zoom));
+}
+
+
+/* Door slowly opens */
+
+#door-scene.open #door {
+    transform: rotateY(-110deg);
+}
+
+
+/* Reveal the room */
+
+#door-scene.open .room {
+    opacity: 1;
+}
+
+
+#door-scene.open .room-light {
+    opacity: 0;
+}
+
+
+/* Hide the opening message */
+
+#door-scene.open .door-content {
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+
+/* Fade the hallway into darkness */
+
+#door-scene.fade-out {
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+
+
+/* =========================================
+   EYE VISION — FINAL VERSION
+========================================= */
+
+
+.scene img,
+#root img {
+
+    -webkit-mask-image: radial-gradient(
+        ellipse 51% 45% at center,
+        black 30%,
+        rgba(0, 0, 0, 0.9) 50%,
+        rgba(0, 0, 0, 0.4) 75%,
+        transparent 100%
+    );
+
+    mask-image: radial-gradient(
+        ellipse 51% 45% at center,
+        black 30%,
+        rgba(0, 0, 0, 0.9) 50%,
+        rgba(0, 0, 0, 0.4) 75%,
+        transparent 100%
+    );
+
+}
+
+/* =========================================
+   HIDE SCROLL INSTRUCTION DURING INTRO
+========================================= */
+
+body.door-active footer {
+    visibility: hidden;
+}
+
+
+/* =========================================
+   MINIMAL SOUND CONTROL
+========================================= */
+
+.audio-control {
+    position: fixed;
+
+    bottom: 20px;
+    right: 25px;
+
+    z-index: 120;
+}
+
+
+#sound-button {
+    background: transparent;
+
+    border: none;
+
+    color: rgba(242, 232, 222, 0.5);
+
+    font-family: Arial, sans-serif;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+    padding: 10px;
+
+    transition: color 0.5s ease;
+}
+
+
+#sound-button:hover {
+    color: var(--ivory);
+
+    box-shadow: none;
+}
+
+
+/* =========================================
+   MOBILE DOOR
+========================================= */
+
+@media (max-width: 600px) {
+
+    .doorway {
+        width: 32vw;
+        height: 75%;
+        top: 25%;
+
+        border-width: 4px;
+    }
+
+    .door-content {
+        bottom: 14%;
+    }
+
+    .audio-control {
+        top: 10px;
+        right: 10px;
+        bottom: auto;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #door-scene,
+    #camera,
+    #door,
+    .room,
+    .room-light,
+    .door-content {
+        transition: none !important;
+    }
+
+}

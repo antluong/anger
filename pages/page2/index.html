@@ -2,68 +2,365 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>What Hurt You, Hurt Me</title>
+
+    <title>The Red Thread | What Hurt You, Hurt Me</title>
+
     <link rel="stylesheet" href="style.css">
+
     <script src="script.js" defer></script>
+
 </head>
+
 
 <body>
 
-    <main class="p1" id="p1">
+    <!-- =====================================
+         MAIN JOURNEY
+         ===================================== -->
 
-      <!-- Moving red threads -->
+    <main id="journey" tabindex="0" aria-label="The Red Thread. Follow the thread through each memory.">
 
-<svg class="moving-threads"
-    viewBox="0 0 1440 900"
-    preserveAspectRatio="none"
-    aria-hidden="true">
-
-  <path class="thread thread-1"
-    d="M-100 850 C350 500, 800 200, 1540 50">
-</path>
-
- <path class="thread thread-2"
-    d="M-100 880 C350 1030, 800 580, 1540 830">
-</path>
-
-    <path class="thread thread-3"
-        d="M100 -50 C-100 300, 500 600, 200 950">
-    </path>
-
-    <path class="thread thread-4"
-        d="M1300 -50 C1000 300, 1600 600, 1200 950">
-    </path>
-    <path class="thread thread-5"
-    d="M-100 50 C350 200, 950 700, 1540 850">
-</path>
-
-  <path class="thread thread-6"
-    d="M-100 200 C350 50, 800 500, 1540 250">
-</path>
-
-</svg>
+        <div id="world">
 
 
-        <!-- Project title -->
-        <div class="title">
-            <h1>Whathave you learned to hide?</h1>
+            <!-- =============================
+                 CONTINUOUS RED THREAD
+                 ============================= -->
+
+            <svg id="threads" viewBox="0 0 7700 800" preserveAspectRatio="none" aria-hidden="true">
+
+                <defs>
+
+                    <!-- Red-to-gold transformation -->
+
+                    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="7700" y2="0">
+
+                        <stop offset="0%" stop-color="#E10600" />
+
+                        <stop offset="89.7%" stop-color="#E10600" />
+
+                        <stop offset="92.1%" stop-color="#690B13" />
+
+                        <stop offset="95%" stop-color="#9C573C" />
+
+                        <stop offset="97.4%" stop-color="#B88746" />
+
+                        <stop offset="100%" stop-color="#D9B583" />
+
+                    </linearGradient>
+
+                </defs>
+
+
+                <!-- JavaScript generates the thread -->
+
+                <g id="rope"></g>
+
+            </svg>
+
+
+            <!-- =============================
+                 SCENE 01
+                 FAMILY CONFLICT
+                 ============================= -->
+
+            <section id="parents" class="scene" data-scene="0" style="--left: 0;">
+
+                <img src="photos/parents.png" alt="A child witnessing a conflict between parents">
+
+                <div class="words">
+
+                    <h1>The Red Thread</h1>
+
+                    <p>
+                        You learned how anger felt.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================
+                 SCENE 02
+                 CHILDHOOD TRAUMA
+                 ============================= -->
+
+            <section id="violence" class="scene" data-scene="1" style="--left: 1100;">
+
+                <img src="photos/violence.png" alt="A child crouches under a threatening shadow">
+
+                <div class="words">
+
+                    <h2>Silence</h2>
+
+                    <p>
+                        You learned to make yourself small.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================
+                 SCENE 03
+                 SCHOOL BULLYING
+                 ============================= -->
+
+            <section id="friends" class="scene" data-scene="2" style="--left: 2200;">
+
+                <img src="photos/friends.png" alt="Two children in a bullying scene">
+
+                <div class="words">
+
+                    <h2>Nowhere to hide</h2>
+
+                    <p>
+                        You hoped the world outside
+                        would be different.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================
+                 SCENE 04
+                 SOCIAL INFLUENCE
+                 ============================= -->
+
+            <section id="network" class="scene" data-scene="3" style="--left: 3300;">
+
+                <img src="photos/network.png" alt="A shadowed figure surrounded by digital noise">
+
+                <div class="words">
+
+                    <h2>Lost in the noise</h2>
+
+                    <p>
+                        You searched for somewhere
+                        to belong.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================
+                 SCENE 05
+                 LOSING YOURSELF
+                 ============================= -->
+
+            <section id="fall" class="scene" data-scene="4" style="--left: 4400;">
+
+                <img src="photos/fall.png" alt="A figure surrounded by smoke">
+
+                <div class="words">
+
+                    <h2>Escape</h2>
+
+                    <p>
+                        You searched for relief.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================
+                 SCENE 06
+                 REPEATING THE CYCLE
+                 ============================= -->
+
+            <section id="couple" class="scene" data-scene="5" style="--left: 5500;">
+
+                <img src="photos/couple.png" alt="Two adults arguing">
+
+                <div class="words">
+
+                    <h2>The echo</h2>
+
+                    <p>
+                        Could the pain become
+                        yours to pass on?
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================
+                 SCENE 07
+                 THE ROOT OF PAIN
+                 ============================= -->
+
+            <section id="root" class="scene last" data-scene="6" style="--left: 6600;">
+
+                <img src="photos/thread.png"
+                    alt="A symbolic red thread connecting a pregnant mother and her unborn child">
+
+                <div class="words">
+
+                    <h2>Before you</h2>
+
+                    <p>
+                        Some stories began
+                        before you were born.
+                    </p>
+
+                    <!-- Continue the journey -->
+
+                    <a href="../page3/index.html">
+
+                        Begin to understand →
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
         </div>
 
-      
-
-        <!-- Removed the closing section tag -->
-        
-
-        <!-- Background music -->
-        <audio id="background-audio" loop preload="autoplay">
-            <source src="audio/main-page.mp3 type="audio/mpeg">
-        </audio>
-
-      
-
     </main>
+
+
+    <!-- =====================================
+         FOOTER AND NAVIGATION
+         ===================================== -->
+
+    <footer>
+
+        <small>
+
+            Scroll to follow the thread
+
+        </small>
+
+
+    </footer>
+
+<!-- ======================================
+     OPENING SCENE — DARK HALLWAY
+======================================= -->
+
+<div id="door-scene">
+
+    <div id="hallway">
+
+        <div class="left-wall"></div>
+
+        <div class="right-wall"></div>
+
+        <div class="hallway-floor"></div>
+
+        <div id="camera">
+
+            <div class="doorway">
+
+                <div class="room"></div>
+
+                <div class="room-light"></div>
+
+                <div id="door">
+
+                    <div class="door-panel panel-top"></div>
+
+                    <div class="door-panel panel-bottom"></div>
+
+                    <div class="door-handle"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="hallway-shadow"></div>
+
+    <div class="door-content">
+
+        <p class="door-thought">
+
+            You hear them again...
+
+        </p>
+
+        <button id="open-door" type="button">
+
+            Open the door
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ======================================
+     AUDIO CONTROL
+======================================= -->
+
+<div class="audio-control">
+
+    <button id="sound-button"
+        type="button"
+        aria-pressed="true">
+
+        Sound: On
+
+    </button>
+
+</div>
+
+
+<!-- ======================================
+     AUDIO FILES
+======================================= -->
+
+<audio id="ambient-audio" preload="auto" loop>
+
+    <source src="audio/ambient.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+
+<audio id="door-audio" preload="auto">
+
+    <source src="audio/door.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+
+<audio id="argument-audio" preload="auto" loop>
+
+    <source src="audio/argument.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+
+<audio id="heartbeat-audio" preload="auto" loop>
+
+    <source src="audio/heartbeat.mp3"
+        type="audio/mpeg">
+
+</audio>
+
 
 </body>
 

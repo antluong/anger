@@ -265,3 +265,48 @@ body.leaving {
     }
 
 }
+
+/* ~~~~~~~~~~~~~~~~~ SKIP INTRO ~~~~~~~~~~~~~~~~~ */
+
+#skip-button {
+    position: fixed;
+
+    bottom: 2rem;
+    right: 2rem;
+
+    color: var(--accent-3);
+    font-size: 0.9rem;
+    font-family: inherit;
+
+    text-decoration: none;
+    letter-spacing: 0.1rem;
+
+    opacity: 0.5;
+    z-index: 110;
+
+    transition:
+        opacity 0.5s ease,
+        color 0.5s ease;
+}
+
+
+/* HOVER EFFECT */
+
+#skip-button:hover {
+    opacity: 1;
+    color: var(--font);
+}
+
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+
+    #skip-button {
+        bottom: 1.5rem;
+        right: 1.5rem;
+
+        font-size: 0.8rem;
+    }
+
+}

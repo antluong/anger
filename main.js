@@ -352,3 +352,17 @@ enterButton.addEventListener("click", function (event) {
     }, 2000);
 
 });
+
+/* SKIP INTRO */
+
+const skipButton = document.getElementById("skip-button");
+
+skipButton.addEventListener("click", function (event) {
+
+    event.preventDefault();
+
+    // Reuse the existing page transition
+
+    enterButton.click();
+
+});
