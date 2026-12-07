@@ -37,24 +37,24 @@
 
                     <!-- Red-to-gold transformation -->
 
+
                     <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="8800" y2="0">
 
-                       <linearGradient id="ink"
-    gradientUnits="userSpaceOnUse"
-    x1="0" y1="0"
-    x2="8800" y2="0">
+                        <stop offset="0%" stop-color="#E10600" />
 
-    <stop offset="0%" stop-color="#E10600" />
-    <stop offset="85%" stop-color="#E10600" />
-    <stop offset="89%" stop-color="#690B13" />
-    <stop offset="92%" stop-color="#9C573C" />
-    <stop offset="95%" stop-color="#B88746" />
-    <stop offset="100%" stop-color="#D9B583" />
+                        <stop offset="91%" stop-color="#E10600" />
 
-</linearGradient>
+                        <stop offset="93.1%" stop-color="#690B13" />
 
+                        <stop offset="95.6%" stop-color="#9C573C" />
+
+                        <stop offset="97.8%" stop-color="#B88746" />
+
+                        <stop offset="100%" stop-color="#D9B583" />
 
                     </linearGradient>
+
+
 
                 </defs>
 
@@ -222,17 +222,58 @@
                 </div>
 
             </section>
-            <!-- =============================
-                 SCENE 08
-                 THE ROOT OF PAIN
-                 ============================= -->
+
+            <!-- =====================================
+     SCENE 08 — BEFORE YOU
+     TWO POSSIBLE PATHS
+===================================== -->
 
             <section id="root" class="scene last" data-scene="7" style="--left: 7700;">
 
-                <img src="photos/thread.png"
-                    alt="A symbolic red thread connecting a pregnant mother and her unborn child">
+                <!-- Original mother image -->
 
-                <div class="words">
+                <img class="mother-image" src="photos/thread.png"
+                    alt="A mother and her unborn child connected by inherited pain">
+
+
+                <!-- Two branching threads -->
+
+                <svg id="ending-threads" viewBox="0 0 1100 800" preserveAspectRatio="none" aria-hidden="true">
+
+                    <defs>
+
+                        <linearGradient id="branch-gradient" gradientUnits="userSpaceOnUse" x1="390" y1="0" x2="850"
+                            y2="0">
+
+                            <stop offset="0%" stop-color="#E10600" />
+
+                            <stop offset="45%" stop-color="#9C573C" />
+
+                            <stop offset="100%" stop-color="#D9B583" />
+
+                        </linearGradient>
+
+                    </defs>
+
+                    <!-- Upper path — The Cycle -->
+
+                    <path id="cycle-thread" class="ending-strand" d="M390 340
+               C520 340, 565 190, 680 190
+               S770 185, 850 180" />
+
+
+                    <!-- Lower path — Transformation -->
+
+                    <path id="breaking-thread" class="ending-strand" d="M390 340
+               C520 340, 565 560, 680 560
+               S770 555, 850 570" />
+
+                </svg>
+
+
+                <!-- Mother's message -->
+
+                <div class="words mother-words">
 
                     <h2>Before you</h2>
 
@@ -241,15 +282,33 @@
                         before you were born.
                     </p>
 
-                    <!-- Continue the journey -->
-
-                    <a href="../page3/index.html">
-
-                        Begin to understand →
-
-                    </a>
+                    <p class="ending-question">
+                        What will you pass on?
+                    </p>
 
                 </div>
+
+
+                <!-- OPTION 01 — CONTINUE THE CYCLE -->
+
+                <button id="cycle-choice" class="ending-choice cycle-choice" type="button" disabled>
+
+                    <img src="photos/cycle.png" alt="Two figures connected by tangled roots of inherited suffering">
+
+                    <span>Continue the cycle</span>
+
+                </button>
+
+
+                <!-- OPTION 02 — TRANSFORMATION -->
+
+                <button id="breaking-choice" class="ending-choice breaking-choice" type="button" disabled>
+
+                    <img src="photos/breaking.png" alt="A silhouette surrounded by a golden thread and new growth">
+
+                    <span>Choose another way</span>
+
+                </button>
 
             </section>
 
@@ -258,6 +317,13 @@
 
     </main>
 
+    <!-- Final transition -->
+
+    <div id="ending-overlay" class="ending-overlay" aria-live="polite" hidden>
+
+        <p id="ending-message"></p>
+
+    </div>
 
     <!-- =====================================
          FOOTER AND NAVIGATION
@@ -377,4 +443,3 @@
 </body>
 
 </html>
-<section id="root" class="scene last" data-scene="7" style="--left: 7700;">

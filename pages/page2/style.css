@@ -1323,3 +1323,512 @@ body.door-active footer {
     }
 
 }
+
+
+/* =========================================
+   SCENE 08 — THE TWO PATHS
+========================================= */
+
+
+/* Mother moves slightly to the left */
+
+#root .mother-image {
+
+    left: 34%;
+
+    top: 46%;
+
+    width: 23vw;
+
+    max-height: 58vh;
+
+}
+
+
+/* Mother's story text */
+
+#root .mother-words {
+
+    left: 8%;
+
+    right: 40%;
+
+    bottom: 10%;
+
+}
+
+
+#root .ending-question {
+
+    color: var(--gold);
+
+    font-style: italic;
+
+    margin-top: 20px;
+
+}
+
+
+/* =========================================
+   TWO BRANCHING THREADS
+========================================= */
+
+#ending-threads {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    z-index: 2;
+
+    pointer-events: none;
+
+    overflow: visible;
+
+    opacity: 0;
+
+    clip-path: inset(0 100% 0 0);
+
+    transition:
+        opacity 1s ease,
+        clip-path 3s ease-in-out;
+
+}
+
+
+#root.branches-ready #ending-threads {
+
+    opacity: 1;
+
+    clip-path: inset(0 0 0 0);
+
+}
+
+
+.ending-strand {
+
+    fill: none;
+
+    stroke: url(#branch-gradient);
+
+    stroke-width: 0.8px;
+
+    stroke-linecap: round;
+
+    vector-effect: non-scaling-stroke;
+
+    filter:
+        drop-shadow(0 0 5px #E1060055)
+        drop-shadow(0 0 9px #D9B58333);
+
+    transition: opacity 2s ease;
+
+}
+
+
+/* Smooth changes in thread colors */
+
+#ink stop,
+#branch-gradient stop {
+
+    transition: stop-color 3s ease;
+
+}
+
+
+/* =========================================
+   TWO IMAGE CHOICES
+========================================= */
+
+.ending-choice {
+
+    position: absolute;
+
+    left: 77%;
+
+    transform: translate(-50%, -50%);
+
+    width: 32vw;
+
+    height: 35vh;
+
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+
+    box-shadow: none;
+
+    z-index: 5;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        opacity 2s ease,
+        transform 1.5s ease,
+        filter 1.5s ease;
+
+}
+
+
+/* Upper choice */
+
+.cycle-choice {
+
+    top: 22.5%;
+
+}
+
+
+/* Lower choice */
+
+.breaking-choice {
+
+    top: 71.25%;
+
+}
+
+
+/* Override the original scene image styling */
+
+#root .ending-choice img {
+
+    position: relative;
+
+    display: block;
+
+    left: auto;
+
+    top: auto;
+
+    transform: none;
+
+    width: 100%;
+
+    height: 85%;
+
+    max-height: none;
+
+    object-fit: contain;
+
+    opacity: 1;
+
+    filter: brightness(0.75);
+
+    clip-path: none;
+
+    -webkit-mask-image: radial-gradient(
+        ellipse 50% 48% at center,
+        black 40%,
+        rgba(0, 0, 0, 0.7) 70%,
+        transparent 100%
+    );
+
+    mask-image: radial-gradient(
+        ellipse 50% 48% at center,
+        black 40%,
+        rgba(0, 0, 0, 0.7) 70%,
+        transparent 100%
+    );
+
+    transition: filter 1.5s ease;
+
+}
+
+
+/* Choice labels */
+
+.ending-choice span {
+
+    display: block;
+
+    margin-top: 12px;
+
+    color: var(--ivory);
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(13px, 1.2vw, 19px);
+
+    letter-spacing: 0.08em;
+
+    text-shadow: 0 0 10px black;
+
+    transition: color 1s ease;
+
+}
+
+
+/* Reveal the choices */
+
+#root.active.branches-ready .ending-choice {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+
+}
+
+
+/* =========================================
+   HOVER INTERACTION
+========================================= */
+
+#root .ending-choice:hover,
+#root .ending-choice:focus-visible {
+
+    transform: translate(-50%, -50%) scale(1.06);
+
+    box-shadow: none;
+
+}
+
+
+#root .ending-choice:hover img,
+#root .ending-choice:focus-visible img {
+
+    filter: brightness(1.2);
+
+}
+
+
+.cycle-choice:hover span {
+
+    color: var(--red);
+
+}
+
+
+.breaking-choice:hover span {
+
+    color: var(--gold);
+
+}
+
+
+/* =========================================
+   ENDING 01 — CONTINUE THE CYCLE
+========================================= */
+
+#root.ending-red #breaking-thread,
+#root.ending-red .breaking-choice {
+
+    opacity: 0;
+
+    pointer-events: none;
+
+}
+
+
+#root.ending-red .cycle-choice img {
+
+    filter:
+        brightness(1.1)
+        saturate(1.4);
+
+}
+
+
+#root.ending-red .cycle-choice span {
+
+    color: var(--red);
+
+}
+
+
+/* =========================================
+   ENDING 02 — TRANSFORMATION
+========================================= */
+
+#root.ending-gold #cycle-thread,
+#root.ending-gold .cycle-choice {
+
+    opacity: 0;
+
+    pointer-events: none;
+
+}
+
+
+#root.ending-gold .breaking-choice img {
+
+    filter:
+        brightness(1.35)
+        saturate(1.1);
+
+}
+
+
+#root.ending-gold .breaking-choice span {
+
+    color: var(--gold);
+
+}
+
+
+/* Prevent repeated interaction */
+
+#root.ending-red .ending-choice,
+#root.ending-gold .ending-choice {
+
+    pointer-events: none;
+
+}
+
+
+/* =========================================
+   FINAL SCREEN TRANSITION
+========================================= */
+
+.ending-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 200;
+
+    display: grid;
+
+    place-items: center;
+
+    padding: 10vw;
+
+    text-align: center;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: opacity 3s ease;
+
+}
+
+
+.ending-overlay.show {
+
+    opacity: 1;
+
+    pointer-events: auto;
+
+}
+
+
+/* Dark ending */
+
+.ending-overlay.red {
+
+    background: #100B0C;
+
+    color: #E10600;
+
+}
+
+
+/* Compassion ending */
+
+.ending-overlay.gold {
+
+    background: #F2E8DE;
+
+    color: #80613A;
+
+}
+
+
+#ending-message {
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(22px, 3vw, 40px);
+
+    font-style: italic;
+
+    line-height: 1.8;
+
+    letter-spacing: 0.05em;
+
+}
+
+
+body.ending-active footer {
+
+    visibility: hidden;
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+    #root .mother-image {
+
+        left: 34%;
+
+        width: 38vw;
+
+        max-height: 40vh;
+
+    }
+
+    #root .mother-words {
+
+        left: 3%;
+
+        right: 40%;
+
+        bottom: 12%;
+
+    }
+
+    .ending-choice {
+
+        width: 40vw;
+
+        height: 25vh;
+
+    }
+
+    .ending-choice span {
+
+        font-size: 12px;
+
+        letter-spacing: 0.02em;
+
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #ending-threads,
+    .ending-choice,
+    .ending-overlay,
+    #ink stop,
+    #branch-gradient stop {
+
+        transition: none !important;
+
+    }
+
+}
+

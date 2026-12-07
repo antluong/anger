@@ -350,36 +350,18 @@ C 460 600, 570 605, 670 560
 C 765 515, 835 450, 900 445
 C 965 440, 1030 430, 1100 400
 `,
-    // 08 — THREAD
-    // dịu hơn, thoáng hơn, chuẩn bị chuyển vàng
+   // 08 — BEFORE YOU
+// The original thread reaches the mother's heart.
+// Two possible paths begin from this point.
 
-    `
-    M 0 400
-    C 110 360, 200 365, 285 398
-    C 365 430, 430 425, 490 390
+`
+M 0 400
 
-    C 550 320, 660 282, 770 298
-    C 875 313, 950 345, 985 392
+C 90 400, 150 445, 220 395
 
-    C 1012 428, 985 455, 918 450
-    C 830 442, 735 418, 650 392
-    C 550 362, 450 354, 380 375
-
-    C 332 388, 325 418, 360 435
-    C 430 470, 560 470, 690 448
-    C 812 428, 905 420, 960 432
-    C 995 440, 1008 460, 990 480
-
-    C 955 515, 888 532, 800 528
-    C 698 523, 608 498, 530 465
-    C 450 432, 390 430, 360 458
-
-    C 330 487, 335 535, 390 572
-    C 460 620, 560 638, 660 625
-    C 752 612, 835 580, 905 520
-    C 972 462, 1030 430, 1100 400
-    `
-];
+C 285 350, 330 325, 390 340
+`
+]
 
 
 // =========================================
@@ -504,27 +486,28 @@ function findRevealPoint(path, length) {
 
     const steps = 1000;
 
+    // Shorter reveal distance for the final memory.
+
+    const endPoint = path.getPointAtLength(length);
+
+    const revealX = Math.min(
+        REVEAL_X,
+        endPoint.x * 0.7
+    );
 
     for (let i = 0; i <= steps; i++) {
 
-        const distance =
-            length * i / steps;
+        const distance = length * i / steps;
 
+        const point = path.getPointAtLength(distance);
 
-        const point =
-            path.getPointAtLength(distance);
-
-
-        if (point.x >= REVEAL_X) {
+        if (point.x >= revealX) {
 
             return distance / length;
 
         }
 
     }
-
-
-    // Fallback
 
     return 0.35;
 
@@ -1298,41 +1281,36 @@ function updateScroll() {
 
 function updateMemory() {
 
-    const scene = paths[currentScene];
+    // Stop changing memories after an ending is chosen.
 
+    if (endingSelected) return;
+
+
+    const scene = paths[currentScene];
 
     if (!scene) return;
 
 
-    // Amount of thread drawn within
-    // the current memory.
-
     const localProgress =
-
         currentThread - currentScene;
 
 
-    // Wait until the thread reaches
-    // the current image.
-
-    if (
-
-        localProgress >= scene.revealPoint
-
-    ) {
+    if (localProgress >= scene.revealPoint) {
 
         showScene(currentScene);
 
     } else {
 
-        // Previous memory fades away.
-
         showScene(-1);
 
     }
 
-}
 
+    // Check whether the final branches can appear.
+
+    updateEndingBranches();
+
+}
 
 // =========================================
 // 14. SMOOTH ANIMATION LOOP
@@ -1686,7 +1664,7 @@ const AMBIENT_VOLUME = 0.05;
 
 const DOOR_VOLUME = 0.4;
 
-const ARGUMENT_VOLUME = 0.3;
+const ARGUMENT_VOLUME = 0.35;
 
 const HEARTBEAT_VOLUME = 0.25;
 
@@ -2143,13 +2121,358 @@ document.addEventListener("click", () => {
 }, { once: true });
 
 
-// Set initial audio control.
+
+// =========================================
+// SCENE 08 — TWO POSSIBLE ENDINGS
+// =========================================
 
 
+// Get HTML elements.
 
-// IMPORTANT:
-//
-// Do NOT call startIntro() here.
-//
-// The thread animation begins only
-// after the viewer opens the door.
+const rootScene =
+    document.getElementById("root");
+
+const cycleChoice =
+    document.getElementById("cycle-choice");
+
+const breakingChoice =
+    document.getElementById("breaking-choice");
+
+const endingOverlay =
+    document.getElementById("ending-overlay");
+
+const endingMessage =
+    document.getElementById("ending-message");
+
+
+// Ending settings.
+
+const BRANCH_DURATION = 3000;
+
+const ENDING_DELAY = 6500;
+
+const CYCLE_COLOR = "#E10600";
+
+const TRANSFORMATION_COLOR = "#D9B583";
+
+
+// Ending states.
+
+let endingSelected = false;
+
+let branchTimer = null;
+
+
+// =========================================
+// REVEAL BOTH PATHS
+// =========================================
+
+function updateEndingBranches() {
+
+    if (endingSelected) return;
+
+    // Wait until the viewer reaches the final memory
+    // and the original thread finishes drawing.
+
+    const ready =
+        active === scenes.length - 1 &&
+        currentThread >= paths.length - 0.001;
+
+
+    if (ready) {
+
+        if (rootScene.classList.contains(
+            "branches-ready"
+        )) return;
+
+        rootScene.classList.add(
+            "branches-ready"
+        );
+
+
+        // Enable interaction after the branches appear.
+
+        branchTimer = setTimeout(() => {
+
+            cycleChoice.disabled = false;
+
+            breakingChoice.disabled = false;
+
+        }, reduced.matches ? 0 : BRANCH_DURATION);
+
+
+    } else {
+
+        clearTimeout(branchTimer);
+
+        rootScene.classList.remove(
+            "branches-ready"
+        );
+
+        cycleChoice.disabled = true;
+
+        breakingChoice.disabled = true;
+
+    }
+
+}
+
+
+// =========================================
+// TRANSFORM THE THREAD COLOR
+// =========================================
+
+function transformThread(color) {
+
+    const gradientStops =
+        document.querySelectorAll(
+            "#ink stop, #branch-gradient stop"
+        );
+
+
+    gradientStops.forEach(stop => {
+
+        stop.style.stopColor = color;
+
+    });
+
+}
+
+
+// =========================================
+// FADE ALL AUDIO BEFORE LEAVING
+// =========================================
+
+function fadeEndingAudio(duration = 2000) {
+
+    if (audioFadeFrame !== null) {
+
+        cancelAnimationFrame(audioFadeFrame);
+
+        audioFadeFrame = null;
+
+    }
+
+    const tracks = [
+        backgroundMusic,
+        ambientAudio,
+        doorAudio,
+        argumentAudio,
+        heartbeatAudio
+    ];
+
+    const startVolumes =
+        tracks.map(audio => audio.volume);
+
+    const startTime = performance.now();
+
+
+    function animateFade(timestamp) {
+
+        const progress = clamp(
+            (timestamp - startTime) / duration,
+            0,
+            1
+        );
+
+
+        tracks.forEach((audio, index) => {
+
+            audio.volume =
+                startVolumes[index] * (1 - progress);
+
+        });
+
+
+        if (progress < 1) {
+
+            requestAnimationFrame(animateFade);
+
+        } else {
+
+            tracks.forEach(audio => audio.pause());
+
+        }
+
+    }
+
+    requestAnimationFrame(animateFade);
+
+}
+
+
+// =========================================
+// DISPLAY ENDING MESSAGE
+// =========================================
+
+function revealEndingOverlay(type, message) {
+
+    endingOverlay.hidden = false;
+
+    endingOverlay.classList.add(type);
+
+    endingMessage.textContent = message;
+
+
+    requestAnimationFrame(() => {
+
+        requestAnimationFrame(() => {
+
+            endingOverlay.classList.add("show");
+
+        });
+
+    });
+
+}
+
+
+// =========================================
+// HANDLE THE VIEWER'S CHOICE
+// =========================================
+
+function chooseEnding(choice) {
+
+    // Prevent multiple selections.
+
+    if (endingSelected) return;
+
+    endingSelected = true;
+
+    clearTimeout(branchTimer);
+
+
+    // Disable scrolling and other interactions.
+
+    journey.style.overflowX = "hidden";
+
+    journey.inert = true;
+
+    document.body.classList.add("ending-active");
+
+    cycleChoice.disabled = true;
+
+    breakingChoice.disabled = true;
+
+
+    const isCycle = choice === "cycle";
+
+
+    // =====================================
+    // ENDING 01 — CONTINUE THE CYCLE
+    // =====================================
+
+    if (isCycle) {
+
+        rootScene.classList.add("ending-red");
+
+
+        // Turn the entire thread red.
+
+        transformThread(CYCLE_COLOR);
+
+
+        // The familiar argument returns.
+
+        fadeAudioMix(0.35, 0.30);
+
+    }
+
+
+    // =====================================
+    // ENDING 02 — TRANSFORMATION
+    // =====================================
+
+    else {
+
+        rootScene.classList.add("ending-gold");
+
+
+        // Pain transforms into awareness.
+
+        transformThread(TRANSFORMATION_COLOR);
+
+
+        // Release the tension.
+
+        fadeAudioMix(0, 0.04);
+
+    }
+
+
+    // =====================================
+    // TRANSITION TO THE NEXT PAGE
+    // =====================================
+
+    const colorDelay = reduced.matches
+        ? 0
+        : 3000;
+
+
+    setTimeout(() => {
+
+        if (isCycle) {
+
+            revealEndingOverlay(
+                "red",
+                "And so it begins again."
+            );
+
+        } else {
+
+            revealEndingOverlay(
+                "gold",
+                "Awareness is only the beginning."
+            );
+
+        }
+
+
+        fadeEndingAudio(2000);
+
+    }, colorDelay);
+
+
+    setTimeout(() => {
+
+        stopAllAudio();
+
+
+        if (isCycle) {
+
+            // Return to Page 1.
+
+            window.location.href =
+                "../../index.html";
+
+        } else {
+
+            // Enter the space of compassion.
+
+            window.location.href =
+                "../page3/index.html";
+
+        }
+
+    }, reduced.matches ? 2500 : ENDING_DELAY);
+
+}
+
+
+// =========================================
+// CHOICE EVENT LISTENERS
+// =========================================
+
+cycleChoice.addEventListener("click", () => {
+
+    chooseEnding("cycle");
+
+});
+
+
+breakingChoice.addEventListener("click", () => {
+
+    chooseEnding("breaking");
+
+});
+
