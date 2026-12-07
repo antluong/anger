@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        The Transformation | What Hurt You, Hurt Me
+    </title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+
+</head>
+
+
+<body>
+
+    <!-- =====================================
+         PAGE 3 — THE TRANSFORMATION
+    ====================================== -->
+
+    <main class="epilogue">
+
+
+        <!-- START EXPERIENCE
+             Only appears if autoplay is blocked -->
+
+        <button id="start-prompt" type="button" hidden>
+
+            Click anywhere to begin.
+
+        </button>
+
+
+        <!-- =================================
+             DIARY
+        ================================== -->
+
+        <article class="diary" aria-label="A reflection on inherited pain">
+
+
+            <!-- Main reflection -->
+
+            <p id="typing-text"></p>
+
+
+            <!-- Final message -->
+
+            <div id="final-message">
+
+                <p id="final-line-one"></p>
+
+                <p id="final-line-two"></p>
+
+            </div>
+
+
+        </article>
+
+
+        <!-- =================================
+             GOLDEN THREAD
+        ================================== -->
+
+        <svg id="golden-thread" viewBox="0 0 1600 160" preserveAspectRatio="none" aria-hidden="true">
+
+            <defs>
+
+                <linearGradient id="gold-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+
+                    <stop offset="0%" stop-color="#B88746" />
+
+                    <stop offset="25%" stop-color="#D9B583" />
+
+                    <stop offset="50%" stop-color="#E8C995" />
+
+                    <stop offset="75%" stop-color="#D9B583" />
+
+                    <stop offset="100%" stop-color="#B88746" />
+
+                </linearGradient>
+
+            </defs>
+
+            <path pathLength="1" d="M -100 80
+
+           C 100 80, 200 25, 400 65
+
+           S 650 125, 800 80
+
+           S 1050 30, 1200 75
+
+           S 1450 100, 1700 80" />
+
+        </svg>
+
+
+    </main>
+
+
+    <!-- =====================================
+         AUDIO
+    ====================================== -->
+
+    <!-- Typewriter sound -->
+
+    <audio id="typing-sound" preload="auto">
+
+        <source src="audio/typing-synced.mp3" type="audio/mpeg">
+
+    </audio>
+
+
+    <!-- Background music -->
+
+    <audio id="background-music" preload="auto" loop>
+
+        <source src="audio/typing-bg.mp3" type="audio/mpeg">
+
+    </audio>
+
+
+</body>
+
+</html>

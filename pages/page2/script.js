@@ -2147,7 +2147,13 @@ const endingMessage =
 
 // Ending settings.
 
-const BRANCH_DURATION = 3000;
+// Final memory animation settings.
+
+const BRANCH_DURATION = 4500;
+
+const CHOICE_REVEAL_DELAY = 2000;
+
+const CHOICE_FADE_DURATION = 2000;
 
 const ENDING_DELAY = 6500;
 
@@ -2159,20 +2165,24 @@ const TRANSFORMATION_COLOR = "#D9B583";
 // Ending states.
 
 let endingSelected = false;
-
 let branchTimer = null;
+
+let choiceTimer = null;
 
 
 // =========================================
 // REVEAL BOTH PATHS
 // =========================================
 
+
+// =========================================
+// REVEAL BOTH PATHS — SEQUENTIAL ANIMATION
+// =========================================
+
 function updateEndingBranches() {
 
     if (endingSelected) return;
 
-    // Wait until the viewer reaches the final memory
-    // and the original thread finishes drawing.
 
     const ready =
         active === scenes.length - 1 &&
@@ -2185,29 +2195,66 @@ function updateEndingBranches() {
             "branches-ready"
         )) return;
 
+
+        // STAGE 01:
+        // Reveal the two branching threads first.
+
         rootScene.classList.add(
             "branches-ready"
         );
 
 
-        // Enable interaction after the branches appear.
+        // STAGE 02:
+        // Reveal the images after 2.5 seconds.
 
         branchTimer = setTimeout(() => {
 
-            cycleChoice.disabled = false;
+            rootScene.classList.add(
+                "choices-ready"
+            );
 
-            breakingChoice.disabled = false;
 
-        }, reduced.matches ? 0 : BRANCH_DURATION);
+            // STAGE 03:
+            // Wait until the images finish fading in.
+
+            choiceTimer = setTimeout(() => {
+
+                rootScene.classList.add(
+                    "choices-interactive"
+                );
+
+                cycleChoice.disabled = false;
+
+                breakingChoice.disabled = false;
+
+            }, reduced.matches
+                ? 0
+                : CHOICE_FADE_DURATION
+            );
+
+
+        }, reduced.matches
+            ? 0
+            : CHOICE_REVEAL_DELAY
+        );
 
 
     } else {
 
+        // Reset the animation if the viewer
+        // scrolls away from the final memory.
+
         clearTimeout(branchTimer);
 
+        clearTimeout(choiceTimer);
+
+
         rootScene.classList.remove(
-            "branches-ready"
+            "branches-ready",
+            "choices-ready",
+            "choices-interactive"
         );
+
 
         cycleChoice.disabled = true;
 
@@ -2216,6 +2263,7 @@ function updateEndingBranches() {
     }
 
 }
+
 
 
 // =========================================
@@ -2340,6 +2388,7 @@ function chooseEnding(choice) {
     endingSelected = true;
 
     clearTimeout(branchTimer);
+    clearTimeout(choiceTimer);
 
 
     // Disable scrolling and other interactions.

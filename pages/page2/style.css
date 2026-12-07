@@ -1568,13 +1568,20 @@ body.door-active footer {
 }
 
 
-/* Reveal the choices */
+/* Reveal the images after the threads appear */
 
-#root.active.branches-ready .ending-choice {
+#root.active.choices-ready .ending-choice {
 
     opacity: 1;
 
     visibility: visible;
+
+}
+
+
+/* Enable clicking after the animation */
+
+#root.active.choices-interactive .ending-choice {
 
     pointer-events: auto;
 
@@ -1831,4 +1838,25 @@ body.ending-active footer {
     }
 
 }
+/* Hide the choice labels initially */
 
+#root .ending-choice span,
+#root .ending-question {
+
+    opacity: 0;
+
+    transition:
+        opacity 1.5s ease,
+        color 1s ease;
+
+}
+
+
+/* Reveal the choices after the images */
+
+#root.choices-interactive .ending-choice span,
+#root.choices-interactive .ending-question {
+
+    opacity: 1;
+
+}

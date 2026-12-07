@@ -1,0 +1,609 @@
+
+/* =========================================
+   WHAT HURT YOU, HURT ME
+   PAGE 3 — THE TRANSFORMATION
+========================================= */
+
+
+/* =========================================
+   01. COLOR PALETTE
+========================================= */
+
+:root {
+
+    --ivory: #F2E8DE;
+
+    --soft-light: #FFF8F0;
+
+    --font: #594536;
+
+    --gold: #D9B583;
+
+    --deep-gold: #B88746;
+
+    --earth-gold: #80613A;
+
+}
+
+
+/* =========================================
+   02. CSS RESET
+========================================= */
+
+*,
+*::before,
+*::after {
+
+    box-sizing: border-box;
+
+}
+
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+
+html {
+
+    font-size: 100%;
+
+}
+
+
+[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* =========================================
+   03. GENERAL STYLING
+========================================= */
+
+body {
+
+    min-height: 100vh;
+
+    min-height: 100dvh;
+
+    background-color: var(--ivory);
+
+    color: var(--font);
+
+    font-family: "Courier New", monospace;
+
+    font-size: 1rem;
+
+    line-height: 1.8;
+
+    overflow-x: hidden;
+
+}
+
+
+/* =========================================
+   04. EPILOGUE BACKGROUND
+========================================= */
+
+.epilogue {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 100vh;
+
+    min-height: 100dvh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 4rem 2rem;
+
+    overflow: hidden;
+
+    background: radial-gradient(
+
+        ellipse at center,
+
+        var(--soft-light) 0%,
+
+        var(--ivory) 75%,
+
+        #E9D8C3 100%
+
+    );
+
+    animation: enter-light 3s ease-out;
+
+}
+
+
+/* Enter the space of light */
+
+@keyframes enter-light {
+
+    from {
+
+        opacity: 0;
+
+    }
+
+    to {
+
+        opacity: 1;
+
+    }
+
+}
+
+
+/* =========================================
+   05. DIARY LAYOUT
+========================================= */
+
+.diary {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+
+    max-width: 65rem;
+
+    text-align: left;
+
+}
+
+
+#typing-text {
+
+    min-height: 2rem;
+
+    font-size: 1.5rem;
+
+    line-height: 1.9;
+
+    white-space: pre-wrap;
+
+    overflow-wrap: break-word;
+
+}
+
+
+/* =========================================
+   06. TYPEWRITER CURSOR
+========================================= */
+
+.typing::after {
+
+    content: "|";
+
+    color: var(--deep-gold);
+
+    animation: cursor-blink 1s step-end infinite;
+
+}
+
+
+@keyframes cursor-blink {
+
+    50% {
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* =========================================
+   07. FINAL MESSAGE
+========================================= */
+
+#final-message {
+
+    margin-top: 3rem;
+
+    text-align: center;
+
+    opacity: 0;
+
+    transition: opacity 2s ease;
+
+}
+
+
+#final-message.visible {
+
+    opacity: 1;
+
+}
+
+
+/* Artwork title */
+
+#final-line-one {
+
+    color: var(--earth-gold);
+
+    font-size: clamp(1.5rem, 2.4vw, 2.3rem);
+
+    line-height: 1.6;
+
+    letter-spacing: 0.025em;
+
+}
+
+
+/* Final statement */
+
+#final-line-two {
+
+    margin-top: 1.2rem;
+
+    color: var(--earth-gold);
+
+    font-size: clamp(1.1rem, 1.8vw, 1.7rem);
+
+    line-height: 1.8;
+
+    font-style: italic;
+
+}
+
+
+/* Soft light after the reflection is complete */
+
+#final-message.complete {
+
+    animation: final-light 4s ease forwards;
+
+}
+
+
+@keyframes final-light {
+
+    from {
+
+        text-shadow: none;
+
+    }
+
+    to {
+
+        text-shadow:
+            0 0 20px #D9B58355,
+            0 0 40px #D9B58333;
+
+    }
+
+}
+
+
+/* =========================================
+   08. GOLDEN THREAD — FULL SCREEN WIDTH
+========================================= */
+
+#golden-thread {
+
+    position: relative;
+
+    display: block;
+
+    width: 120vw;
+
+    min-width: 120vw;
+
+    max-width: none;
+
+    height: 110px;
+
+    flex-shrink: 0;
+
+    align-self: center;
+
+    margin-top: 2rem;
+
+    overflow: visible;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    transition: opacity 2s ease;
+
+}
+
+
+#golden-thread path {
+
+    fill: none;
+
+    stroke: url(#gold-gradient);
+
+    stroke-width: 1.2px;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    vector-effect: non-scaling-stroke;
+
+    stroke-dasharray: 1;
+
+    stroke-dashoffset: 1;
+
+    filter:
+        drop-shadow(0 0 3px #D9B58388)
+        drop-shadow(0 0 9px #D9B58355);
+
+}
+
+
+/* Reveal the golden thread */
+
+#golden-thread.show {
+
+    opacity: 1;
+
+}
+
+
+/* Draw the entire thread */
+
+#golden-thread.show path {
+
+    animation: draw-golden-thread 5s ease-in-out forwards;
+
+}
+
+
+@keyframes draw-golden-thread {
+
+    from {
+
+        stroke-dashoffset: 1;
+
+    }
+
+    to {
+
+        stroke-dashoffset: 0;
+
+    }
+
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #golden-thread.show path {
+
+        animation: none;
+
+        stroke-dashoffset: 0;
+
+    }
+
+}
+
+/* =========================================
+   09. AUTOPLAY START PROMPT
+========================================= */
+
+#start-prompt {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background: var(--ivory);
+
+    color: var(--earth-gold);
+
+    font-family: inherit;
+
+    font-size: 1rem;
+
+    letter-spacing: 0.08em;
+
+    border: none;
+
+    cursor: pointer;
+
+    z-index: 100;
+
+    animation: prompt-breathing 3s ease-in-out infinite;
+
+}
+
+
+@keyframes prompt-breathing {
+
+    0%, 100% {
+
+        color: var(--earth-gold);
+
+    }
+
+    50% {
+
+        color: var(--deep-gold);
+
+    }
+
+}
+
+
+#start-prompt:focus-visible {
+
+    outline: 2px solid var(--earth-gold);
+
+    outline-offset: -8px;
+
+}
+
+
+/* =========================================
+   10. TABLET AND SMALL LAPTOP
+========================================= */
+
+@media (max-width: 1146px) {
+
+    .diary {
+
+        max-width: 85%;
+
+    }
+
+
+    #typing-text {
+
+        font-size: 1.3rem;
+
+        line-height: 1.9;
+
+    }
+
+}
+
+
+/* =========================================
+   11. MOBILE
+========================================= */
+
+@media (max-width: 750px) {
+
+    .epilogue {
+
+        padding: 3rem 1.5rem;
+
+    }
+
+
+    .diary {
+
+        max-width: 100%;
+
+    }
+
+
+    #typing-text {
+
+        font-size: 1.1rem;
+
+        line-height: 1.8;
+
+    }
+
+
+    #final-message {
+
+        margin-top: 2.5rem;
+
+    }
+
+
+    #final-line-one {
+
+        font-size: 1.5rem;
+
+    }
+
+
+    #final-line-two {
+
+        font-size: 1.1rem;
+
+    }
+
+
+    #golden-thread {
+
+        height: 80px;
+
+        margin-top: 1.5rem;
+
+    }
+
+}
+
+
+/* =========================================
+   12. SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .epilogue {
+
+        padding: 2rem 1.5rem;
+
+    }
+
+
+    #typing-text {
+
+        font-size: 1rem;
+
+    }
+
+
+    #final-line-one {
+
+        font-size: 1.35rem;
+
+    }
+
+
+    #final-line-two {
+
+        font-size: 1rem;
+
+    }
+
+}
+
+
+/* =========================================
+   13. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}
