@@ -2543,15 +2543,15 @@ breakingChoice.addEventListener("click", () => {
 
     const SETTINGS = {
 
-        revealDelay: 7000,
+        revealDelay: 3500,
 
         optionsFade: 800,
 
         reflectionFade: 1500,
 
-        reflectionHold: 2000,
+        reflectionHold: 1800,
 
-        reflectionFadeOut: 2000,
+        reflectionFadeOut: 800,
 
         optionsReturn: 1500
 
@@ -3270,7 +3270,7 @@ breakingChoice.addEventListener("click", () => {
 
                     enableButtons(true);
 
-                }, motionDuration(7500));
+                }, motionDuration(3500));
 
             }, motionDuration(
                 SETTINGS.revealDelay

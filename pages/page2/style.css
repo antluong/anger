@@ -1,4 +1,3 @@
-
 /* =========================================
    WHAT HURT YOU, HURT ME
    PAGE 2 — THE RED THREAD
@@ -93,10 +92,8 @@ header {
 
     top: 0;
 
-    background: linear-gradient(
-        #100b0cee,
-        transparent
-    );
+    background: linear-gradient(#100b0cee,
+            transparent);
 
 }
 
@@ -109,10 +106,8 @@ footer {
 
     gap: 20px;
 
-    background: linear-gradient(
-        transparent,
-        #100b0cee
-    );
+    background: linear-gradient(transparent,
+            #100b0cee);
 
 }
 
@@ -357,17 +352,25 @@ a:focus-visible,
 
     /* Blend image edges into darkness */
 
-    -webkit-mask-image: radial-gradient(
-        ellipse at center,
-        black 55%,
-        transparent 95%
-    );
+    /* Softly blend all image edges into darkness */
 
-    mask-image: radial-gradient(
-        ellipse at center,
-        black 55%,
-        transparent 95%
-    );
+    -webkit-mask-image: radial-gradient(ellipse 48% 48% at center,
+            black 25%,
+            rgba(0, 0, 0, 0.95) 40%,
+            rgba(0, 0, 0, 0.65) 60%,
+            rgba(0, 0, 0, 0.25) 80%,
+            transparent 100%);
+
+    mask-image: radial-gradient(ellipse 48% 48% at center,
+            black 25%,
+            rgba(0, 0, 0, 0.95) 40%,
+            rgba(0, 0, 0, 0.65) 60%,
+            rgba(0, 0, 0, 0.25) 80%,
+            transparent 100%);
+    /* clip-path: shape(from 3% 50%,
+            curve to 97% 50% with 32% -30% / 68% -30%,
+            curve to 3% 50% with 68% 130% / 32% 130%,
+            close); */
 
 
     /* Official fade duration: 2 seconds */
@@ -402,8 +405,7 @@ a:focus-visible,
     opacity: 1;
 
     filter:
-        brightness(0.95)
-        saturate(0.85);
+        brightness(0.95) saturate(0.85);
 
 }
 
@@ -482,17 +484,13 @@ a:focus-visible,
 
     max-height: 52vh;
 
-    -webkit-mask-image: radial-gradient(
-        ellipse at center,
-        black 65%,
-        transparent 100%
-    );
+    -webkit-mask-image: radial-gradient(ellipse at center,
+            black 65%,
+            transparent 100%);
 
-    mask-image: radial-gradient(
-        ellipse at center,
-        black 65%,
-        transparent 100%
-    );
+    mask-image: radial-gradient(ellipse at center,
+            black 65%,
+            transparent 100%);
 
 }
 
@@ -544,11 +542,9 @@ a:focus-visible,
 
     margin: 0 0 12px;
 
-    font-size: clamp(
-        20px,
-        2vw,
-        32px
-    );
+    font-size: clamp(20px,
+            2vw,
+            32px);
 
     font-weight: 400;
 
@@ -565,11 +561,9 @@ a:focus-visible,
 
     margin: 0 0 15px;
 
-    font-size: clamp(
-        13px,
-        1.2vw,
-        18px
-    );
+    font-size: clamp(13px,
+            1.2vw,
+            18px);
 
     line-height: 1.6;
 
@@ -659,8 +653,7 @@ a:focus-visible,
     vector-effect: non-scaling-stroke;
 
     filter:
-        drop-shadow(0 2px 2px #000000cc)
-        drop-shadow(0 0 9px #E1060055);
+        drop-shadow(0 2px 2px #000000cc) drop-shadow(0 0 9px #E1060055);
 }
 
 
@@ -860,13 +853,11 @@ footer small {
     position: absolute;
     inset: 0;
 
-    background: radial-gradient(
-        ellipse at 50% 55%,
-        #351012 0%,
-        #180B0C 30%,
-        #080506 55%,
-        #030303 85%
-    );
+    background: radial-gradient(ellipse at 50% 55%,
+            #351012 0%,
+            #180B0C 30%,
+            #080506 55%,
+            #030303 85%);
 
     overflow: hidden;
 }
@@ -878,19 +869,15 @@ footer small {
     position: absolute;
     inset: 0;
 
-    background: linear-gradient(
-        90deg,
-        #020202 10%,
-        #0B0808 65%,
-        #2A1113 100%
-    );
+    background: linear-gradient(90deg,
+            #020202 10%,
+            #0B0808 65%,
+            #2A1113 100%);
 
-    clip-path: polygon(
-        0 0,
-        39% 18%,
-        39% 100%,
-        0 100%
-    );
+    clip-path: polygon(0 0,
+            39% 18%,
+            39% 100%,
+            0 100%);
 }
 
 
@@ -900,19 +887,15 @@ footer small {
     position: absolute;
     inset: 0;
 
-    background: linear-gradient(
-        90deg,
-        #381416,
-        #12090A 45%,
-        #020202 95%
-    );
+    background: linear-gradient(90deg,
+            #381416,
+            #12090A 45%,
+            #020202 95%);
 
-    clip-path: polygon(
-        61% 18%,
-        100% 0,
-        100% 100%,
-        61% 100%
-    );
+    clip-path: polygon(61% 18%,
+            100% 0,
+            100% 100%,
+            61% 100%);
 }
 
 
@@ -922,18 +905,14 @@ footer small {
     position: absolute;
     inset: 0;
 
-    background: linear-gradient(
-        to bottom,
-        #351012,
-        #050404
-    );
+    background: linear-gradient(to bottom,
+            #351012,
+            #050404);
 
-    clip-path: polygon(
-        39% 93%,
-        61% 93%,
-        100% 100%,
-        0 100%
-    );
+    clip-path: polygon(39% 93%,
+            61% 93%,
+            100% 100%,
+            0 100%);
 }
 
 
@@ -1015,12 +994,10 @@ footer small {
     position: absolute;
     inset: 0;
 
-    background: linear-gradient(
-        100deg,
-        #690B13,
-        #E10600 65%,
-        #FF4940
-    );
+    background: linear-gradient(100deg,
+            #690B13,
+            #E10600 65%,
+            #FF4940);
 
     opacity: 1;
 
@@ -1039,18 +1016,14 @@ footer small {
     inset: 0;
 
     background:
-        repeating-linear-gradient(
-            90deg,
+        repeating-linear-gradient(90deg,
             transparent 0px,
             rgba(0, 0, 0, 0.15) 3px,
-            transparent 6px
-        ),
-        linear-gradient(
-            100deg,
+            transparent 6px),
+        linear-gradient(100deg,
             #080505,
             #170C0D 85%,
-            #301516
-        );
+            #301516);
 
     border: 3px solid #211011;
 
@@ -1130,12 +1103,10 @@ footer small {
     position: absolute;
     inset: 0;
 
-    background: radial-gradient(
-        ellipse at 50% 55%,
-        transparent 18%,
-        rgba(0, 0, 0, 0.35) 50%,
-        rgba(0, 0, 0, 0.97) 100%
-    );
+    background: radial-gradient(ellipse at 50% 55%,
+            transparent 18%,
+            rgba(0, 0, 0, 0.35) 50%,
+            rgba(0, 0, 0, 0.97) 100%);
 
     pointer-events: none;
 }
@@ -1251,28 +1222,93 @@ footer small {
 
 
 /* =========================================
-   EYE VISION — FINAL VERSION
+   FINAL IMAGE SIZE AND SOFT EDGE MASK
+   SCENE 01 — SCENE 07
 ========================================= */
 
+.scene:not(#root) > img {
 
-.scene img,
-#root img {
+    /* Image position */
 
-    -webkit-mask-image: radial-gradient(
-        ellipse 51% 45% at center,
+    position: absolute;
+
+    top: 43%;
+
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+
+    /* Preserve the original image ratio */
+
+    width: auto;
+
+    height: auto;
+
+    max-width: 85vw;
+
+    max-height: 58vh;
+
+    object-fit: contain;
+
+
+    /* Blend all edges into darkness */
+
+    --image-mask: radial-gradient(
+        ellipse 49% 49% at center,
+
         black 30%,
-        rgba(0, 0, 0, 0.9) 50%,
-        rgba(0, 0, 0, 0.4) 75%,
+
+        rgba(0, 0, 0, 0.98) 45%,
+
+        rgba(0, 0, 0, 0.75) 60%,
+
+        rgba(0, 0, 0, 0.35) 80%,
+
         transparent 100%
     );
 
-    mask-image: radial-gradient(
-        ellipse 51% 45% at center,
-        black 30%,
-        rgba(0, 0, 0, 0.9) 50%,
-        rgba(0, 0, 0, 0.4) 75%,
-        transparent 100%
-    );
+    -webkit-mask-image: var(--image-mask);
+
+    mask-image: var(--image-mask);
+
+    -webkit-mask-repeat: no-repeat;
+
+    mask-repeat: no-repeat;
+
+    -webkit-mask-size: 100% 100%;
+
+    mask-size: 100% 100%;
+
+}
+
+
+/* Mobile image sizing */
+
+@media (max-width: 750px) {
+
+    .scene:not(#root) > img {
+
+        max-width: 95vw;
+
+        max-height: 38vh;
+
+        top: 41%;
+
+    }
+
+}
+
+
+/* Short screens */
+
+@media (max-height: 650px) {
+
+    .scene:not(#root) > img {
+
+        max-height: 32vh;
+
+    }
 
 }
 
@@ -1304,7 +1340,7 @@ body.door-active footer {
         bottom: 14%;
     }
 
-   }
+}
 
 
 /* =========================================
@@ -1422,8 +1458,7 @@ body.door-active footer {
     vector-effect: non-scaling-stroke;
 
     filter:
-        drop-shadow(0 0 5px #E1060055)
-        drop-shadow(0 0 9px #D9B58333);
+        drop-shadow(0 0 5px #E1060055) drop-shadow(0 0 9px #D9B58333);
 
     transition: opacity 2s ease;
 
@@ -1526,19 +1561,15 @@ body.door-active footer {
 
     clip-path: none;
 
-    -webkit-mask-image: radial-gradient(
-        ellipse 50% 48% at center,
-        black 40%,
-        rgba(0, 0, 0, 0.7) 70%,
-        transparent 100%
-    );
+    -webkit-mask-image: radial-gradient(ellipse 50% 48% at center,
+            black 40%,
+            rgba(0, 0, 0, 0.7) 70%,
+            transparent 100%);
 
-    mask-image: radial-gradient(
-        ellipse 50% 48% at center,
-        black 40%,
-        rgba(0, 0, 0, 0.7) 70%,
-        transparent 100%
-    );
+    mask-image: radial-gradient(ellipse 50% 48% at center,
+            black 40%,
+            rgba(0, 0, 0, 0.7) 70%,
+            transparent 100%);
 
     transition: filter 1.5s ease;
 
@@ -1641,8 +1672,7 @@ body.door-active footer {
 #root.ending-red .cycle-choice img {
 
     filter:
-        brightness(1.1)
-        saturate(1.4);
+        brightness(1.1) saturate(1.4);
 
 }
 
@@ -1671,8 +1701,7 @@ body.door-active footer {
 #root.ending-gold .breaking-choice img {
 
     filter:
-        brightness(1.35)
-        saturate(1.1);
+        brightness(1.35) saturate(1.1);
 
 }
 
@@ -1838,6 +1867,7 @@ body.ending-active footer {
     }
 
 }
+
 /* Hide the choice labels initially */
 
 #root .ending-choice span,
@@ -2057,9 +2087,7 @@ body.ending-active footer {
 
 /* Only active options can be clicked */
 
-.scene.active
-.memory-interaction.is-ready:not(.is-reflecting)
-.memory-choice:not(:disabled) {
+.scene.active .memory-interaction.is-ready:not(.is-reflecting) .memory-choice:not(:disabled) {
 
     pointer-events: auto;
 
@@ -2140,8 +2168,7 @@ body.ending-active footer {
 
 /* Hide options when a response is selected */
 
-.memory-interaction.is-reflecting
-.memory-options {
+.memory-interaction.is-reflecting .memory-options {
 
     opacity: 0;
 
@@ -2152,8 +2179,7 @@ body.ending-active footer {
 
 /* Reveal the reflection */
 
-.memory-interaction.show-reflection
-.memory-reflection {
+.memory-interaction.show-reflection .memory-reflection {
 
     opacity: 1;
 
@@ -2170,16 +2196,15 @@ body.ending-active footer {
 
 /* Slowly fade the reflection */
 
-.memory-interaction.fade-reflection
-.memory-reflection {
+.memory-interaction.fade-reflection .memory-reflection {
 
     opacity: 0;
 
     transition:
 
-        opacity 2s ease,
+        opacity 0.8s ease,
 
-        visibility 0s linear 2s;
+        visibility 0s linear 0.8s;
 
 }
 
@@ -2355,7 +2380,7 @@ body.ending-active footer {
 }
 
 /* =========================================
-   SEQUENTIAL MEMORY REVEAL
+   SEQUENTIAL MEMORY REVEAL — FASTER VERSION
    SCENE 01 — SCENE 07
 ========================================= */
 
@@ -2363,34 +2388,24 @@ body.ending-active footer {
 /* 01. PHOTO */
 
 .scene:not(#root) img {
-
     transition-delay: 0s;
-
 }
 
 .scene:not(#root).active img {
-
-    transition: opacity 1.5s ease;
-
+    transition: opacity 1s ease;
 }
 
 
 /* 02. TEXT CONTAINER */
 
 .scene:not(#root) .words {
-
     opacity: 0;
-
     transition: none;
-
 }
 
 .scene:not(#root).active .words {
-
     opacity: 1;
-
     transition: none;
-
 }
 
 
@@ -2400,24 +2415,20 @@ body.ending-active footer {
 .scene:not(#root) .words h2 {
 
     opacity: 0;
-
     transform: translateY(8px);
 
     transition:
-        opacity 2.5s ease,
-        transform 2.5s ease;
-
+        opacity 1s ease,
+        transform 1s ease;
 }
 
 .scene:not(#root).active .words h1,
 .scene:not(#root).active .words h2 {
 
     opacity: 1;
-
     transform: translateY(0);
 
-    transition-delay: 1.5s;
-
+    transition-delay: 1s;
 }
 
 
@@ -2426,43 +2437,35 @@ body.ending-active footer {
 .scene:not(#root) .words p {
 
     opacity: 0;
-
     transform: translateY(8px);
 
     transition:
-        opacity 3s ease,
-        transform 3s ease;
-
+        opacity 1.5s ease,
+        transform 1.5s ease;
 }
 
 .scene:not(#root).active .words p {
 
     opacity: 1;
-
     transform: translateY(0);
 
-    transition-delay: 4s;
-
+    transition-delay: 2s;
 }
 
 
 /* 05. INTERACTION CONTAINER */
 
 .scene:not(#root) .memory-interaction {
-
     transition: none;
-
 }
 
 .scene:not(#root).active
 .memory-interaction.is-ready {
 
     opacity: 1;
-
     visibility: visible;
 
     transition: none;
-
 }
 
 
@@ -2471,13 +2474,11 @@ body.ending-active footer {
 .scene:not(#root) .memory-question {
 
     opacity: 0;
-
     transform: translateY(8px);
 
     transition:
-        opacity 3.5s ease,
-        transform 3.5s ease;
-
+        opacity 1.5s ease,
+        transform 1.5s ease;
 }
 
 .scene:not(#root).active
@@ -2485,9 +2486,7 @@ body.ending-active footer {
 .memory-question {
 
     opacity: 1;
-
     transform: translateY(0);
-
 }
 
 
@@ -2496,13 +2495,11 @@ body.ending-active footer {
 .scene:not(#root) .memory-buttons {
 
     opacity: 0;
-
     transform: translateY(8px);
 
     transition:
-        opacity 4s ease,
-        transform 4s ease;
-
+        opacity 2s ease,
+        transform 2s ease;
 }
 
 .scene:not(#root).active
@@ -2510,11 +2507,9 @@ body.ending-active footer {
 .memory-buttons {
 
     opacity: 1;
-
     transform: translateY(0);
 
-    transition-delay: 3.5s;
-
+    transition-delay: 1.5s;
 }
 
 
@@ -2532,13 +2527,10 @@ body.ending-active footer {
     .scene:not(#root) .memory-buttons {
 
         animation: none !important;
-
         transition: none !important;
-
         transition-delay: 0s !important;
 
     }
-
 }
 
 @media (max-height: 650px) {
@@ -2692,16 +2684,15 @@ body.ending-active footer {
     position: absolute;
 
     top: 43%;
-
     left: 50%;
 
     transform: translate(-50%, -50%);
 
-    width: 60vw;
+    /* Enlarge the original image */
 
-    max-width: 1100px;
-
-    max-height: 46vh;
+    width: 80vw;
+    max-width: 1500px;
+    max-height: 60vh;
 
     object-fit: contain;
 
@@ -3169,6 +3160,67 @@ footer span {
         padding: 6px 10px;
 
         font-size: 13px;
+
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE IMAGE — FIX VISIBLE EDGES
+========================================= */
+
+.scene:not(#root) > img {
+
+    width: auto;
+
+    height: auto;
+
+    max-width: 85vw;
+
+    max-height: 55vh;
+
+    object-fit: contain;
+
+    --soft-mask: radial-gradient(
+        ellipse 49% 49% at center,
+        black 30%,
+        black 45%,
+        rgba(0, 0, 0, 0.75) 60%,
+        rgba(0, 0, 0, 0.35) 80%,
+        transparent 100%
+    );
+
+    -webkit-mask-image: var(--soft-mask);
+
+    mask-image: var(--soft-mask);
+
+    mask-size: 100% 100%;
+
+    mask-repeat: no-repeat;
+
+}
+
+/* Mobile */
+
+@media (max-width: 750px) {
+
+    .scene:not(#root) > img {
+
+        max-width: 95vw;
+
+        max-height: 38vh;
+
+    }
+
+}
+
+/* Short screens */
+
+@media (max-height: 650px) {
+
+    .scene:not(#root) > img {
+
+        max-height: 32vh;
 
     }
 
