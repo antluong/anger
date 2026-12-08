@@ -1063,7 +1063,7 @@ function showScene(index) {
 // The red thread appears from the left.
 //
 // Third:
-// Parents.png slowly fades into view.
+// Parents.webp slowly fades into view.
 //
 // Fourth:
 // The thread wraps around the first memory.
@@ -1120,7 +1120,7 @@ function startIntro() {
         drawAllThreads(currentThread);
 
 
-        // Reveal parents.png only when
+        // Reveal parents.webp only when
         // the thread physically reaches it.
 
         if (
@@ -1657,7 +1657,7 @@ const heartbeatAudio =
 // AUDIO SETTINGS
 // =========================================
 
-const MUSIC_VOLUME = 0.16;
+const MUSIC_VOLUME = 0.08;
 
 
 const AMBIENT_VOLUME = 0.05;
@@ -2524,4 +2524,1064 @@ breakingChoice.addEventListener("click", () => {
     chooseEnding("breaking");
 
 });
+
+
+
+// =========================================
+// WHAT HURT YOU, HURT ME
+// PAGE 2 — MEMORY INTERACTIONS
+// FINAL STORY CONTENT
+// =========================================
+
+
+(function initializeMemoryInteractions() {
+
+
+    // =====================================
+    // 01. TIMING SETTINGS
+    // =====================================
+
+    const SETTINGS = {
+
+        revealDelay: 7000,
+
+        optionsFade: 800,
+
+        reflectionFade: 1500,
+
+        reflectionHold: 2000,
+
+        reflectionFadeOut: 2000,
+
+        optionsReturn: 1500
+
+    };
+
+
+    const reduceMotion = window.matchMedia(
+
+        "(prefers-reduced-motion: reduce)"
+
+    );
+
+
+    // =====================================
+    // 02. STORY CONTENT
+    // =====================================
+
+    const memoryContent = {
+
+
+        // =================================
+        // SCENE 01 — THE RED THREAD
+        // Receiving pain
+        // =================================
+
+        parents: {
+
+            title: "The Red Thread",
+
+            mainText:
+                "You learned how anger felt before you could speak.",
+
+            narrative: "",
+
+            question:
+                "When anger fills the room, what do you do?",
+
+
+            options: [
+
+                {
+                    label: "Stay quiet",
+
+                    response:
+                        "Maybe silence will keep me safe."
+                },
+
+                {
+                    label: "Say sorry",
+
+                    response:
+                        "Maybe everything is my fault."
+                },
+
+                {
+                    label: "Watch their moods",
+
+                    response:
+                        "I need to know when it is safe to speak."
+                },
+
+                {
+                    label: "Try to make them happy",
+
+                    response:
+                        "Maybe if I am good enough, they will stop."
+                }
+
+            ]
+
+        },
+
+
+        // =================================
+        // SCENE 02 — SILENCE
+        // Internalizing pain
+        // =================================
+
+        violence: {
+
+            title: "Silence",
+
+            mainText:
+                "You learned to turn the pain inward, or build walls of anger around yourself.",
+
+            narrative: "",
+
+            question:
+                "What did the pain teach you to believe?",
+
+
+            options: [
+
+                {
+                    label: "I am not good enough.",
+
+                    response:
+                        "You begin to mistake your wounds for your worth."
+                },
+
+                {
+                    label: "My feelings do not matter.",
+
+                    response:
+                        "You bury your emotions until silence becomes familiar."
+                },
+
+                {
+                    label: "I must protect myself.",
+
+                    response:
+                        "Anger becomes the armor you wear to hide your vulnerability."
+                },
+
+                {
+                    label: "It is always someone else's fault.",
+
+                    response:
+                        "Blaming others becomes a way to avoid facing your own pain."
+                }
+
+            ]
+
+        },
+
+
+        // =================================
+        // SCENE 03 — NOWHERE TO HIDE
+        // Projecting pain
+        // =================================
+
+        friends: {
+
+            title: "Nowhere to hide",
+
+            mainText:
+                "You hoped the world outside would be different.",
+
+            narrative:
+                "Sometimes you became the one who was hurt. Sometimes you became the one who hurt others.",
+
+            question:
+                "How did you learn to survive among others?",
+
+
+            options: [
+
+                {
+                    label: "Make myself invisible",
+
+                    response:
+                        "Perhaps no one will notice me, and no one will hurt me."
+                },
+
+                {
+                    label: "Change myself to fit in",
+
+                    response:
+                        "You begin to lose yourself in the hope of being accepted."
+                },
+
+                {
+                    label: "Push everyone away",
+
+                    response:
+                        "Isolation becomes a place where you feel protected."
+                },
+
+                {
+                    label: "Hurt others before they hurt me",
+
+                    response:
+                        "You begin to seek power by making someone else feel powerless."
+                }
+
+            ]
+
+        },
+
+
+        // =================================
+        // SCENE 04 — LOST IN THE NOISE
+        // Seeking external validation
+        // =================================
+
+        network: {
+
+            title: "Lost in the noise",
+
+            mainText:
+                "You searched for somewhere to belong.",
+
+            narrative:
+                "Behind the screen, you searched for the things you could not find within yourself.",
+
+            question:
+                "What were you searching for behind the screen?",
+
+
+            options: [
+
+                {
+                    label: "Attention and validation",
+
+                    response:
+                        "Your sense of worth begins to depend on how others see you."
+                },
+
+                {
+                    label: "A better version of myself",
+
+                    response:
+                        "You compare your unseen struggles to the lives others choose to show."
+                },
+
+                {
+                    label: "An escape from loneliness",
+
+                    response:
+                        "Surrounded by countless voices, you still feel alone."
+                },
+
+                {
+                    label: "Someone to criticize",
+
+                    response:
+                        "Behind the screen, your unspoken anger finds someone else to hurt."
+                }
+
+            ]
+
+        },
+
+
+        // =================================
+        // SCENE 05 — ESCAPE
+        // Avoiding pain
+        // =================================
+
+        fall: {
+
+            title: "Escape",
+
+            mainText:
+                "You searched for relief.",
+
+            narrative:
+                "You reached for temporary pleasures, hoping to silence a pain that never truly left.",
+
+            question:
+                "What were you trying to escape from?",
+
+
+            options: [
+
+                {
+                    label: "The pain of my memories",
+
+                    response:
+                        "You try to forget, but what remains unresolved continues to follow you."
+                },
+
+                {
+                    label: "The weight of my emotions",
+
+                    response:
+                        "For a moment, you feel nothing. But the pain is still there."
+                },
+
+                {
+                    label: "The reality I live in",
+
+                    response:
+                        "Temporary pleasure becomes a refuge from a life you struggle to face."
+                },
+
+                {
+                    label: "The person I have become",
+
+                    response:
+                        "The more you try to escape yourself, the harder it becomes to find yourself again."
+                }
+
+            ]
+
+        },
+
+
+        // =================================
+        // SCENE 06 — THE ECHO
+        // Repeating pain
+        // =================================
+
+        couple: {
+
+            title: "The echo",
+
+            mainText:
+                "Could the pain become yours to pass on?",
+
+            narrative:
+                "Without realizing it, you began to treat those who loved you in the very ways you once feared being treated.",
+
+            question:
+                "When love touches your unhealed wounds, how do you respond?",
+
+
+            options: [
+
+                {
+                    label: "React with anger",
+
+                    response:
+                        "You hear the voices of your parents in your own words."
+                },
+
+                {
+                    label: "Control the person I love",
+
+                    response:
+                        "Your fear of being hurt becomes another person's loss of freedom."
+                },
+
+                {
+                    label: "Withdraw and remain silent",
+
+                    response:
+                        "The silence that once protected you becomes a distance between you and those who love you."
+                },
+
+                {
+                    label: "Blame them for how I feel",
+
+                    response:
+                        "You place the weight of your past on someone who did not create it."
+                },
+
+                {
+                    label: "Push them away",
+
+                    response:
+                        "In trying to protect yourself from pain, you may hurt the very person who wants to stay."
+                }
+
+            ]
+
+        },
+
+
+        // =================================
+        // SCENE 07 — THE PATTERN
+        // Recognizing pain
+        // =================================
+
+        recognize: {
+
+            title: "The pattern",
+
+            mainText:
+                "You begin to notice that the pain is not random.",
+
+            narrative:
+                "For the first time, you look within yourself instead of searching for answers in the world around you.",
+
+            question:
+                "What do you begin to question?",
+
+
+            options: [
+
+                {
+                    label: "Why do I react this way?",
+
+                    response:
+                        "Perhaps your reactions are echoes of experiences you never fully understood."
+                },
+
+                {
+                    label: "Why am I afraid of being hurt?",
+
+                    response:
+                        "The past may be gone, but parts of you are still trying to survive it."
+                },
+
+                {
+                    label: "Why am I becoming the person who hurt me?",
+
+                    response:
+                        "What once caused you pain may have quietly become part of the way you think, feel, and act."
+                },
+
+                {
+                    label: "Where did this pain begin?",
+
+                    response:
+                        "As you follow the thread, you begin to wonder whether this pain truly began with you."
+                }
+
+            ]
+
+        }
+
+    };
+
+
+    // =====================================
+    // 03. SHARED INTERACTION ENGINE
+    // =====================================
+
+    function createMemoryInteraction(
+        sceneId,
+        content
+    ) {
+
+
+        // Find the existing memory.
+
+        const scene =
+            document.getElementById(sceneId);
+
+
+        if (!scene) {
+
+            console.warn(
+                "Memory scene not found:",
+                sceneId
+            );
+
+            return;
+
+        }
+
+
+        const words =
+            scene.querySelector(".words");
+
+
+        if (!words) return;
+
+
+        // Prevent duplicate interactions.
+
+        if (
+            words.querySelector(".memory-interaction")
+        ) return;
+
+
+        // =================================
+        // 04. UPDATE EXISTING STORY TEXT
+        // =================================
+
+        const heading =
+            words.querySelector("h1, h2");
+
+
+        const mainText =
+            words.querySelector("p");
+
+
+        if (heading) {
+
+            heading.textContent =
+                content.title;
+
+        }
+
+
+        if (mainText) {
+
+            mainText.textContent =
+                content.mainText;
+
+        }
+
+
+        // Add additional narrative if needed.
+
+        if (content.narrative) {
+
+            const narrative =
+                document.createElement("p");
+
+
+            narrative.className =
+                "memory-narrative";
+
+
+            narrative.textContent =
+                content.narrative;
+
+
+            words.appendChild(narrative);
+
+        }
+
+
+        // =================================
+        // 05. CREATE INTERACTION ELEMENTS
+        // =================================
+
+        const interaction =
+            document.createElement("div");
+
+
+        interaction.className =
+            "memory-interaction";
+
+
+        // Options container.
+
+        const optionsContainer =
+            document.createElement("div");
+
+
+        optionsContainer.className =
+            "memory-options";
+
+
+        // Question.
+
+        const question =
+            document.createElement("div");
+
+
+        question.className =
+            "memory-question";
+
+
+        question.textContent =
+            content.question;
+
+
+        // Button container.
+
+        const buttonsContainer =
+            document.createElement("div");
+
+
+        buttonsContainer.className =
+            "memory-buttons";
+
+
+        buttonsContainer.setAttribute(
+            "role",
+            "group"
+        );
+
+
+        buttonsContainer.setAttribute(
+            "aria-label",
+            content.question
+        );
+
+
+        // Reflection container.
+
+        const reflection =
+            document.createElement("div");
+
+
+        reflection.className =
+            "memory-reflection";
+
+
+        reflection.setAttribute(
+            "aria-live",
+            "polite"
+        );
+
+
+        reflection.setAttribute(
+            "aria-atomic",
+            "true"
+        );
+
+
+        // =================================
+        // 06. STATE AND TIMERS
+        // =================================
+
+        const buttons = [];
+
+        const timers = new Set();
+
+
+        let busy = false;
+
+        let wasActive = false;
+
+
+        // Schedule an animation stage.
+
+        function schedule(
+            callback,
+            duration
+        ) {
+
+            const timer = setTimeout(() => {
+
+                timers.delete(timer);
+
+
+                // Do not continue an interaction
+                // after leaving its memory.
+
+                if (
+                    !scene.classList.contains("active")
+                ) {
+
+                    return;
+
+                }
+
+
+                callback();
+
+            }, duration);
+
+
+            timers.add(timer);
+
+        }
+
+
+        // Cancel pending animation stages.
+
+        function clearTimers() {
+
+            timers.forEach(timer => {
+
+                clearTimeout(timer);
+
+            });
+
+
+            timers.clear();
+
+        }
+
+
+        // Enable or disable all options.
+
+        function enableButtons(enabled) {
+
+            buttons.forEach(button => {
+
+                button.disabled = !enabled;
+
+            });
+
+        }
+
+
+        // Respect reduced motion.
+
+        function motionDuration(duration) {
+
+            return reduceMotion.matches
+                ? 0
+                : duration;
+
+        }
+
+
+        // =================================
+        // 07. RESET INTERACTION
+        // =================================
+
+        function resetInteraction() {
+
+            clearTimers();
+
+
+            busy = false;
+
+
+            interaction.classList.remove(
+
+                "is-ready",
+
+                "is-reflecting",
+
+                "show-reflection",
+
+                "fade-reflection"
+
+            );
+
+
+            reflection.textContent = "";
+
+
+            optionsContainer.inert = false;
+
+
+            enableButtons(false);
+
+        }
+
+
+        // =========================================
+        // 08. SEQUENTIAL REVEAL OPTIONS
+        // =========================================
+
+        function prepareInteraction() {
+
+            resetInteraction();
+
+            schedule(() => {
+
+                interaction.classList.add(
+                    "is-ready"
+                );
+
+                schedule(() => {
+
+                    enableButtons(true);
+
+                }, motionDuration(7500));
+
+            }, motionDuration(
+                SETTINGS.revealDelay
+            ));
+
+        }
+
+
+        // =================================
+        // 09. HANDLE VIEWER SELECTION
+        // =================================
+
+        function showResponse(response) {
+
+            if (busy) return;
+
+
+            if (
+                !scene.classList.contains("active")
+            ) return;
+
+
+            busy = true;
+
+
+            // Disable all options immediately.
+
+            enableButtons(false);
+
+
+            optionsContainer.inert = true;
+
+
+            // STAGE 01:
+            // Fade out the question and options.
+
+            interaction.classList.add(
+                "is-reflecting"
+            );
+
+
+            schedule(() => {
+
+
+                // STAGE 02:
+                // Reveal the inner reflection.
+
+                reflection.textContent =
+                    response;
+
+
+                interaction.classList.add(
+                    "show-reflection"
+                );
+
+
+                schedule(() => {
+
+
+                    // STAGE 03:
+                    // Allow time for reflection.
+
+                    schedule(() => {
+
+
+                        // STAGE 04:
+                        // Slowly release the text.
+
+                        interaction.classList.add(
+                            "fade-reflection"
+                        );
+
+
+                        schedule(() => {
+
+
+                            // STAGE 05:
+                            // Restore the options.
+
+                            interaction.classList.remove(
+
+                                "is-reflecting",
+
+                                "show-reflection",
+
+                                "fade-reflection"
+
+                            );
+
+
+                            reflection.textContent = "";
+
+
+                            schedule(() => {
+
+
+                                // Allow another choice.
+
+                                busy = false;
+
+
+                                optionsContainer.inert =
+                                    false;
+
+
+                                enableButtons(true);
+
+
+                            }, motionDuration(
+                                SETTINGS.optionsReturn
+                            ));
+
+
+                        }, motionDuration(
+                            SETTINGS.reflectionFadeOut
+                        ));
+
+
+                    }, SETTINGS.reflectionHold);
+
+
+                }, motionDuration(
+                    SETTINGS.reflectionFade
+                ));
+
+
+            }, motionDuration(
+                SETTINGS.optionsFade
+            ));
+
+        }
+
+
+        // =================================
+        // 10. CREATE ALL OPTION BUTTONS
+        // =================================
+
+        content.options.forEach(option => {
+
+
+            const button =
+                document.createElement("button");
+
+
+            button.type = "button";
+
+
+            button.className =
+                "memory-choice";
+
+
+            button.textContent =
+                option.label;
+
+
+            button.disabled = true;
+
+
+            button.addEventListener(
+                "click",
+                event => {
+
+                    event.preventDefault();
+
+                    event.stopPropagation();
+
+
+                    showResponse(
+                        option.response
+                    );
+
+                }
+            );
+
+
+            buttons.push(button);
+
+
+            buttonsContainer.appendChild(
+                button
+            );
+
+        });
+
+
+        // =================================
+        // 11. BUILD THE INTERACTION
+        // =================================
+
+        optionsContainer.appendChild(
+            question
+        );
+
+
+        optionsContainer.appendChild(
+            buttonsContainer
+        );
+
+
+        interaction.appendChild(
+            optionsContainer
+        );
+
+
+        interaction.appendChild(
+            reflection
+        );
+
+
+        scene.appendChild(
+            interaction
+        );
+
+
+        // =================================
+        // 12. OBSERVE THE ACTIVE MEMORY
+        // =================================
+
+        // This connects the interaction to
+        // the original scrolling system.
+        // No changes to showScene() are needed.
+
+        function updateSceneState() {
+
+
+            const isActive =
+                scene.classList.contains("active");
+
+
+            if (isActive === wasActive) return;
+
+
+            wasActive = isActive;
+
+
+            if (isActive) {
+
+                prepareInteraction();
+
+            } else {
+
+                resetInteraction();
+
+            }
+
+        }
+
+
+        const observer = new MutationObserver(
+
+            updateSceneState
+
+        );
+
+
+        observer.observe(scene, {
+
+            attributes: true,
+
+            attributeFilter: ["class"]
+
+        });
+
+
+        // Check the current state immediately.
+
+        updateSceneState();
+
+
+        // Clean up when leaving Page 2.
+
+        window.addEventListener(
+            "pagehide",
+            () => {
+
+                clearTimers();
+
+                observer.disconnect();
+
+            },
+            { once: true }
+        );
+
+    }
+
+
+    // =====================================
+    // 13. INITIALIZE ALL SEVEN MEMORIES
+    // =====================================
+
+    Object.entries(memoryContent).forEach(
+
+        ([sceneId, content]) => {
+
+            createMemoryInteraction(
+
+                sceneId,
+
+                content
+
+            );
+
+        }
+
+    );
+
+
+    console.log(
+        "Page 2 — Memory interactions initialized."
+    );
+
+
+})();
 

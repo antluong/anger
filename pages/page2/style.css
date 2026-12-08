@@ -993,7 +993,7 @@ footer small {
     inset: 0;
 
     background-image:
-        url("photos/parents.png");
+        url("photos/parents.webp");
 
     background-size: auto 50%;
 
@@ -1858,5 +1858,1318 @@ body.ending-active footer {
 #root.choices-interactive .ending-question {
 
     opacity: 1;
+
+}
+
+/* =========================================
+   MEMORY INTERACTIONS
+   WHAT HURT YOU, HURT ME
+   SCENE 01 — SCENE 07
+========================================= */
+
+
+/* =========================================
+   01. MEMORY LAYOUT
+========================================= */
+
+.scene:not(#root) .words {
+
+    bottom: 7%;
+
+    z-index: 6;
+
+}
+
+
+/* Additional narrative text */
+
+.scene:not(#root) .words .memory-narrative {
+
+    max-width: 850px;
+
+    margin: 8px auto 0;
+
+    color: #C8B5AC;
+
+    font-size: clamp(12px, 1vw, 16px);
+
+    line-height: 1.6;
+
+    font-weight: normal;
+
+}
+
+
+/* =========================================
+   02. INTERACTION CONTAINER
+========================================= */
+
+.memory-interaction {
+
+    --choice-border: #690B13;
+
+    --choice-hover: #E10600;
+
+    --reflection-color: #E8B9AF;
+
+
+    position: relative;
+
+    width: min(900px, 88vw);
+
+    margin: 18px auto 0;
+
+    display: grid;
+
+    align-items: center;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+
+        opacity 1.5s ease,
+
+        visibility 0s linear 1.5s;
+
+}
+
+
+/* Reveal after the memory appears */
+
+.scene.active .memory-interaction.is-ready {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transition:
+
+        opacity 1.5s ease,
+
+        visibility 0s;
+
+}
+
+
+/* =========================================
+   03. QUESTION AND OPTIONS
+========================================= */
+
+.memory-options,
+.memory-reflection {
+
+    grid-area: 1 / 1;
+
+}
+
+
+.memory-options {
+
+    opacity: 1;
+
+    transition: opacity 1.5s ease;
+
+}
+
+
+.memory-question {
+
+    margin: 0 auto 14px;
+
+    color: #C8B5AC;
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(14px, 1.1vw, 18px);
+
+    font-weight: normal;
+
+    font-style: italic;
+
+    text-align: center;
+
+    line-height: 1.5;
+
+}
+
+
+/* Horizontal arrangement */
+
+.memory-buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+}
+
+
+/* =========================================
+   04. OPTION BUTTONS
+========================================= */
+
+.memory-choice {
+
+    position: relative;
+
+    padding: 9px 15px;
+
+    background: rgba(16, 11, 12, 0.85);
+
+    border: 1px solid var(--choice-border);
+
+    border-radius: 2px;
+
+    color: #F2E8DE;
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(12px, 0.95vw, 15px);
+
+    font-weight: normal;
+
+    line-height: 1.4;
+
+    cursor: pointer;
+
+    pointer-events: none;
+
+    transition:
+
+        background-color 0.5s ease,
+
+        border-color 0.5s ease,
+
+        color 0.5s ease,
+
+        box-shadow 0.5s ease;
+
+}
+
+
+/* Only active options can be clicked */
+
+.scene.active
+.memory-interaction.is-ready:not(.is-reflecting)
+.memory-choice:not(:disabled) {
+
+    pointer-events: auto;
+
+}
+
+
+/* Hover and keyboard interaction */
+
+.memory-choice:not(:disabled):hover,
+.memory-choice:not(:disabled):focus-visible {
+
+    color: #F2E8DE;
+
+    background: #690B1333;
+
+    border-color: var(--choice-hover);
+
+    box-shadow: 0 0 15px #E1060022;
+
+}
+
+
+.memory-choice:focus-visible {
+
+    outline: 1px solid #D9B583;
+
+    outline-offset: 3px;
+
+}
+
+
+/* =========================================
+   05. INNER REFLECTION
+========================================= */
+
+.memory-reflection {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 85px;
+
+    padding: 12px 20px;
+
+    color: var(--reflection-color);
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(17px, 1.5vw, 25px);
+
+    font-weight: normal;
+
+    font-style: italic;
+
+    line-height: 1.6;
+
+    text-align: center;
+
+    text-shadow: 0 0 15px #690B1366;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+
+        opacity 1.5s ease,
+
+        visibility 0s linear 1.5s;
+
+}
+
+
+/* Hide options when a response is selected */
+
+.memory-interaction.is-reflecting
+.memory-options {
+
+    opacity: 0;
+
+    transition: opacity 0.8s ease;
+
+}
+
+
+/* Reveal the reflection */
+
+.memory-interaction.show-reflection
+.memory-reflection {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transition:
+
+        opacity 1.5s ease,
+
+        visibility 0s;
+
+}
+
+
+/* Slowly fade the reflection */
+
+.memory-interaction.fade-reflection
+.memory-reflection {
+
+    opacity: 0;
+
+    transition:
+
+        opacity 2s ease,
+
+        visibility 0s linear 2s;
+
+}
+
+
+/* =========================================
+   06. THE PATTERN — EMERGING WARMTH
+========================================= */
+
+#recognize .memory-interaction {
+
+    --choice-border: #9C573C;
+
+    --choice-hover: #D9B583;
+
+    --reflection-color: #D9B583;
+
+}
+
+
+#recognize .memory-question {
+
+    color: #D9B583;
+
+}
+
+
+#recognize .memory-choice:hover,
+#recognize .memory-choice:focus-visible {
+
+    background: #D9B58315;
+
+    box-shadow: 0 0 15px #D9B58322;
+
+}
+
+
+#recognize .memory-reflection {
+
+    text-shadow: 0 0 18px #D9B58333;
+
+}
+
+
+/* =========================================
+   07. BEFORE YOU — ADDITIONAL TEXT
+========================================= */
+
+#root .mother-words .mother-reflection {
+
+    max-width: 550px;
+
+    margin: 10px auto 0;
+
+    color: #C8B5AC;
+
+    font-size: clamp(12px, 1vw, 16px);
+
+    line-height: 1.6;
+
+}
+
+
+#root .ending-question {
+
+    margin-top: 18px;
+
+    color: #D9B583;
+
+    font-size: clamp(16px, 1.5vw, 23px);
+
+    font-style: italic;
+
+}
+
+
+/* =========================================
+   08. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 750px) {
+
+    .scene:not(#root) .words {
+
+        bottom: 7%;
+
+    }
+
+
+    .scene:not(#root) .words .memory-narrative {
+
+        font-size: 12px;
+
+        line-height: 1.5;
+
+    }
+
+
+    .memory-interaction {
+
+        width: 88vw;
+
+        margin-top: 12px;
+
+    }
+
+
+    .memory-buttons {
+
+        gap: 7px;
+
+    }
+
+
+    .memory-choice {
+
+        flex: 0 1 calc(50% - 7px);
+
+        padding: 8px 10px;
+
+        font-size: 12px;
+
+    }
+
+
+    .memory-question {
+
+        font-size: 13px;
+
+        margin-bottom: 10px;
+
+    }
+
+
+    .memory-reflection {
+
+        font-size: 17px;
+
+        padding: 10px;
+
+    }
+
+
+    #root .mother-words .mother-reflection {
+
+        font-size: 11px;
+
+        line-height: 1.4;
+
+    }
+
+
+    #root .ending-question {
+
+        font-size: 15px;
+
+    }
+
+}
+
+
+/* =========================================
+   09. SMALL VIEWPORTS
+========================================= */
+
+@media (max-height: 650px) {
+
+    .scene:not(#root) .words {
+
+        bottom: 5%;
+
+    }
+
+}
+
+/* =========================================
+   SEQUENTIAL MEMORY REVEAL
+   SCENE 01 — SCENE 07
+========================================= */
+
+
+/* 01. PHOTO */
+
+.scene:not(#root) img {
+
+    transition-delay: 0s;
+
+}
+
+.scene:not(#root).active img {
+
+    transition: opacity 1.5s ease;
+
+}
+
+
+/* 02. TEXT CONTAINER */
+
+.scene:not(#root) .words {
+
+    opacity: 0;
+
+    transition: none;
+
+}
+
+.scene:not(#root).active .words {
+
+    opacity: 1;
+
+    transition: none;
+
+}
+
+
+/* 03. TITLE */
+
+.scene:not(#root) .words h1,
+.scene:not(#root) .words h2 {
+
+    opacity: 0;
+
+    transform: translateY(8px);
+
+    transition:
+        opacity 2.5s ease,
+        transform 2.5s ease;
+
+}
+
+.scene:not(#root).active .words h1,
+.scene:not(#root).active .words h2 {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+    transition-delay: 1.5s;
+
+}
+
+
+/* 04. DESCRIPTION */
+
+.scene:not(#root) .words p {
+
+    opacity: 0;
+
+    transform: translateY(8px);
+
+    transition:
+        opacity 3s ease,
+        transform 3s ease;
+
+}
+
+.scene:not(#root).active .words p {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+    transition-delay: 4s;
+
+}
+
+
+/* 05. INTERACTION CONTAINER */
+
+.scene:not(#root) .memory-interaction {
+
+    transition: none;
+
+}
+
+.scene:not(#root).active
+.memory-interaction.is-ready {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transition: none;
+
+}
+
+
+/* 06. QUESTION */
+
+.scene:not(#root) .memory-question {
+
+    opacity: 0;
+
+    transform: translateY(8px);
+
+    transition:
+        opacity 3.5s ease,
+        transform 3.5s ease;
+
+}
+
+.scene:not(#root).active
+.memory-interaction.is-ready
+.memory-question {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+
+/* 07. OPTIONS */
+
+.scene:not(#root) .memory-buttons {
+
+    opacity: 0;
+
+    transform: translateY(8px);
+
+    transition:
+        opacity 4s ease,
+        transform 4s ease;
+
+}
+
+.scene:not(#root).active
+.memory-interaction.is-ready
+.memory-buttons {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+    transition-delay: 3.5s;
+
+}
+
+
+/* 08. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .scene:not(#root) img,
+    .scene:not(#root) .words,
+    .scene:not(#root) .words h1,
+    .scene:not(#root) .words h2,
+    .scene:not(#root) .words p,
+    .scene:not(#root) .memory-interaction,
+    .scene:not(#root) .memory-question,
+    .scene:not(#root) .memory-buttons {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        transition-delay: 0s !important;
+
+    }
+
+}
+
+@media (max-height: 650px) {
+
+    .memory-interaction {
+
+        margin-top: 10px;
+
+    }
+
+
+    .memory-question {
+
+        margin-bottom: 8px;
+
+    }
+
+
+    .memory-choice {
+
+        padding: 6px 10px;
+
+    }
+
+}
+
+
+/* =========================================
+   10. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .memory-interaction,
+
+    .memory-options,
+
+    .memory-choice,
+
+    .memory-reflection {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}
+
+/* =========================================
+   PAGE 2 — FINAL CINEMATIC LAYOUT
+   SCENE 01 — SCENE 07
+========================================= */
+
+
+/* =========================================
+   01. TITLE AND DESCRIPTION
+========================================= */
+
+.scene:not(#root) .words {
+
+    position: absolute;
+
+    top: 8%;
+
+    bottom: auto;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 88vw;
+
+    max-width: 1150px;
+
+    text-align: center;
+
+    z-index: 6;
+
+    pointer-events: none;
+
+}
+
+
+/* Scene title */
+
+.scene:not(#root) .words h2,
+.scene:not(#root) .words h1 {
+
+    font-size: clamp(28px, 3.2vw, 46px);
+
+    font-weight: normal;
+
+    line-height: 1.2;
+
+    letter-spacing: 0.035em;
+
+    color: #F2E8DE;
+
+    margin-bottom: 14px;
+
+    text-shadow:
+
+        0 0 15px #690B1344,
+
+        0 2px 8px #100B0C;
+
+}
+
+
+/* Main description */
+
+.scene:not(#root) .words p {
+
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+    font-size: clamp(16px, 1.5vw, 21px);
+
+    line-height: 1.6;
+
+    color: #F2E8DE;
+
+}
+
+
+/* Additional narrative */
+
+.scene:not(#root) .words .memory-narrative {
+
+    max-width: 950px;
+
+    margin: 8px auto 0;
+
+    font-size: clamp(14px, 1.25vw, 18px);
+
+    line-height: 1.5;
+
+    color: #C8B5AC;
+
+}
+
+
+/* =========================================
+   02. CENTER PHOTO
+========================================= */
+
+.scene:not(#root) img {
+
+    position: absolute;
+
+    top: 43%;
+
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 60vw;
+
+    max-width: 1100px;
+
+    max-height: 46vh;
+
+    object-fit: contain;
+
+}
+
+
+/* =========================================
+   03. QUESTION AND CHOICES POSITION
+========================================= */
+
+.scene:not(#root) .memory-interaction {
+
+    position: absolute;
+
+    top: 68%;
+
+    bottom: auto;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 90vw;
+
+    max-width: 1400px;
+
+    margin: 0;
+
+    text-align: center;
+
+    z-index: 10;
+
+}
+
+
+/* Question */
+
+.scene:not(#root) .memory-question {
+
+    font-size: clamp(18px, 1.9vw, 26px);
+
+    font-style: italic;
+
+    line-height: 1.4;
+
+    color: #F2E8DE;
+
+    margin-bottom: 22px;
+
+    text-shadow: 0 2px 10px #100B0C;
+
+}
+
+
+/* =========================================
+   04. CHOICE BUTTONS
+========================================= */
+
+.scene:not(#root) .memory-buttons {
+
+    display: flex;
+
+    flex-direction: row;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    align-items: stretch;
+
+    gap: 14px;
+
+}
+
+
+/* Individual choice */
+
+.scene:not(#root) .memory-choice {
+
+    flex: 0 1 260px;
+
+    min-height: 64px;
+
+    padding: 14px 18px;
+
+    border: 1px solid var(--choice-border);
+
+    border-radius: 6px;
+
+    background: rgba(16, 11, 12, 0.88);
+
+    color: #F2E8DE;
+
+    font-size: clamp(15px, 1.25vw, 20px);
+
+    font-family: Georgia, serif;
+
+    line-height: 1.45;
+
+    text-align: center;
+
+    white-space: normal;
+
+    box-shadow: 0 0 12px #690B1315;
+
+}
+
+
+/* Red hover glow */
+
+.scene:not(#root) .memory-choice:not(:disabled):hover {
+
+    background: #690B1333;
+
+    border-color: var(--choice-hover);
+
+    box-shadow:
+
+        0 0 12px #E1060033,
+
+        inset 0 0 10px #E1060011;
+
+}
+
+
+/* =========================================
+   05. FIVE OPTIONS — THE ECHO
+========================================= */
+
+#couple .memory-choice {
+
+    flex-basis: 220px;
+
+}
+
+
+/* =========================================
+   06. REFLECTION TEXT
+========================================= */
+
+.scene:not(#root) .memory-reflection {
+
+    min-height: 110px;
+
+    max-width: 950px;
+
+    margin: 0 auto;
+
+    padding: 12px 24px;
+
+    font-size: clamp(20px, 2vw, 27px);
+
+    font-style: italic;
+
+    line-height: 1.6;
+
+    text-align: center;
+
+    color: var(--reflection-color);
+
+    text-shadow:
+
+        0 0 15px #690B1366,
+
+        0 2px 8px #100B0C;
+
+}
+
+
+/* =========================================
+   07. THE PATTERN — GOLDEN TRANSITION
+========================================= */
+
+#recognize .words h2,
+#recognize .words h1 {
+
+    color: #D9B583;
+
+}
+
+
+#recognize .memory-question {
+
+    color: #D9B583;
+
+}
+
+
+#recognize .memory-choice:not(:disabled):hover {
+
+    background: #D9B58315;
+
+    border-color: #D9B583;
+
+    box-shadow: 0 0 18px #D9B58333;
+
+}
+
+
+#recognize .memory-reflection {
+
+    color: #D9B583;
+
+}
+
+
+/* =========================================
+   08. SCROLL INSTRUCTION
+========================================= */
+
+footer {
+
+    font-size: 15px;
+
+    letter-spacing: 0.12em;
+
+    color: #A89790;
+
+}
+
+
+/* Keep scroll instruction subtle */
+
+footer p,
+footer small,
+footer span {
+
+    font-size: inherit;
+
+    color: inherit;
+
+}
+
+
+/* =========================================
+   09. TABLET AND SMALL LAPTOP
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .scene:not(#root) .words {
+
+        top: 7%;
+
+    }
+
+
+    .scene:not(#root) img {
+
+        width: 70vw;
+
+        max-height: 42vh;
+
+    }
+
+
+    .scene:not(#root) .memory-interaction {
+
+        top: 66%;
+
+    }
+
+
+    .scene:not(#root) .memory-choice {
+
+        flex-basis: 21%;
+
+        padding: 10px 12px;
+
+        font-size: 15px;
+
+    }
+
+
+    #couple .memory-choice {
+
+        flex-basis: 17%;
+
+    }
+
+}
+
+
+/* =========================================
+   10. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 750px) {
+
+    .scene:not(#root) .words {
+
+        top: 5%;
+
+        width: 90vw;
+
+    }
+
+
+    .scene:not(#root) .words h2,
+    .scene:not(#root) .words h1 {
+
+        font-size: 30px;
+
+        margin-bottom: 8px;
+
+    }
+
+
+    .scene:not(#root) .words p {
+
+        font-size: 15px;
+
+        line-height: 1.5;
+
+    }
+
+
+    .scene:not(#root) .words .memory-narrative {
+
+        font-size: 13px;
+
+        line-height: 1.4;
+
+    }
+
+
+    .scene:not(#root) img {
+
+        top: 41%;
+
+        width: 88vw;
+
+        max-height: 34vh;
+
+    }
+
+
+    .scene:not(#root) .memory-interaction {
+
+        top: 60%;
+
+        width: 90vw;
+
+    }
+
+
+    .scene:not(#root) .memory-question {
+
+        font-size: 18px;
+
+        margin-bottom: 14px;
+
+    }
+
+
+    .scene:not(#root) .memory-buttons {
+
+        gap: 8px;
+
+    }
+
+
+    .scene:not(#root) .memory-choice,
+    #couple .memory-choice {
+
+        flex: 0 1 calc(50% - 4px);
+
+        min-height: 48px;
+
+        padding: 8px 10px;
+
+        font-size: 13px;
+
+    }
+
+
+    .scene:not(#root) .memory-reflection {
+
+        font-size: 19px;
+
+        line-height: 1.5;
+
+        padding: 10px;
+
+    }
+
+
+    footer {
+
+        font-size: 11px;
+
+        letter-spacing: 0.08em;
+
+    }
+
+}
+
+
+/* =========================================
+   11. SHORT SCREENS
+========================================= */
+
+@media (max-height: 650px) {
+
+    .scene:not(#root) .words {
+
+        top: 4%;
+
+    }
+
+
+    .scene:not(#root) .words h2,
+    .scene:not(#root) .words h1 {
+
+        font-size: 28px;
+
+        margin-bottom: 5px;
+
+    }
+
+
+    .scene:not(#root) .words p {
+
+        font-size: 14px;
+
+    }
+
+
+    .scene:not(#root) .words .memory-narrative {
+
+        font-size: 12px;
+
+    }
+
+
+    .scene:not(#root) img {
+
+        top: 42%;
+
+        max-height: 32vh;
+
+    }
+
+
+    .scene:not(#root) .memory-interaction {
+
+        top: 60%;
+
+    }
+
+
+    .scene:not(#root) .memory-question {
+
+        font-size: 17px;
+
+        margin-bottom: 8px;
+
+    }
+
+
+    .scene:not(#root) .memory-choice {
+
+        min-height: 40px;
+
+        padding: 6px 10px;
+
+        font-size: 13px;
+
+    }
 
 }
