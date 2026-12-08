@@ -2582,12 +2582,12 @@ breakingChoice.addEventListener("click", () => {
             title: "The Red Thread",
 
             mainText:
-                "You learned how anger felt before you could speak.",
+                "Before you understood the world, you were already learning how to survive in it.",
 
             narrative: "",
 
             question:
-                "When anger fills the room, what do you do?",
+                "What did you learn to do to feel safe?",
 
 
             options: [

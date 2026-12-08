@@ -67,17 +67,16 @@ backgroundMusic.volume = MUSIC_VOLUME;
 // 03. DIARY CONTENT
 // =========================================
 
-const message = `For a long time,
-I thought the anger belonged to me.
+const message = `I was once a wounded child.
 
-I carried pain that I did not understand.
-I became afraid of the very things I learned to repeat.
+So were you.
 
-Now I see that you were once a child, too.
-You carried wounds that existed before me.
+I cannot undo what hurt us.
 
-Understanding your pain does not erase mine.
-But I no longer want pain to decide who I become.`;
+But I can choose what grows from it.
+
+What hurt you, hurt me.
+It doesn't have to hurt another.`;
 
 
 // Final reflection
