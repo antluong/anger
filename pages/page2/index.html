@@ -428,38 +428,30 @@ C520 340, 565 470, 690 470
 
     <!-- Background music — The Flashback -->
 
-    <audio id="background-music" preload="auto" autoplay loop>
+   <audio id="background-music"
+    preload="auto" autoplay loop>
+    <source src="audio/flashback.mp3" type="audio/mpeg">
+</audio>
 
-        <source src="audio/flashback.mp3" type="audio/mpeg">
+<audio id="ambient-audio"
+    preload="metadata" loop>
+    <source src="audio/ambient.mp3" type="audio/mpeg">
+</audio>
 
-    </audio>
+<audio id="door-audio"
+    preload="auto">
+    <source src="audio/door.mp3" type="audio/mpeg">
+</audio>
 
-    <audio id="ambient-audio" preload="auto" loop>
+<audio id="argument-audio"
+    preload="metadata" loop>
+    <source src="audio/argument.mp3" type="audio/mpeg">
+</audio>
 
-        <source src="audio/ambient.mp3" type="audio/mpeg">
-
-    </audio>
-
-
-    <audio id="door-audio" preload="auto">
-
-        <source src="audio/door.mp3" type="audio/mpeg">
-
-    </audio>
-
-
-    <audio id="argument-audio" preload="auto" loop>
-
-        <source src="audio/argument.mp3" type="audio/mpeg">
-
-    </audio>
-
-
-    <audio id="heartbeat-audio" preload="auto" loop>
-
-        <source src="audio/heartbeat.mp3" type="audio/mpeg">
-
-    </audio>
+<audio id="heartbeat-audio"
+    preload="metadata" loop>
+    <source src="audio/heartbeat.mp3" type="audio/mpeg">
+</audio>
 
 
 </body>

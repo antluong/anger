@@ -39,14 +39,14 @@ const reduced = window.matchMedia(
 
 // Door animation
 
-const DOOR_DURATION = 5000;
+const DOOR_DURATION = 3000;
 
-const DOOR_FADE_DURATION = 1500;
+const DOOR_FADE_DURATION = 1000;
 
 
 // Red thread opening animation
 
-const INTRO_DURATION = 10000;
+const INTRO_DURATION = 5000;
 
 
 // Image reveal position
@@ -574,7 +574,7 @@ function createThread() {
 
             1,
 
-            Math.ceil(length / 2)
+            Math.ceil(length / 4)
 
         );
 

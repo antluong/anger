@@ -818,7 +818,7 @@ footer small {
 /* Door animation settings */
 
 :root {
-    --door-duration: 5s;
+    --door-duration: 3s;
     --door-angle: -40deg;
     --camera-zoom: 4;
 }
