@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,10 +6,11 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
     <title>
-        The Transformation | What Hurt You, Hurt Me
+        After you | What Hurt You, Hurt Me
     </title>
 
     <link rel="stylesheet" href="style.css">
@@ -21,109 +23,187 @@
 <body>
 
     <!-- =====================================
-         PAGE 3 — THE TRANSFORMATION
+         PAGE 3 — AFTER YOU
+         THE TRANSFORMATION
     ====================================== -->
 
-    <main class="epilogue">
+    <main class="transformation">
 
 
-        <!-- START EXPERIENCE
-             Only appears if autoplay is blocked -->
+        <!-- Emerging golden light -->
 
-        <button id="start-prompt" type="button" hidden>
+        <div class="ambient-light"
+            aria-hidden="true">
+        </div>
 
-            Click anywhere to begin.
 
-        </button>
+       
+
+        <!-- =================================
+             TITLE AND DESCRIPTION
+        ================================== -->
+
+        <header class="final-heading">
+
+            <h1 class="reveal title">
+                After you
+            </h1>
+
+            <p class="reveal description">
+
+                Some stories do not have to end
+                the way they began.
+
+            </p>
+
+        </header>
 
 
         <!-- =================================
-             DIARY
+             MOTHER AND CHILD
         ================================== -->
 
-        <article class="diary" aria-label="A reflection on inherited pain">
+        <figure class="mother-artwork reveal">
 
+            <img
+                src="photos/after-you-mother.webp"
 
-            <!-- Main reflection -->
+                alt="A mother and child surrounded by warm light,
+                     connected through a transforming thread">
 
-            <p id="typing-text"></p>
-
-
-            <!-- Final message -->
-
-            <div id="final-message">
-
-                <p id="final-line-one"></p>
-
-                <p id="final-line-two"></p>
-
-            </div>
-
-
-        </article>
+        </figure>
 
 
         <!-- =================================
-             GOLDEN THREAD
+             THE FINAL REFLECTION
         ================================== -->
 
-        <svg id="golden-thread" viewBox="0 0 1600 160" preserveAspectRatio="none" aria-hidden="true">
+        <section class="reflection"
+            aria-label="A reflection on inherited pain">
 
-            <defs>
 
-                <linearGradient id="gold-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <p class="reveal reflection-one">
 
-                    <stop offset="0%" stop-color="#B88746" />
+                I was once a wounded child.
 
-                    <stop offset="25%" stop-color="#D9B583" />
+            </p>
 
-                    <stop offset="50%" stop-color="#E8C995" />
 
-                    <stop offset="75%" stop-color="#D9B583" />
+            <p class="reveal reflection-two">
 
-                    <stop offset="100%" stop-color="#B88746" />
+                So were you.
 
-                </linearGradient>
+            </p>
 
-            </defs>
 
-            <path pathLength="1" d="M -100 80
+            <p class="reveal reflection-three">
 
-           C 100 80, 200 25, 400 65
+                I cannot undo what hurt us.
 
-           S 650 125, 800 80
+            </p>
 
-           S 1050 30, 1200 75
 
-           S 1450 100, 1700 80" />
+            <p class="reveal reflection-four">
 
-        </svg>
+                But I can choose what grows from it.
 
+            </p>
+
+
+        </section>
+
+
+        <!-- =================================
+             CENTRAL MESSAGE
+        ================================== -->
+
+        <section class="final-message">
+
+            <p class="reveal final-line-one">
+
+                What hurt you, hurt me.
+
+            </p>
+
+            <p class="reveal final-line-two">
+
+                It doesn't have to hurt another.
+
+            </p>
+
+        </section>
+
+
+       
+       <!-- =====================================
+     FINAL HORIZONTAL GOLDEN THREAD
+====================================== -->
+
+<svg id="golden-thread"
+    viewBox="0 0 1440 160"
+    preserveAspectRatio="none"
+    aria-hidden="true">
+
+    <defs>
+
+        <linearGradient id="gold-gradient"
+            x1="0%" y1="0%"
+            x2="100%" y2="0%">
+
+            <stop offset="0%"
+                stop-color="#B88746"/>
+
+            <stop offset="25%"
+                stop-color="#D9B583"/>
+
+            <stop offset="50%"
+                stop-color="#FFE4A8"/>
+
+            <stop offset="75%"
+                stop-color="#D9B583"/>
+
+            <stop offset="100%"
+                stop-color="#B88746"/>
+
+        </linearGradient>
+
+    </defs>
+
+    <path
+        pathLength="1"
+
+        d="M -50 80
+
+           C 150 80, 220 20, 380 65
+
+           S 620 125, 780 80
+
+           S 1020 30, 1160 75
+
+           S 1340 100, 1490 80"
+
+    />
+
+</svg>
 
     </main>
 
 
     <!-- =====================================
-         AUDIO
+         BACKGROUND MUSIC
     ====================================== -->
 
-    <!-- Typewriter sound -->
+    <audio id="background-music"
+        preload="auto" loop>
 
-    <audio id="typing-sound" preload="auto">
-
-        <source src="audio/typing-synced.mp3" type="audio/mpeg">
-
-    </audio>
-
-
-    <!-- Background music -->
-
-    <audio id="background-music" preload="auto" loop>
-
-        <source src="audio/typing-bg.mp3" type="audio/mpeg">
+        <source
+            src="audio/soundbg.m4a"
+            type="audio/mp4">
 
     </audio>
 
+
+    
 
 </body>
 

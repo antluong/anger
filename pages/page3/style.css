@@ -1,33 +1,37 @@
 
 /* =========================================
    WHAT HURT YOU, HURT ME
-   PAGE 3 — THE TRANSFORMATION
+   PAGE 3 — AFTER YOU
 ========================================= */
 
 
 /* =========================================
-   01. COLOR PALETTE
+   01. OFFICIAL COLOR PALETTE
 ========================================= */
 
 :root {
 
+    --black: #100B0C;
+
+    --red: #E10600;
+
+    --crimson: #690B13;
+
     --ivory: #F2E8DE;
-
-    --soft-light: #FFF8F0;
-
-    --font: #594536;
 
     --gold: #D9B583;
 
     --deep-gold: #B88746;
 
-    --earth-gold: #80613A;
+    --warm-light: #FFE4A8;
+
+    --earth: #422015;
 
 }
 
 
 /* =========================================
-   02. CSS RESET
+   02. RESET
 ========================================= */
 
 *,
@@ -38,7 +42,6 @@
 
 }
 
-
 * {
 
     margin: 0;
@@ -47,40 +50,21 @@
 
 }
 
-
 html {
 
     font-size: 100%;
 
 }
 
-
-[hidden] {
-
-    display: none !important;
-
-}
-
-
-/* =========================================
-   03. GENERAL STYLING
-========================================= */
-
 body {
 
     min-height: 100vh;
 
-    min-height: 100dvh;
+    background: var(--black);
 
-    background-color: var(--ivory);
+    color: var(--ivory);
 
-    color: var(--font);
-
-    font-family: "Courier New", monospace;
-
-    font-size: 1rem;
-
-    line-height: 1.8;
+    font-family: Georgia, serif;
 
     overflow-x: hidden;
 
@@ -88,12 +72,14 @@ body {
 
 
 /* =========================================
-   04. EPILOGUE BACKGROUND
+   03. MAIN CINEMATIC ENVIRONMENT
 ========================================= */
 
-.epilogue {
+.transformation {
 
     position: relative;
+
+    isolation: isolate;
 
     width: 100%;
 
@@ -105,34 +91,64 @@ body {
 
     flex-direction: column;
 
-    justify-content: center;
-
     align-items: center;
 
-    padding: 4rem 2rem;
+    padding: 3vh 4vw 4vh;
 
     overflow: hidden;
 
-    background: radial-gradient(
+    background:
 
-        ellipse at center,
-
-        var(--soft-light) 0%,
-
-        var(--ivory) 75%,
-
-        #E9D8C3 100%
-
-    );
-
-    animation: enter-light 3s ease-out;
+        radial-gradient(
+            ellipse at 50% 48%,
+            #50301E 0%,
+            #281613 40%,
+            #100B0C 75%
+        );
 
 }
 
 
-/* Enter the space of light */
+/* =========================================
+   04. EMERGING GOLDEN LIGHT
+========================================= */
 
-@keyframes enter-light {
+.ambient-light {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -2;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+            ellipse 43% 37% at 50% 48%,
+            #FFF0CB 0%,
+            #E8BD7D 28%,
+            #B8874677 55%,
+            transparent 100%
+        ),
+
+        radial-gradient(
+            ellipse at 22% 28%,
+            #690B1355,
+            transparent 50%
+        );
+
+    opacity: 0;
+
+    animation:
+
+        light-emerges 6s ease-out forwards;
+
+}
+
+
+@keyframes light-emerges {
 
     from {
 
@@ -150,59 +166,43 @@ body {
 
 
 /* =========================================
-   05. DIARY LAYOUT
+   05. SHARED REVEAL ANIMATION
 ========================================= */
 
-.diary {
+.reveal {
 
-    position: relative;
+    opacity: 0;
 
-    z-index: 2;
+    animation-name: memory-emerges;
 
-    width: 100%;
+    animation-duration: 2s;
 
-    max-width: 65rem;
+    animation-timing-function: ease-out;
 
-    text-align: left;
-
-}
-
-
-#typing-text {
-
-    min-height: 2rem;
-
-    font-size: 1.5rem;
-
-    line-height: 1.9;
-
-    white-space: pre-wrap;
-
-    overflow-wrap: break-word;
+    animation-fill-mode: forwards;
 
 }
 
 
-/* =========================================
-   06. TYPEWRITER CURSOR
-========================================= */
+@keyframes memory-emerges {
 
-.typing::after {
-
-    content: "|";
-
-    color: var(--deep-gold);
-
-    animation: cursor-blink 1s step-end infinite;
-
-}
-
-
-@keyframes cursor-blink {
-
-    50% {
+    from {
 
         opacity: 0;
+
+        transform: translateY(10px);
+
+        filter: blur(7px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+        filter: blur(0);
 
     }
 
@@ -210,83 +210,527 @@ body {
 
 
 /* =========================================
-   07. FINAL MESSAGE
+   06. TITLE AND DESCRIPTION
 ========================================= */
 
-#final-message {
+.final-heading {
 
-    margin-top: 3rem;
+    position: relative;
+
+    z-index: 3;
+
+    width: 95%;
 
     text-align: center;
-
-    opacity: 0;
-
-    transition: opacity 2s ease;
 
 }
 
 
-#final-message.visible {
+.title {
+
+    color: var(--gold);
+
+    font-size: clamp(32px, 3.5vw, 52px);
+
+    font-weight: normal;
+
+    letter-spacing: 0.045em;
+
+    line-height: 1.2;
+
+    text-shadow:
+
+        0 0 12px #D9B58355,
+
+        0 0 30px #B8874633;
+
+    animation-delay: 1s;
+
+}
+
+
+.description {
+
+    margin-top: 12px;
+
+    color: var(--ivory);
+
+    font-size: clamp(16px, 1.5vw, 23px);
+
+    line-height: 1.6;
+
+    animation-delay: 2.5s;
+
+}
+
+
+/* =========================================
+   07. MOTHER AND CHILD ARTWORK
+========================================= */
+
+.mother-artwork {
+
+    position: relative;
+
+    z-index: 0;
+
+    width: min(95vw, 1200px);
+
+    margin: 0 auto;
+
+    animation-delay: 3s;
+
+    animation-duration: 3s;
+
+}
+
+
+.mother-artwork img {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    max-height: 32vh;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    /* Blend the artwork into darkness */
+
+    --mother-mask: radial-gradient(
+
+        ellipse 49% 49% at center,
+
+        black 40%,
+
+        black 60%,
+
+        rgba(0, 0, 0, 0.8) 75%,
+
+        rgba(0, 0, 0, 0.35) 90%,
+
+        transparent 100%
+
+    );
+
+    -webkit-mask-image: var(--mother-mask);
+
+    mask-image: var(--mother-mask);
+
+}
+
+
+/* =========================================
+   08. THE REFLECTION
+========================================= */
+
+.reflection {
+
+    position: relative;
+
+    z-index: 3;
+
+    width: min(90vw, 1100px);
+
+    text-align: center;
+
+    padding: 1vh 3vw;
+
+}
+
+
+.reflection p {
+
+    color: var(--earth);
+
+    font-size: clamp(18px, 1.8vw, 28px);
+
+    font-weight: 400;
+
+    line-height: 1.5;
+
+    margin: 0 0 1.7vh;
+
+    text-shadow:
+
+        0 0 12px #FFE4A888,
+
+        0 0 25px #FFE4A844;
+
+}
+
+
+/* Reflection timing */
+
+.reflection-one {
+
+    animation-delay: 6s;
+
+}
+
+.reflection-two {
+
+    animation-delay: 8s;
+
+}
+
+.reflection-three {
+
+    animation-delay: 10s;
+
+}
+
+.reflection-four {
+
+    animation-delay: 12s;
+
+}
+
+
+/* =========================================
+   09. CENTRAL MESSAGE
+========================================= */
+
+.final-message {
+
+    position: relative;
+
+    z-index: 3;
+
+    width: min(92vw, 1100px);
+
+    margin-top: 1vh;
+
+    text-align: center;
+
+}
+
+
+.final-message p {
+
+    color: #491E14;
+
+    font-size: clamp(24px, 2.8vw, 43px);
+
+    line-height: 1.3;
+
+    font-style: italic;
+
+    font-weight: 400;
+
+    text-shadow:
+
+        0 0 15px #FFE4A8AA,
+
+        0 0 35px #FFE4A877;
+
+}
+
+
+.final-line-one {
+
+    animation-delay: 15s;
+
+}
+
+
+.final-line-two {
+
+    animation-delay: 17s;
+
+}
+
+
+/* =========================================
+   10. CONTINUOUS HEALING THREAD
+========================================= */
+
+#healing-thread {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    z-index: 2;
+
+    overflow: visible;
+
+    pointer-events: none;
+
+}
+
+
+#healing-thread path {
+
+    fill: none;
+
+    stroke: url(#healing-gradient);
+
+    stroke-width: 1.3px;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    vector-effect: non-scaling-stroke;
+
+    stroke-dasharray: 1;
+
+    stroke-dashoffset: 1;
+
+    filter:
+
+        drop-shadow(0 0 3px #D9B583AA)
+
+        drop-shadow(0 0 9px #B8874677);
+
+    animation:
+
+        draw-healing-thread
+        19s ease-in-out 2s forwards;
+
+}
+
+
+@keyframes draw-healing-thread {
+
+    from {
+
+        stroke-dashoffset: 1;
+
+    }
+
+    to {
+
+        stroke-dashoffset: 0;
+
+    }
+
+}
+
+
+/* =========================================
+   11. THE SEED OF TRANSFORMATION
+========================================= */
+
+.seed-artwork {
+
+    position: relative;
+
+    z-index: 1;
+
+    width: min(90vw, 1000px);
+
+    margin-top: 0;
+
+    animation-delay: 19s;
+
+    animation-duration: 3s;
+
+}
+
+
+.seed-artwork img {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    max-height: 23vh;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    --seed-mask: radial-gradient(
+
+        ellipse 49% 49% at center,
+
+        black 45%,
+
+        black 65%,
+
+        rgba(0, 0, 0, 0.6) 82%,
+
+        transparent 100%
+
+    );
+
+    -webkit-mask-image: var(--seed-mask);
+
+    mask-image: var(--seed-mask);
+
+}
+
+
+/* =========================================
+   12. BEGIN AGAIN
+========================================= */
+
+.final-navigation {
+
+    position: relative;
+
+    z-index: 5;
+
+    margin-top: auto;
+
+    padding: 2vh 0 1vh;
+
+    text-align: center;
+
+    animation-delay: 23s;
+
+}
+
+
+#begin-again {
+
+    display: inline-flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 25px;
+
+    color: var(--gold);
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(15px, 1.4vw, 20px);
+
+    letter-spacing: 0.28em;
+
+    text-decoration: none;
+
+    padding: 10px;
+
+    transition:
+
+        color 1s ease,
+
+        text-shadow 1s ease;
+
+}
+
+
+/* Thin golden decorative lines */
+
+#begin-again::before,
+#begin-again::after {
+
+    content: "";
+
+    width: 50px;
+
+    height: 1px;
+
+    background: var(--deep-gold);
+
+    opacity: 0.7;
+
+}
+
+
+#begin-again:hover {
+
+    color: #FFE4A8;
+
+    text-shadow:
+
+        0 0 15px #D9B583AA;
+
+}
+
+
+#begin-again:focus-visible {
+
+    outline: 1px solid var(--gold);
+
+    outline-offset: 5px;
+
+}
+
+
+/* =========================================
+   13. SOUND CONTROL
+========================================= */
+
+#sound-toggle {
+
+    position: fixed;
+
+    right: 18px;
+
+    bottom: 15px;
+
+    z-index: 20;
+
+    border: 1px solid #D9B58333;
+
+    background: #100B0CBB;
+
+    color: var(--gold);
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    letter-spacing: 0.04em;
+
+    padding: 8px 12px;
+
+    border-radius: 3px;
+
+    cursor: pointer;
+
+    opacity: 0.7;
+
+    transition: opacity 0.5s ease;
+
+}
+
+
+#sound-toggle:hover,
+#sound-toggle:focus-visible {
 
     opacity: 1;
 
 }
 
 
-/* Artwork title */
+/* =========================================
+   14. TABLET
+========================================= */
 
-#final-line-one {
+@media (max-width: 1100px) {
 
-    color: var(--earth-gold);
+    .reflection p {
 
-    font-size: clamp(1.5rem, 2.4vw, 2.3rem);
-
-    line-height: 1.6;
-
-    letter-spacing: 0.025em;
-
-}
-
-
-/* Final statement */
-
-#final-line-two {
-
-    margin-top: 1.2rem;
-
-    color: var(--earth-gold);
-
-    font-size: clamp(1.1rem, 1.8vw, 1.7rem);
-
-    line-height: 1.8;
-
-    font-style: italic;
-
-}
-
-
-/* Soft light after the reflection is complete */
-
-#final-message.complete {
-
-    animation: final-light 4s ease forwards;
-
-}
-
-
-@keyframes final-light {
-
-    from {
-
-        text-shadow: none;
+        margin-bottom: 1.5vh;
 
     }
 
-    to {
+    .mother-artwork {
 
-        text-shadow:
-            0 0 20px #D9B58355,
-            0 0 40px #D9B58333;
+        width: 100%;
+
+    }
+
+    .mother-artwork img {
+
+        max-height: 30vh;
 
     }
 
@@ -294,7 +738,528 @@ body {
 
 
 /* =========================================
-   08. GOLDEN THREAD — FULL SCREEN WIDTH
+   15. MOBILE
+========================================= */
+
+@media (max-width: 750px) {
+
+    .transformation {
+
+        padding: 5vh 5vw;
+
+    }
+
+    .title {
+
+        font-size: 36px;
+
+    }
+
+    .description {
+
+        font-size: 16px;
+
+    }
+
+    .mother-artwork {
+
+        width: 100vw;
+
+        margin: 3vh auto;
+
+    }
+
+    .mother-artwork img {
+
+        max-height: none;
+
+        object-fit: contain;
+
+    }
+
+    .reflection {
+
+        width: 95%;
+
+    }
+
+    .reflection p {
+
+        font-size: 18px;
+
+        margin-bottom: 18px;
+
+    }
+
+    .final-message {
+
+        margin: 2vh 0;
+
+    }
+
+    .final-message p {
+
+        font-size: 25px;
+
+    }
+
+    .seed-artwork {
+
+        width: 100vw;
+
+    }
+
+    .seed-artwork img {
+
+        max-height: none;
+
+        object-fit: contain;
+
+    }
+
+    #begin-again {
+
+        font-size: 14px;
+
+        gap: 15px;
+
+    }
+
+    #begin-again::before,
+    #begin-again::after {
+
+        width: 25px;
+
+    }
+
+}
+
+
+/* =========================================
+   16. SHORT SCREENS
+========================================= */
+
+@media (max-height: 700px)
+and (min-width: 751px) {
+
+    .title {
+
+        font-size: 32px;
+
+    }
+
+    .description {
+
+        font-size: 16px;
+
+    }
+
+    .mother-artwork img {
+
+        max-height: 28vh;
+
+    }
+
+    .reflection p {
+
+        font-size: 18px;
+
+        margin-bottom: 8px;
+
+    }
+
+    .final-message p {
+
+        font-size: 27px;
+
+    }
+
+    .seed-artwork img {
+
+        max-height: 19vh;
+
+    }
+
+}
+
+
+/* =========================================
+   17. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+    .reveal,
+    .ambient-light {
+
+        opacity: 1;
+
+        transform: none;
+
+        filter: none;
+
+    }
+
+    #healing-thread path {
+
+        stroke-dashoffset: 0;
+
+    }
+
+}
+
+/* =========================================
+   FINAL MOMENT — PEACE AND STILLNESS
+========================================= */
+
+.transformation {
+
+    padding-bottom: 6vh;
+
+}
+
+.seed-artwork {
+
+    margin-top: 2vh;
+
+    margin-bottom: 3vh;
+
+}
+/* =========================================
+   FINAL CLIMAX — THE CENTRAL MESSAGE
+========================================= */
+
+
+/* 01. MAIN MESSAGE CONTAINER */
+
+.final-message {
+
+    position: relative;
+
+    z-index: 10;
+
+    width: 95%;
+
+    max-width: 1500px;
+
+    margin: 3vh auto;
+
+    padding: 3vh 1vw;
+
+    text-align: center;
+
+}
+
+
+/* 02. SHARED FINAL TEXT STYLE */
+
+.final-message p {
+
+    font-family: Georgia, serif;
+
+    font-style: italic;
+
+    font-weight: normal;
+
+    line-height: 1.4;
+
+    opacity: 0;
+
+    letter-spacing: 0.025em;
+
+    animation: final-words-reveal
+        6s ease-in-out forwards;
+
+}
+
+
+/* 03. MAIN ARTWORK TITLE */
+
+.final-message .final-line-one {
+
+    font-size: clamp(32px, 5vw, 80px);
+
+    color: #FFE4A8;
+
+    animation-delay: 20s;
+
+    text-shadow:
+        0 0 15px #D9B58399,
+        0 0 35px #B8874666,
+        0 0 65px #D9B58344;
+
+}
+
+
+/* 04. FINAL MESSAGE */
+
+.final-message .final-line-two {
+
+    margin-top: 18px;
+
+    font-size: clamp(25px, 3.7vw, 58px);
+
+    color: #F2E8DE;
+
+    animation-delay: 27s;
+
+    text-shadow:
+        0 0 15px #D9B58377,
+        0 0 30px #B8874644;
+
+}
+
+
+/* 05. SLOW CINEMATIC REVEAL */
+
+@keyframes final-words-reveal {
+
+    0% {
+
+        opacity: 0;
+
+        filter: blur(12px);
+
+        transform: scale(0.94);
+
+    }
+
+    50% {
+
+        opacity: 0.55;
+
+        filter: blur(3px);
+
+    }
+
+    100% {
+
+        opacity: 1;
+
+        filter: blur(0);
+
+        transform: scale(1);
+
+    }
+
+}
+
+
+/* 06. SOFT GOLDEN SPOTLIGHT */
+
+.final-message::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: -60% -10%;
+
+    z-index: -1;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(217, 181, 131, 0.2) 0%,
+        rgba(184, 135, 70, 0.12) 35%,
+        transparent 75%
+    );
+
+    filter: blur(35px);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    animation: final-spotlight
+        10s ease-in-out 19s forwards;
+
+}
+
+
+@keyframes final-spotlight {
+
+    from {
+
+        opacity: 0;
+
+    }
+
+    to {
+
+        opacity: 1;
+
+    }
+
+}
+
+
+/* 07. DIM EARLIER TEXT AND IMAGES */
+
+.final-heading,
+.reflection {
+
+    animation: soften-surroundings
+        5s ease-in-out 19s forwards;
+
+}
+
+
+.mother-artwork {
+
+    animation:
+        memory-emerges 3s ease-out 3s forwards,
+        soften-surroundings 5s ease-in-out 19s forwards;
+
+}
+
+
+@keyframes soften-surroundings {
+
+    from {
+
+        opacity: 1;
+
+    }
+
+    to {
+
+        opacity: 0.4;
+
+    }
+
+}
+
+
+/* 08. SOFTEN THE BACKGROUND LIGHT */
+
+.ambient-light {
+
+    animation:
+        light-emerges 6s ease-out forwards,
+        soften-ambient-light 5s ease-in-out 19s forwards;
+
+}
+
+
+@keyframes soften-ambient-light {
+
+    from {
+
+        opacity: 1;
+
+    }
+
+    to {
+
+        opacity: 0.25;
+
+    }
+
+}
+
+
+/* 09. SEED APPEARS BEFORE FINAL MESSAGE */
+
+.seed-artwork {
+
+    animation-delay: 15s;
+
+    animation-duration: 3s;
+
+}
+
+
+/* 10. GOLDEN THREAD COMPLETES FIRST */
+
+#healing-thread path {
+
+    animation:
+        draw-healing-thread
+        16s ease-in-out 2s forwards;
+
+}
+
+
+/* 11. MOBILE RESPONSIVENESS */
+
+@media (max-width: 750px) {
+
+    .final-message {
+
+        width: 100%;
+
+        padding: 2vh 0;
+
+    }
+
+    .final-message .final-line-one {
+
+        font-size: clamp(28px, 7vw, 45px);
+
+    }
+
+    .final-message .final-line-two {
+
+        font-size: clamp(23px, 5.5vw, 36px);
+
+    }
+
+}
+
+
+/* 12. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .final-message p {
+
+        animation: none !important;
+
+        opacity: 1;
+
+        filter: none;
+
+        transform: none;
+
+    }
+
+    .final-heading,
+    .reflection,
+    .mother-artwork {
+
+        animation: none !important;
+
+        opacity: 1;
+
+    }
+
+    .ambient-light {
+
+        opacity: 0.25;
+
+    }
+
+    .final-message::before {
+
+        animation: none !important;
+
+        opacity: 1;
+
+    }
+
+}
+/* =========================================
+   FINAL GOLDEN THREAD — PEACE AND STILLNESS
 ========================================= */
 
 #golden-thread {
@@ -303,9 +1268,11 @@ body {
 
     display: block;
 
-    width: 120vw;
+    /* Extend beyond both screen edges */
 
-    min-width: 120vw;
+    width: 100vw;
+
+    min-width: 100vw;
 
     max-width: none;
 
@@ -313,20 +1280,28 @@ body {
 
     flex-shrink: 0;
 
-    align-self: center;
+    margin-top: 2vh;
 
-    margin-top: 2rem;
+    margin-bottom: 0;
 
     overflow: visible;
 
     pointer-events: none;
 
+    z-index: 2;
+
     opacity: 0;
 
-    transition: opacity 2s ease;
+    /* Appear after the final message */
+
+    animation:
+        golden-thread-reveal
+        3s ease-in-out 35s forwards;
 
 }
 
+
+/* Golden thread appearance */
 
 #golden-thread path {
 
@@ -346,75 +1321,207 @@ body {
 
     stroke-dashoffset: 1;
 
+    /* Soft golden glow */
+
     filter:
-        drop-shadow(0 0 3px #D9B58388)
-        drop-shadow(0 0 9px #D9B58355);
+
+        drop-shadow(0 0 3px #D9B583AA)
+
+        drop-shadow(0 0 9px #D9B58366);
+
+    /* Slowly draw from left to right */
+
+    animation:
+        draw-final-golden-thread
+        7s ease-in-out 35s forwards;
 
 }
 
 
-/* Reveal the golden thread */
+/* Fade in */
 
-#golden-thread.show {
-
-    opacity: 1;
-
-}
-
-
-/* Draw the entire thread */
-
-#golden-thread.show path {
-
-    animation: draw-golden-thread 5s ease-in-out forwards;
-
-}
-
-
-@keyframes draw-golden-thread {
+@keyframes golden-thread-reveal {
 
     from {
-
-        stroke-dashoffset: 1;
-
+        opacity: 0;
     }
 
     to {
+        opacity: 1;
+    }
 
+}
+
+
+/* Draw the entire golden thread */
+
+@keyframes draw-final-golden-thread {
+
+    from {
+        stroke-dashoffset: 1;
+    }
+
+    to {
         stroke-dashoffset: 0;
+    }
+
+}
+
+
+/* Bottom spacing */
+
+.transformation {
+
+    padding-bottom: 2vh;
+
+}
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 750px) {
+
+    #golden-thread {
+
+        height: 70px;
+
+        margin-top: 1vh;
 
     }
 
 }
 
 
-/* Accessibility */
+/* Reduced motion accessibility */
 
 @media (prefers-reduced-motion: reduce) {
 
-    #golden-thread.show path {
+    #golden-thread {
 
-        animation: none;
+        opacity: 1;
+
+        animation: none !important;
+
+    }
+
+    #golden-thread path {
 
         stroke-dashoffset: 0;
+
+        animation: none !important;
 
     }
 
 }
 
+
 /* =========================================
-   09. AUTOPLAY START PROMPT
+   PAGE 3 — AFTER YOU
+   FINAL RESPONSIVE LAYOUT
 ========================================= */
 
-#start-prompt {
 
-    position: fixed;
+/* =========================================
+   01. RESPONSIVE SETTINGS
+========================================= */
 
-    inset: 0;
+:root {
+
+    --page-padding: 3vh;
+
+    --artwork-height: 34vh;
+
+    --artwork-width: 80vw;
+
+    --section-gap: 2vh;
+
+    --title-size: clamp(30px, 3vw, 48px);
+
+    --description-size: clamp(15px, 1.4vw, 21px);
+
+    --reflection-size: clamp(17px, 1.6vw, 25px);
+
+    --final-title-size: clamp(32px, 5vw, 80px);
+
+    --final-text-size: clamp(25px, 3.5vw, 56px);
+
+}
+
+
+/* =========================================
+   02. MAIN PAGE LAYOUT
+========================================= */
+
+.transformation {
+
+    min-height: 100vh;
+    min-height: 100dvh;
 
     width: 100%;
 
-    height: 100%;
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: var(--section-gap);
+
+    padding: var(--page-padding) 4vw;
+
+    overflow: hidden;
+
+}
+
+
+/* =========================================
+   03. TITLE AND DESCRIPTION
+========================================= */
+
+.final-heading {
+
+    width: 100%;
+
+    flex-shrink: 0;
+
+    opacity: 1;
+
+    animation: none;
+
+}
+
+
+.final-heading .title {
+
+    font-size: var(--title-size);
+
+    color: #D9B583;
+
+    margin: 0;
+
+}
+
+
+.final-heading .description {
+
+    font-size: var(--description-size);
+
+    color: #F2E8DE;
+
+    margin-top: 10px;
+
+    line-height: 1.5;
+
+}
+
+
+/* =========================================
+   04. MOTHER AND CHILD IMAGE
+========================================= */
+
+.mother-artwork {
 
     display: flex;
 
@@ -422,71 +1529,294 @@ body {
 
     align-items: center;
 
-    background: var(--ivory);
+    width: var(--artwork-width);
 
-    color: var(--earth-gold);
+    max-width: 1300px;
 
-    font-family: inherit;
+    margin: 0 auto;
 
-    font-size: 1rem;
+    flex-shrink: 0;
 
-    letter-spacing: 0.08em;
-
-    border: none;
-
-    cursor: pointer;
-
-    z-index: 100;
-
-    animation: prompt-breathing 3s ease-in-out infinite;
+    animation:
+        memory-emerges 3s ease-out 3s forwards,
+        soften-artwork 5s ease-in-out 19s forwards;
 
 }
 
 
-@keyframes prompt-breathing {
+.mother-artwork img {
 
-    0%, 100% {
+    display: block;
 
-        color: var(--earth-gold);
+    /* Preserve the actual image ratio */
 
-    }
+    width: auto;
 
-    50% {
+    height: auto;
 
-        color: var(--deep-gold);
+    max-width: 100%;
 
-    }
+    max-height: var(--artwork-height);
+
+    object-fit: contain;
+
+
+    /* Warm cinematic lighting */
+
+    filter:
+        brightness(1.08)
+        contrast(1.03)
+        saturate(1.08);
+
+
+    /* Soft image edges */
+
+    --mother-mask: radial-gradient(
+        ellipse 49% 49% at center,
+        black 45%,
+        black 65%,
+        rgba(0, 0, 0, 0.8) 80%,
+        rgba(0, 0, 0, 0.3) 93%,
+        transparent 100%
+    );
+
+    -webkit-mask-image: var(--mother-mask);
+
+    mask-image: var(--mother-mask);
 
 }
 
 
-#start-prompt:focus-visible {
+/* Keep the artwork visible at the end */
 
-    outline: 2px solid var(--earth-gold);
+@keyframes soften-artwork {
 
-    outline-offset: -8px;
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0.85;
+    }
 
 }
 
 
 /* =========================================
-   10. TABLET AND SMALL LAPTOP
+   05. REFLECTION TEXT
 ========================================= */
 
-@media (max-width: 1146px) {
+.reflection {
 
-    .diary {
+    position: relative;
 
-        max-width: 85%;
+    width: 100%;
 
-    }
+    max-width: 1100px;
+
+    padding: 0;
+
+    margin: 0;
+
+    flex-shrink: 0;
+
+    animation: none;
+
+}
 
 
-    #typing-text {
+.reflection p {
 
-        font-size: 1.3rem;
+    color: #F2E8DE;
 
-        line-height: 1.9;
+    font-size: var(--reflection-size);
+
+    line-height: 1.5;
+
+    margin: 0 0 0.8vh;
+
+    text-shadow: 0 2px 10px #100B0C;
+
+}
+
+
+.reflection p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+/* =========================================
+   06. CENTRAL MESSAGE
+========================================= */
+
+.final-message {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 1600px;
+
+    margin: 1.5vh auto 0;
+
+    padding: 1vh 0;
+
+    flex-shrink: 0;
+
+    z-index: 10;
+
+}
+
+
+.final-message .final-line-one {
+
+    font-size: var(--final-title-size);
+
+    color: #FFE4A8;
+
+    line-height: 1.25;
+
+    animation-delay: 20s;
+
+    animation-duration: 6s;
+
+}
+
+
+.final-message .final-line-two {
+
+    font-size: var(--final-text-size);
+
+    color: #F2E8DE;
+
+    line-height: 1.3;
+
+    margin-top: 1.5vh;
+
+    animation-delay: 27s;
+
+    animation-duration: 6s;
+
+}
+
+
+/* =========================================
+   07. BACKGROUND LIGHT
+========================================= */
+
+.ambient-light {
+
+    background:
+
+        radial-gradient(
+            ellipse 45% 45% at 50% 42%,
+            #D9B58355 0%,
+            #B8874644 35%,
+            #9C573C22 65%,
+            transparent 100%
+        ),
+
+        radial-gradient(
+            ellipse at 20% 30%,
+            #690B1322,
+            transparent 55%
+        );
+
+    animation:
+        light-emerges 6s ease-out forwards;
+
+}
+
+
+/* Spotlight behind the central message */
+
+.final-message::before {
+
+    inset: -40% -10%;
+
+    background: radial-gradient(
+        ellipse at center,
+        #D9B58322,
+        #B8874611 40%,
+        transparent 75%
+    );
+
+    filter: blur(35px);
+
+}
+
+
+/* =========================================
+   08. FINAL GOLDEN THREAD
+========================================= */
+
+#golden-thread {
+
+    display: block;
+
+    width: 100vw;
+
+    min-width: 100vw;
+
+    max-width: none;
+
+    height: clamp(35px, 6vh, 90px);
+
+    margin: 1vh 0 0;
+
+    flex-shrink: 0;
+
+    pointer-events: none;
+
+    animation-delay: 35s;
+
+}
+
+
+#golden-thread path {
+
+    stroke-width: 1.2px;
+
+    animation-delay: 35s;
+
+    animation-duration: 7s;
+
+}
+
+
+/* Remove unused seed artwork */
+
+.seed-artwork {
+
+    display: none;
+
+}
+
+
+/* =========================================
+   09. LARGE DESKTOP
+   1920px and above
+========================================= */
+
+@media (min-width: 1920px) {
+
+    :root {
+
+        --artwork-width: 75vw;
+
+        --artwork-height: 35vh;
+
+        --title-size: 52px;
+
+        --description-size: 23px;
+
+        --reflection-size: 26px;
+
+        --final-title-size: 84px;
+
+        --final-text-size: 58px;
 
     }
 
@@ -494,60 +1824,125 @@ body {
 
 
 /* =========================================
-   11. MOBILE
+   10. ULTRAWIDE MONITORS
+   21:9 and wider
 ========================================= */
 
-@media (max-width: 750px) {
+@media (min-aspect-ratio: 21/9) {
 
-    .epilogue {
+    :root {
 
-        padding: 3rem 1.5rem;
+        --artwork-height: 32vh;
 
-    }
+        --artwork-width: 65vw;
 
+        --section-gap: 1vh;
 
-    .diary {
+        --title-size: 40px;
 
-        max-width: 100%;
+        --description-size: 18px;
 
-    }
+        --reflection-size: 21px;
 
+        --final-title-size: 64px;
 
-    #typing-text {
-
-        font-size: 1.1rem;
-
-        line-height: 1.8;
+        --final-text-size: 44px;
 
     }
 
+}
 
-    #final-message {
 
-        margin-top: 2.5rem;
+/* =========================================
+   11. LAPTOP — SHORTER SCREEN HEIGHT
+========================================= */
+
+@media (max-height: 850px)
+and (min-width: 901px) {
+
+    :root {
+
+        --page-padding: 2vh;
+
+        --artwork-height: 30vh;
+
+        --section-gap: 1.2vh;
+
+        --title-size: 34px;
+
+        --description-size: 17px;
+
+        --reflection-size: 18px;
+
+        --final-title-size: clamp(36px, 4.5vw, 62px);
+
+        --final-text-size: clamp(26px, 3vw, 43px);
 
     }
 
+    .reflection p {
 
-    #final-line-one {
-
-        font-size: 1.5rem;
-
-    }
-
-
-    #final-line-two {
-
-        font-size: 1.1rem;
+        margin-bottom: 5px;
 
     }
 
+    .final-message {
+
+        padding: 0;
+
+    }
+
+}
+
+
+/* =========================================
+   12. VERY SHORT LANDSCAPE SCREEN
+========================================= */
+
+@media (max-height: 650px)
+and (min-aspect-ratio: 1/1) {
+
+    :root {
+
+        --page-padding: 12px;
+
+        --artwork-height: 27vh;
+
+        --section-gap: 8px;
+
+        --title-size: 27px;
+
+        --description-size: 14px;
+
+        --reflection-size: 15px;
+
+        --final-title-size: clamp(28px, 4vw, 46px);
+
+        --final-text-size: clamp(22px, 3vw, 34px);
+
+    }
+
+    .final-heading .description {
+
+        margin-top: 5px;
+
+    }
+
+    .reflection p {
+
+        margin-bottom: 3px;
+
+    }
+
+    .final-message .final-line-two {
+
+        margin-top: 8px;
+
+    }
 
     #golden-thread {
 
-        height: 80px;
-
-        margin-top: 1.5rem;
+        height: 30px;
 
     }
 
@@ -555,35 +1950,32 @@ body {
 
 
 /* =========================================
-   12. SMALL MOBILE
+   13. TABLET — PORTRAIT
 ========================================= */
 
-@media (max-width: 480px) {
+@media (min-width: 601px)
+and (max-width: 1100px)
+and (orientation: portrait) {
 
-    .epilogue {
+    :root {
 
-        padding: 2rem 1.5rem;
+        --page-padding: 4vh;
 
-    }
+        --artwork-width: 92vw;
 
+        --artwork-height: 32vh;
 
-    #typing-text {
+        --section-gap: 2.5vh;
 
-        font-size: 1rem;
+        --title-size: 42px;
 
-    }
+        --description-size: 19px;
 
+        --reflection-size: 23px;
 
-    #final-line-one {
+        --final-title-size: clamp(38px, 6vw, 62px);
 
-        font-size: 1.35rem;
-
-    }
-
-
-    #final-line-two {
-
-        font-size: 1rem;
+        --final-text-size: clamp(28px, 4.5vw, 44px);
 
     }
 
@@ -591,19 +1983,286 @@ body {
 
 
 /* =========================================
-   13. REDUCED MOTION
+   14. MOBILE — PORTRAIT
+========================================= */
+
+@media (max-width: 600px) {
+
+    :root {
+
+        --page-padding: 3vh;
+
+        --artwork-width: 100vw;
+
+        --artwork-height: 30vh;
+
+        --section-gap: 2vh;
+
+        --title-size: 34px;
+
+        --description-size: 15px;
+
+        --reflection-size: 17px;
+
+        --final-title-size: clamp(28px, 7.5vw, 40px);
+
+        --final-text-size: clamp(21px, 5.5vw, 30px);
+
+    }
+
+    .transformation {
+
+        padding-left: 5vw;
+
+        padding-right: 5vw;
+
+    }
+
+    .final-heading .description {
+
+        max-width: 330px;
+
+        margin: 10px auto 0;
+
+    }
+
+    .reflection p {
+
+        margin-bottom: 10px;
+
+        line-height: 1.5;
+
+    }
+
+    .final-message {
+
+        width: 100%;
+
+        margin-top: 2vh;
+
+        padding: 0;
+
+    }
+
+    .final-message p {
+
+        letter-spacing: 0;
+
+    }
+
+    .final-message .final-line-two {
+
+        margin-top: 12px;
+
+    }
+
+    #golden-thread {
+
+        height: 45px;
+
+        margin-top: 1vh;
+
+    }
+
+}
+
+
+/* =========================================
+   15. SMALL MOBILE
+========================================= */
+
+@media (max-width: 375px) {
+
+    :root {
+
+        --artwork-height: 26vh;
+
+        --section-gap: 1.5vh;
+
+        --title-size: 29px;
+
+        --description-size: 14px;
+
+        --reflection-size: 15px;
+
+        --final-title-size: 29px;
+
+        --final-text-size: 22px;
+
+    }
+
+}
+
+
+/* =========================================
+   16. REDUCED MOTION
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
-    *,
-    *::before,
-    *::after {
+    .reveal,
+    .mother-artwork,
+    .final-message p,
+    .ambient-light {
 
         animation: none !important;
 
-        transition: none !important;
+        opacity: 1;
+
+        transform: none;
+
+    }
+
+    .final-message p {
+
+        filter: none;
+
+    }
+
+    #golden-thread {
+
+        animation: none !important;
+
+        opacity: 1;
+
+    }
+
+    #golden-thread path {
+
+        animation: none !important;
+
+        stroke-dashoffset: 0;
 
     }
 
 }
+
+/* =========================================
+   PAGE 3 — FINAL ANIMATION TIMING
+   FASTER VERSION
+========================================= */
+
+
+/* 01. TITLE */
+
+.final-heading .title {
+
+    animation-delay: 0.5s;
+    animation-duration: 1.5s;
+
+}
+
+
+/* 02. DESCRIPTION */
+
+.final-heading .description {
+
+    animation-delay: 2s;
+    animation-duration: 1.5s;
+
+}
+
+
+/* 03. MOTHER AND CHILD */
+
+.mother-artwork {
+
+    animation:
+        memory-emerges 2s ease-out 2s forwards,
+        soften-artwork 3s ease-in-out 10s forwards;
+
+}
+
+
+/* 04. REFLECTION TEXT */
+
+.reflection p {
+
+    animation-duration: 1.5s;
+
+}
+
+.reflection-one {
+
+    animation-delay: 4s;
+
+}
+
+.reflection-two {
+
+    animation-delay: 5.5s;
+
+}
+
+.reflection-three {
+
+    animation-delay: 7s;
+
+}
+
+.reflection-four {
+
+    animation-delay: 8.5s;
+
+}
+
+
+/* =========================================
+   05. MAIN MESSAGE — FINAL CLIMAX
+========================================= */
+
+
+/* What hurt you, hurt me. */
+
+.final-message .final-line-one {
+
+    animation-delay: 11s;
+
+    animation-duration: 3.5s;
+
+}
+
+
+/* It doesn't have to hurt another. */
+
+.final-message .final-line-two {
+
+    animation-delay: 15s;
+
+    animation-duration: 3.5s;
+
+}
+
+
+/* 06. GOLDEN SPOTLIGHT */
+
+.final-message::before {
+
+    animation-delay: 10s;
+
+    animation-duration: 6s;
+
+}
+
+
+/* =========================================
+   07. FINAL GOLDEN THREAD
+========================================= */
+
+#golden-thread {
+
+    animation-delay: 19s;
+
+    animation-duration: 2s;
+
+}
+
+#golden-thread path {
+
+    animation-delay: 19s;
+
+    animation-duration: 5s;
+
+}
+
+
