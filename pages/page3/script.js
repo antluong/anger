@@ -1,13 +1,20 @@
+
 // =========================================
 // WHAT HURT YOU, HURT ME
 // PAGE 3 — AFTER YOU
 // =========================================
 
 
-// 01. AUDIO ELEMENT
+// 01. AUDIO ELEMENTS
 
 const backgroundMusic =
     document.getElementById("background-music");
+
+const endingAudio =
+    document.getElementById("ending-audio");
+
+const finalSentence =
+    document.querySelector(".final-line-two");
 
 
 // 02. AUDIO SETTINGS
@@ -16,57 +23,102 @@ const MUSIC_VOLUME = 0.08;
 
 const MUSIC_FADE_DURATION = 4000;
 
-let audioFrame = null;
+const ENDING_VOLUME = 0.3;
+
+const ENDING_FADE_DURATION = 3000;
+
+
+// 03. AUDIO STATES
 
 let musicStarted = false;
 
+let endingStarted = false;
+
+let endingReady = false;
+
+let audioFrame = null;
+
+let olderFadeFrame = null;
+
+let leavingPage = false;
+
+
 backgroundMusic.volume = 0;
 
+endingAudio.volume = 0;
 
-// 03. SMOOTH MUSIC FADE IN
+backgroundMusic.loop = false;
 
-function fadeMusic() {
+endingAudio.loop = false;
+
+
+// =========================================
+// 04. SHARED FADE IN FUNCTION
+// =========================================
+
+function fadeIn(audio, targetVolume, duration) {
 
     const startTime = performance.now();
 
     function animate(timestamp) {
 
+        if (leavingPage) return;
+
+        // Never fade background back in
+        // after the final message
+
+        if (audio === backgroundMusic && endingReady) {
+            return;
+        }
+
         const progress = Math.min(
-
-            (timestamp - startTime)
-            / MUSIC_FADE_DURATION,
-
+            Math.max(
+                (timestamp - startTime) / duration,
+                0
+            ),
             1
-
         );
 
-        backgroundMusic.volume =
-            MUSIC_VOLUME * progress;
+        audio.volume = targetVolume * progress;
 
         if (progress < 1) {
 
-            audioFrame =
+            const frame =
                 requestAnimationFrame(animate);
 
-        } else {
-
-            audioFrame = null;
+            if (audio === backgroundMusic) {
+                audioFrame = frame;
+            } else {
+                olderFadeFrame = frame;
+            }
 
         }
 
     }
 
-    audioFrame =
+    const frame =
         requestAnimationFrame(animate);
+
+    if (audio === backgroundMusic) {
+        audioFrame = frame;
+    } else {
+        olderFadeFrame = frame;
+    }
 
 }
 
 
-// 04. PLAY BACKGROUND MUSIC
+// =========================================
+// 05. PLAY BACKGROUND MUSIC
+// =========================================
 
 async function playMusic() {
 
-    if (musicStarted) return;
+    if (
+        musicStarted ||
+        endingReady ||
+        leavingPage
+    ) return;
 
     musicStarted = true;
 
@@ -74,14 +126,29 @@ async function playMusic() {
 
         await backgroundMusic.play();
 
-        fadeMusic();
+        if (endingReady || leavingPage) {
+
+            backgroundMusic.pause();
+
+            return;
+
+        }
+
+        fadeIn(
+            backgroundMusic,
+            MUSIC_VOLUME,
+            MUSIC_FADE_DURATION
+        );
+
+        console.log("Background music playing.");
 
     } catch (error) {
 
         musicStarted = false;
 
-        console.log(
-            "Waiting for viewer interaction."
+        console.error(
+            "Background music error:",
+            error
         );
 
     }
@@ -89,22 +156,186 @@ async function playMusic() {
 }
 
 
-// 05. AUTOMATIC MUSIC PLAYBACK
+// =========================================
+// 06. STOP BACKGROUND MUSIC
+// =========================================
 
-playMusic();
+function stopBackgroundMusic() {
+
+    if (audioFrame !== null) {
+
+        cancelAnimationFrame(audioFrame);
+
+        audioFrame = null;
+
+    }
+
+    backgroundMusic.pause();
+
+    backgroundMusic.volume = 0;
+
+    backgroundMusic.autoplay = false;
+
+}
 
 
-// Fallback if the browser blocks autoplay.
-// No visible sound button is required.
+// =========================================
+// 07. PLAY OLDER
+// =========================================
 
-document.addEventListener("click", playMusic);
+async function playEndingAudio() {
+
+    if (
+        endingStarted ||
+        leavingPage
+    ) return;
+
+    endingStarted = true;
+
+    stopBackgroundMusic();
+
+    endingAudio.volume = 0;
+
+    try {
+
+        await endingAudio.play();
+
+        if (leavingPage) {
+
+            endingAudio.pause();
+
+            return;
+
+        }
+
+        fadeIn(
+            endingAudio,
+            ENDING_VOLUME,
+            ENDING_FADE_DURATION
+        );
+
+        console.log("Older is playing.");
+
+    } catch (error) {
+
+        endingStarted = false;
+
+        console.error(
+            "Older audio error:",
+            error
+        );
+
+    }
+
+}
 
 
-// 06. STOP MUSIC WHEN LEAVING
+// =========================================
+// 08. FINAL MESSAGE COMPLETED
+// =========================================
+
+function startFinalAudio() {
+
+    if (endingReady) return;
+
+    endingReady = true;
+
+    playEndingAudio();
+
+}
+
+
+// Wait for the final sentence to finish
+
+finalSentence.addEventListener(
+    "animationend",
+    event => {
+
+        if (
+            event.animationName ===
+            "final-words-reveal"
+        ) {
+
+            startFinalAudio();
+
+        }
+
+    }
+);
+
+
+// =========================================
+// 09. AUDIO ERROR DETECTION
+// =========================================
+
+backgroundMusic.addEventListener("error", () => {
+
+    console.error(
+        "Cannot load background music:",
+        backgroundMusic.currentSrc,
+        backgroundMusic.error
+    );
+
+});
+
+endingAudio.addEventListener("error", () => {
+
+    console.error(
+        "Cannot load Older:",
+        endingAudio.currentSrc,
+        endingAudio.error
+    );
+
+});
+
+
+// =========================================
+// 10. AUTOMATIC PLAYBACK
+// =========================================
+
+if (
+    window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches
+) {
+
+    startFinalAudio();
+
+} else {
+
+    playMusic();
+
+}
+
+
+// Retry if autoplay is blocked
+
+document.addEventListener("click", () => {
+
+    if (endingReady) {
+
+        playEndingAudio();
+
+    } else {
+
+        playMusic();
+
+    }
+
+});
+
+
+// =========================================
+// 11. CLEANUP
+// =========================================
 
 window.addEventListener("pagehide", () => {
 
+    leavingPage = true;
+
     backgroundMusic.pause();
+
+    endingAudio.pause();
 
     if (audioFrame !== null) {
 
@@ -112,10 +343,14 @@ window.addEventListener("pagehide", () => {
 
     }
 
+    if (olderFadeFrame !== null) {
+
+        cancelAnimationFrame(olderFadeFrame);
+
+    }
+
 });
 
-
-// 07. RESTORE PAGE
 
 window.addEventListener("pageshow", event => {
 

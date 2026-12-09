@@ -2266,3 +2266,118 @@ and (orientation: portrait) {
 }
 
 
+/* =========================================
+   FIX GOLDEN THREAD — ALL SCREEN SIZES
+========================================= */
+
+#golden-thread {
+
+    display: block;
+
+    width: 100vw;
+    min-width: 100vw;
+    max-width: none;
+
+    flex-shrink: 0;
+
+    overflow: visible;
+
+    opacity: 0;
+
+    animation:
+        golden-thread-reveal
+        2s ease-in-out 19s forwards;
+
+}
+
+
+#golden-thread path {
+
+    fill: none;
+
+    stroke: url(#gold-gradient);
+
+    stroke-width: 1.2px;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    /* Maintain consistent line thickness */
+
+    vector-effect: non-scaling-stroke;
+
+    /* Disable the old drawing method */
+
+    stroke-dasharray: none;
+
+    stroke-dashoffset: 0;
+
+    filter:
+        drop-shadow(0 0 3px #D9B583AA)
+        drop-shadow(0 0 9px #D9B58366);
+
+    /* Reveal the thread across the entire screen */
+
+    animation: none;
+
+}
+
+
+#golden-thread {
+
+    clip-path: inset(0 100% 0 0);
+
+    animation:
+
+        golden-thread-reveal
+        2s ease-in-out 19s forwards,
+
+        reveal-full-thread
+        5s ease-in-out 19s forwards;
+
+}
+
+
+@keyframes reveal-full-thread {
+
+    from {
+
+        clip-path: inset(0 100% 0 0);
+
+    }
+
+    to {
+
+        clip-path: inset(0 0 0 0);
+
+    }
+
+}
+
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #golden-thread {
+
+        animation: none !important;
+
+        clip-path: none;
+
+        opacity: 1;
+
+    }
+
+    #golden-thread path {
+
+        animation: none !important;
+
+        stroke-dasharray: none;
+
+        stroke-dashoffset: 0;
+
+    }
+
+}

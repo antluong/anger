@@ -1,4079 +1,329 @@
 /* =========================================
    WHAT HURT YOU, HURT ME
    PAGE 2 — THE RED THREAD
-   VERSION 3
-   ========================================= */
-
-
-/* =========================================
-   01. OFFICIAL COLOR PALETTE
-   ========================================= */
+   Responsive cinematic stylesheet
+========================================= */
 
 :root {
-
     --black: #100B0C;
     --red: #E10600;
     --crimson: #690B13;
     --ivory: #F2E8DE;
     --gold: #D9B583;
-
-    /* Main settings */
-
     --image-size: 58vw;
     --fade-duration: 2s;
-    --thread-width: 0.8px;
-
-}
-
-
-/* =========================================
-   02. RESET
-   ========================================= */
-
-* {
-
-    box-sizing: border-box;
-
-}
-
-
-html,
-body {
-
-    margin: 0;
-
-    width: 100%;
-    height: 100%;
-
-    overflow: hidden;
-
-    background: var(--black);
-    color: var(--ivory);
-
-    font-family: Georgia, serif;
-
-}
-
-
-/* =========================================
-   03. HEADER AND FOOTER
-   ========================================= */
-
-header,
-footer {
-
-    position: fixed;
-
-    left: 0;
-    right: 0;
-
-    z-index: 10;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    padding: 12px 4vw;
-
-    font: 11px system-ui;
-
-    letter-spacing: 0.15em;
-
-    opacity: 0.5;
-
-    transition: opacity 0.5s ease;
-
-}
-
-
-/* Header */
-
-header {
-
-    top: 0;
-
-    background: linear-gradient(#100b0cee,
-            transparent);
-
-}
-
-
-/* Footer */
-
-footer {
-
-    bottom: 0;
-
-    gap: 20px;
-
-    background: linear-gradient(transparent,
-            #100b0cee);
-
-}
-
-
-/* Reveal navigation when needed */
-
-header:hover,
-footer:hover,
-header:focus-within,
-footer:focus-within {
-
-    opacity: 1;
-
-}
-
-
-/* =========================================
-   04. BUTTONS AND LINKS
-   ========================================= */
-
-button,
-a {
-
-    color: var(--ivory);
-
-    background: transparent;
-
-    border: 1px solid #9d7774;
-
-    border-radius: 4px;
-
-    padding: 9px 14px;
-
-    cursor: pointer;
-
-    font: inherit;
-
-    text-decoration: none;
-
-    transition:
-        color 0.5s ease,
-        border-color 0.5s ease,
-        box-shadow 0.5s ease;
-
-}
-
-
-button:hover,
-a:hover {
-
-    color: var(--gold);
-
-    border-color: var(--gold);
-
-    box-shadow:
-        0 0 12px #d9b58322;
-
-}
-
-
-/* Keyboard accessibility */
-
-button:focus-visible,
-a:focus-visible,
-#journey:focus-visible {
-
-    outline: 2px solid var(--gold);
-
-    outline-offset: -3px;
-
-}
-
-
-/* =========================================
-   05. HORIZONTAL JOURNEY
-   ========================================= */
-
-#journey {
-
-    position: absolute;
-
-    inset: 0;
-
-    overflow-x: auto;
-    overflow-y: hidden;
-
-    scrollbar-width: none;
-
-    overscroll-behavior-x: contain;
-
-}
-
-
-#journey::-webkit-scrollbar {
-
-    display: none;
-
-}
-
-
-/* =========================================
-   06. PANORAMIC WORLD
-   ========================================= */
-
-/*
-    There are seven memories.
-
-    Each memory occupies 100vw.
-
-    Total width = 700vw.
-*/
-
-#world {
-
-    position: relative;
-
-    width: 800vw;
-    height: 100%;
-
-    background: var(--black);
-
-    isolation: isolate;
-
-}
-
-
-/* =========================================
-   07. MEMORY SCENES
-   ========================================= */
-
-.scene {
-
-    position: absolute;
-
-    top: 0;
-
-    width: 100vw;
-    height: 100%;
-
-    pointer-events: none;
-
-}
-
-
-/* Position each memory */
-
-#parents {
-
-    left: 0;
-
-}
-
-#violence {
-
-    left: 100vw;
-
-}
-
-#friends {
-
-    left: 200vw;
-
-}
-
-#network {
-
-    left: 300vw;
-
-}
-
-#fall {
-
-    left: 400vw;
-
-}
-
-#couple {
-
-    left: 500vw;
-
-}
-
-/* Recognizing the pattern */
-
-#recognize {
-
-    left: 600vw;
-
-}
-
-#recognize img {
-
-    width: var(--image-size);
-
-}
-
-
-/* The root of pain */
-
-#root {
-
-    left: 700vw;
-
-}
-
-/* =========================================
-   08. ORIGINAL ARTWORK
-   ========================================= */
-
-.scene img {
-
-    position: absolute;
-
-    /* Position near the center */
-
-    left: 50%;
-    top: 46%;
-
-    transform: translate(-50%, -50%);
-
-
-    /* Official image size */
-
-    width: var(--image-size);
-
-    height: auto;
-
-    max-height: 63vh;
-
-    object-fit: contain;
-
-
-    /* Image starts completely hidden */
-
-    opacity: 0;
-
-
-    /* Dark cinematic atmosphere */
-
-    filter: brightness(0.85);
-
-
-    /* Blend image edges into darkness */
-
-    /* Softly blend all image edges into darkness */
-
-    -webkit-mask-image: radial-gradient(ellipse 48% 48% at center,
-            black 25%,
-            rgba(0, 0, 0, 0.95) 40%,
-            rgba(0, 0, 0, 0.65) 60%,
-            rgba(0, 0, 0, 0.25) 80%,
-            transparent 100%);
-
-    mask-image: radial-gradient(ellipse 48% 48% at center,
-            black 25%,
-            rgba(0, 0, 0, 0.95) 40%,
-            rgba(0, 0, 0, 0.65) 60%,
-            rgba(0, 0, 0, 0.25) 80%,
-            transparent 100%);
-    /* clip-path: shape(from 3% 50%,
-            curve to 97% 50% with 32% -30% / 68% -30%,
-            curve to 3% 50% with 68% 130% / 32% 130%,
-            close); */
-
-
-    /* Official fade duration: 2 seconds */
-
-    transition:
-        opacity var(--fade-duration) ease-in-out,
-        filter var(--fade-duration) ease-in-out;
-
-
-    z-index: 1;
-
-    user-select: none;
-
-    pointer-events: none;
-
-}
-
-
-/* =========================================
-   09. REVEAL THE CURRENT MEMORY
-   ========================================= */
-
-/*
-    JavaScript adds the "active" class
-    when the thread reaches a memory.
-
-    Removing "active" makes it fade out.
-*/
-
-.scene.active img {
-
-    opacity: 1;
-
-    filter:
-        brightness(0.95) saturate(0.85);
-
-}
-
-
-/* =========================================
-   10. INDIVIDUAL IMAGE SETTINGS
-   ========================================= */
-
-/*
-    All six main images use 36vw.
-
-    Each image can be adjusted separately
-    without affecting the other images.
-*/
-
-
-/* Parents */
-
-#parents img {
-
-    width: var(--image-size);
-
-}
-
-
-/* Childhood violence */
-
-#violence img {
-
-    width: var(--image-size);
-
-}
-
-
-/* School bullying */
-
-#friends img {
-
-    width: var(--image-size);
-
-}
-
-
-/* Social media */
-
-#network img {
-
-    width: var(--image-size);
-
-}
-
-
-/* Losing yourself */
-
-#fall img {
-
-    width: var(--image-size);
-
-}
-
-
-/* Repeating the cycle */
-
-#couple img {
-
-    width: var(--image-size);
-
-}
-
-
-/* Final memory — The Root of Pain */
-
-#root img {
-
-    width: 23vw;
-
-    max-height: 52vh;
-
-    -webkit-mask-image: radial-gradient(ellipse at center,
-            black 65%,
-            transparent 100%);
-
-    mask-image: radial-gradient(ellipse at center,
-            black 65%,
-            transparent 100%);
-
-}
-
-
-/* =========================================
-   11. STORY TEXT
-   ========================================= */
-
-.words {
-
-    position: absolute;
-
-    bottom: 15%;
-
-    left: 15%;
-    right: 15%;
-
-    z-index: 4;
-
-    text-align: center;
-
-    opacity: 0;
-
-    transition:
-        opacity var(--fade-duration) ease-in-out;
-
-    text-shadow:
-        0 2px 12px black,
-        0 0 20px black;
-
-    pointer-events: none;
-
-}
-
-
-/* Reveal text with the current memory */
-
-.scene.active .words {
-
-    opacity: 1;
-
-}
-
-
-/* Titles */
-
-.words h1,
-.words h2 {
-
-    margin: 0 0 12px;
-
-    font-size: clamp(20px,
-            2vw,
-            32px);
-
-    font-weight: 400;
-
-    letter-spacing: 0.05em;
-
-    line-height: 1.3;
-
-}
-
-
-/* Story sentences */
-
-.words p {
-
-    margin: 0 0 15px;
-
-    font-size: clamp(13px,
-            1.2vw,
-            18px);
-
-    line-height: 1.6;
-
-    color: var(--ivory);
-
-}
-
-
-/* =========================================
-   12. THE FINAL MEMORY
-   ========================================= */
-
-#root .words h2 {
-
-    color: var(--gold);
-
-}
-
-
-/* Continue to Page 3 */
-
-.words a {
-
-    display: inline-block;
-
-    pointer-events: auto;
-
-    margin-top: 10px;
-
-    color: var(--gold);
-
-    border-color: var(--gold);
-
-    font-size: 14px;
-
-}
-
-
-/* Hide link when final memory is inactive */
-
-.scene:not(.active) a {
-
-    visibility: hidden;
-
-    pointer-events: none;
-
-}
-
-
-/* =========================================
-   13. THE CONTINUOUS RED THREAD
-   ========================================= */
-
-#threads {
-
-    position: absolute;
-
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    z-index: 2;
-
-    pointer-events: none;
-
-    overflow: visible;
-
-}
-
-
-/* Main thread */
-
-
-
-.strand {
-    fill: none;
-
-    stroke: url(#ink);
-
-    stroke-width: 0.8px;
-
-    stroke-linecap: round;
-
-    stroke-linejoin: round;
-
-    vector-effect: non-scaling-stroke;
-
-    filter:
-        drop-shadow(0 2px 2px #000000cc) drop-shadow(0 0 9px #E1060055);
-}
-
-
-/*
-    Darker thread sections.
-
-    JavaScript can use this class
-    to simulate thread depth.
-*/
-
-.under {
-
-    opacity: 0.25;
-
-    stroke-width: 2px;
-
-}
-
-/* =========================================
-   MINIMAL FOOTER
-   ========================================= */
-
-footer {
-    position: fixed;
-
-    bottom: 0;
-    left: 0;
-    right: 0;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    padding: 25px;
-
-    background: transparent;
-
-    opacity: 0.5;
-
-    pointer-events: none;
-}
-
-footer small {
-    color: var(--ivory);
-
-    font-size: 11px;
-
-    letter-spacing: 0.15em;
-
-    text-align: center;
-}
-
-
-/* =========================================
-   15. MOBILE RESPONSIVENESS
-   ========================================= */
-
-@media (max-width: 600px) {
-
-    :root {
-
-        --image-size: 65vw;
-
-        --thread-width: 1.8px;
-
-    }
-
-
-    header {
-
-        font-size: 10px;
-
-        letter-spacing: 0.05em;
-
-    }
-
-
-    footer {
-
-        gap: 12px;
-
-        padding-bottom: 20px;
-
-    }
-
-
-    .scene img {
-
-        max-height: 40vh;
-
-        top: 46%;
-
-    }
-
-
-    #root img {
-
-        width: 48vw;
-
-        max-height: 48vh;
-
-    }
-
-
-    .words {
-
-        bottom: 18%;
-
-        left: 8%;
-        right: 8%;
-
-    }
-
-
-    .words h1,
-    .words h2 {
-
-        font-size: 22px;
-
-    }
-
-
-    .words p {
-
-        font-size: 14px;
-
-    }
-
-
-    button,
-    a {
-
-        padding: 8px 12px;
-
-    }
-
-}
-
-
-/* =========================================
-   16. ACCESSIBILITY — REDUCED MOTION
-   ========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    * {
-
-        transition: none !important;
-
-        scroll-behavior: auto !important;
-
-    }
-
-}
-
-/* =========================================
-   PAGE 2 — COMBINED VERSION
-   DARK HALLWAY AND DOOR OPENING
-========================================= */
-
-
-/* Door animation settings */
-
-:root {
     --door-duration: 3s;
     --door-angle: -40deg;
     --camera-zoom: 4;
 }
 
+/* =========================================
+   1. GLOBAL RESET AND VIEWPORT
+========================================= */
 
-/* Make hidden elements completely disappear */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--black);
+    color: var(--ivory);
+    font-family: Georgia, serif;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding:
+        env(safe-area-inset-top)
+        env(safe-area-inset-right)
+        env(safe-area-inset-bottom)
+        env(safe-area-inset-left);
+}
 
 [hidden] {
     display: none !important;
 }
 
-
-/* =========================================
-   DARK HALLWAY
-========================================= */
-
-#door-scene {
-    position: fixed;
-    inset: 0;
-
-    background: #050404;
-
-    overflow: hidden;
-
-    z-index: 100;
-
-    transition: opacity 1.5s ease;
-}
-
-
-#hallway {
-    position: absolute;
-    inset: 0;
-
-    background: radial-gradient(ellipse at 50% 55%,
-            #351012 0%,
-            #180B0C 30%,
-            #080506 55%,
-            #030303 85%);
-
-    overflow: hidden;
-}
-
-
-/* Left hallway wall */
-
-.left-wall {
-    position: absolute;
-    inset: 0;
-
-    background: linear-gradient(90deg,
-            #020202 10%,
-            #0B0808 65%,
-            #2A1113 100%);
-
-    clip-path: polygon(0 0,
-            39% 18%,
-            39% 100%,
-            0 100%);
-}
-
-
-/* Right hallway wall */
-
-.right-wall {
-    position: absolute;
-    inset: 0;
-
-    background: linear-gradient(90deg,
-            #381416,
-            #12090A 45%,
-            #020202 95%);
-
-    clip-path: polygon(61% 18%,
-            100% 0,
-            100% 100%,
-            61% 100%);
-}
-
-
-/* Hallway floor */
-
-.hallway-floor {
-    position: absolute;
-    inset: 0;
-
-    background: linear-gradient(to bottom,
-            #351012,
-            #050404);
-
-    clip-path: polygon(39% 93%,
-            61% 93%,
-            100% 100%,
-            0 100%);
-}
-
-
-/* =========================================
-   CAMERA ZOOM
-========================================= */
-
-#camera {
-    position: absolute;
-    inset: 0;
-
-    transform: scale(1);
-
-    transform-origin: 50% 58%;
-
-    transition:
-        transform var(--door-duration) ease;
-}
-
-
-/* =========================================
-   DOOR FRAME
-========================================= */
-
-.doorway {
-    position: absolute;
-
-    top: 18%;
-    left: 50%;
-
-    width: clamp(130px, 23vw, 380px);
-    height: 82%;
-
-    transform: translateX(-50%);
-
-    border: 6px solid #321719;
-
-    background: var(--crimson);
-
-    perspective: 1000px;
-
-    overflow: hidden;
-
-    box-shadow:
-        0 0 8px #E10600,
-        0 0 35px rgba(225, 6, 0, 0.35),
-        0 0 80px rgba(105, 11, 19, 0.4);
-}
-
-
-/* =========================================
-   ROOM BEHIND THE DOOR
-========================================= */
-
-.room {
-    position: absolute;
-    inset: 0;
-
-    background-image:
-        url("photos/parents.webp");
-
-    background-size: auto 50%;
-
-    background-position: center;
-
-    background-repeat: no-repeat;
-
-    background-color: var(--black);
-
-    opacity: 0;
-
-    transition: opacity 3s ease;
-}
-
-
-/* Red light */
-
-.room-light {
-    position: absolute;
-    inset: 0;
-
-    background: linear-gradient(100deg,
-            #690B13,
-            #E10600 65%,
-            #FF4940);
-
-    opacity: 1;
-
-    transition: opacity 5s ease;
-
-    pointer-events: none;
-}
-
-
-/* =========================================
-   WOODEN DOOR
-========================================= */
-
-#door {
-    position: absolute;
-    inset: 0;
-
-    background:
-        repeating-linear-gradient(90deg,
-            transparent 0px,
-            rgba(0, 0, 0, 0.15) 3px,
-            transparent 6px),
-        linear-gradient(100deg,
-            #080505,
-            #170C0D 85%,
-            #301516);
-
-    border: 3px solid #211011;
-
-    /* Left hinge */
-
-    transform-origin: left center;
-
-    /* Initially half-open */
-
-    transform: rotateY(var(--door-angle));
-
-    backface-visibility: hidden;
-
-    box-shadow:
-        8px 0 25px rgba(0, 0, 0, 0.9),
-        inset 0 0 50px black;
-
-    transition:
-        transform var(--door-duration) ease;
-
+button,
+a {
+    color: var(--ivory);
+    background: transparent;
+    border: 1px solid #9D7774;
+    border-radius: 4px;
+    padding: 9px 14px;
     cursor: pointer;
+    font: inherit;
+    text-decoration: none;
+    transition:
+        color 0.5s ease,
+        border-color 0.5s ease,
+        box-shadow 0.5s ease;
+    -webkit-tap-highlight-color: transparent;
 }
 
-
-/* Wooden door panels */
-
-.door-panel {
-    position: absolute;
-
-    left: 12%;
-    width: 76%;
-
-    border: 2px solid #281416;
-
-    box-shadow:
-        inset 0 0 20px black,
-        0 0 5px black;
+button:focus-visible,
+a:focus-visible,
+#journey:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: -3px;
 }
-
-
-.panel-top {
-    top: 6%;
-    height: 38%;
-}
-
-
-.panel-bottom {
-    bottom: 6%;
-    height: 38%;
-}
-
-
-/* Door handle */
-
-.door-handle {
-    position: absolute;
-
-    top: 53%;
-    right: 5%;
-
-    width: 14px;
-    height: 7px;
-
-    border-radius: 3px;
-
-    background: #59403A;
-
-    box-shadow: 2px 3px 5px black;
-}
-
 
 /* =========================================
-   HALLWAY SHADOW
+   2. HORIZONTAL JOURNEY
 ========================================= */
 
-.hallway-shadow {
+#journey {
     position: absolute;
     inset: 0;
-
-    background: radial-gradient(ellipse at 50% 55%,
-            transparent 18%,
-            rgba(0, 0, 0, 0.35) 50%,
-            rgba(0, 0, 0, 0.97) 100%);
-
-    pointer-events: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    touch-action: pan-x;
 }
 
+#journey::-webkit-scrollbar {
+    display: none;
+}
 
-/* =========================================
-   OPENING MESSAGE
-========================================= */
+#world {
+    position: relative;
+    width: 800vw;
+    height: 100%;
+    height: 100dvh;
+    min-height: 100vh;
+    background: var(--black);
+    isolation: isolate;
+}
 
-.door-content {
+.scene {
     position: absolute;
-
-    bottom: 12%;
-    left: 50%;
-
-    width: 90%;
-
-    transform: translateX(-50%);
-
-    text-align: center;
-
-    transition: opacity 1.5s ease;
+    top: 0;
+    width: 100vw;
+    height: 100%;
+    height: 100dvh;
+    min-height: 100vh;
+    pointer-events: none;
+    overflow: hidden;
 }
 
-
-.door-thought {
-    color: var(--ivory);
-
-    font-size: clamp(20px, 3vw, 32px);
-
-    font-style: italic;
-
-    letter-spacing: 2px;
-
-    margin-bottom: 25px;
-
-    text-shadow: 0 0 15px black;
-}
-
-
-#open-door {
-    background: rgba(16, 11, 12, 0.75);
-
-    color: var(--ivory);
-
-    border: 1px solid var(--crimson);
-
-    padding: 14px 30px;
-
-    letter-spacing: 3px;
-
-    transition: 0.5s ease;
-}
-
-
-#open-door:hover {
-    background: var(--crimson);
-
-    border-color: var(--red);
-
-    box-shadow: 0 0 20px var(--crimson);
-}
-
+#parents { left: 0; }
+#violence { left: 100vw; }
+#friends { left: 200vw; }
+#network { left: 300vw; }
+#fall { left: 400vw; }
+#couple { left: 500vw; }
+#recognize { left: 600vw; }
+#root { left: 700vw; }
 
 /* =========================================
-   DOOR OPENING ANIMATION
+   3. FOOTER
 ========================================= */
 
-
-/* Camera moves forward */
-
-#door-scene.open #camera {
-    transform: scale(var(--camera-zoom));
-}
-
-
-/* Door slowly opens */
-
-#door-scene.open #door {
-    transform: rotateY(-110deg);
-}
-
-
-/* Reveal the room */
-
-#door-scene.open .room {
-    opacity: 1;
-}
-
-
-#door-scene.open .room-light {
-    opacity: 0;
-}
-
-
-/* Hide the opening message */
-
-#door-scene.open .door-content {
-    opacity: 0;
-
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding:
+        12px
+        max(12px, env(safe-area-inset-right))
+        max(10px, env(safe-area-inset-bottom))
+        max(12px, env(safe-area-inset-left));
+    background: transparent;
+    opacity: 0.5;
     pointer-events: none;
 }
 
-
-/* Fade the hallway into darkness */
-
-#door-scene.fade-out {
-    opacity: 0;
-
-    pointer-events: none;
+footer small {
+    color: var(--ivory);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-align: center;
 }
 
-
+body.door-active footer,
+body.ending-active footer {
+    visibility: hidden;
+}
 
 /* =========================================
-   FINAL IMAGE SIZE AND SOFT EDGE MASK
-   SCENE 01 — SCENE 07
+   4. CONTINUOUS THREAD
+========================================= */
+
+#threads {
+    position: absolute;
+    inset: 0;
+    width: 800vw;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.strand {
+    fill: none;
+    stroke: url(#ink);
+    stroke-width: 0.8px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    filter:
+        drop-shadow(0 2px 2px #000000CC)
+        drop-shadow(0 0 9px #E1060055);
+}
+
+.under {
+    opacity: 0.25;
+    stroke-width: 2px;
+}
+
+/* =========================================
+   5. MEMORY IMAGES
 ========================================= */
 
 .scene:not(#root) > img {
-
-    /* Image position */
-
     position: absolute;
-
     top: 43%;
-
     left: 50%;
-
-    transform: translate(-50%, -50%);
-
-
-    /* Preserve the original image ratio */
-
     width: auto;
-
     height: auto;
-
     max-width: 85vw;
-
-    max-height: 58vh;
-
+    max-height: 50vh;
+    max-height: 50dvh;
     object-fit: contain;
-
-
-    /* Blend all edges into darkness */
-
-    --image-mask: radial-gradient(
-        ellipse 49% 49% at center,
-
-        black 30%,
-
-        rgba(0, 0, 0, 0.98) 45%,
-
-        rgba(0, 0, 0, 0.75) 60%,
-
-        rgba(0, 0, 0, 0.35) 80%,
-
+    opacity: 0;
+    filter: brightness(0.85);
+    transform: translate(-50%, -50%);
+    -webkit-mask-image: radial-gradient(
+        ellipse 48% 48% at center,
+        #000 25%,
+        rgba(0, 0, 0, 0.95) 40%,
+        rgba(0, 0, 0, 0.65) 60%,
+        rgba(0, 0, 0, 0.25) 80%,
         transparent 100%
     );
-
-    -webkit-mask-image: var(--image-mask);
-
-    mask-image: var(--image-mask);
-
+    mask-image: radial-gradient(
+        ellipse 48% 48% at center,
+        #000 25%,
+        rgba(0, 0, 0, 0.95) 40%,
+        rgba(0, 0, 0, 0.65) 60%,
+        rgba(0, 0, 0, 0.25) 80%,
+        transparent 100%
+    );
     -webkit-mask-repeat: no-repeat;
-
     mask-repeat: no-repeat;
-
     -webkit-mask-size: 100% 100%;
-
     mask-size: 100% 100%;
-
-}
-
-
-/* Mobile image sizing */
-
-@media (max-width: 750px) {
-
-    .scene:not(#root) > img {
-
-        max-width: 95vw;
-
-        max-height: 38vh;
-
-        top: 41%;
-
-    }
-
-}
-
-
-/* Short screens */
-
-@media (max-height: 650px) {
-
-    .scene:not(#root) > img {
-
-        max-height: 32vh;
-
-    }
-
-}
-
-/* =========================================
-   HIDE SCROLL INSTRUCTION DURING INTRO
-========================================= */
-
-body.door-active footer {
-    visibility: hidden;
-}
-
-
-
-/* =========================================
-   MOBILE DOOR
-========================================= */
-
-@media (max-width: 600px) {
-
-    .doorway {
-        width: 32vw;
-        height: 75%;
-        top: 25%;
-
-        border-width: 4px;
-    }
-
-    .door-content {
-        bottom: 14%;
-    }
-
-}
-
-
-/* =========================================
-   REDUCED MOTION
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    #door-scene,
-    #camera,
-    #door,
-    .room,
-    .room-light,
-    .door-content {
-        transition: none !important;
-    }
-
-}
-
-
-/* =========================================
-   SCENE 08 — THE TWO PATHS
-========================================= */
-
-
-/* Mother moves slightly to the left */
-
-#root .mother-image {
-
-    left: 34%;
-
-    top: 46%;
-
-    width: 23vw;
-
-    max-height: 58vh;
-
-}
-
-
-/* Mother's story text */
-
-#root .mother-words {
-
-    left: 8%;
-
-    right: 40%;
-
-    bottom: 10%;
-
-}
-
-
-#root .ending-question {
-
-    color: var(--gold);
-
-    font-style: italic;
-
-    margin-top: 20px;
-
-}
-
-
-/* =========================================
-   TWO BRANCHING THREADS
-========================================= */
-
-#ending-threads {
-
-    position: absolute;
-
-    inset: 0;
-
-    width: 100%;
-
-    height: 100%;
-
-    z-index: 2;
-
-    pointer-events: none;
-
-    overflow: visible;
-
-    opacity: 0;
-
-    clip-path: inset(0 100% 0 0);
-
     transition:
-        opacity 1s ease,
-        clip-path 3s ease-in-out;
-
-}
-
-
-#root.branches-ready #ending-threads {
-
-    opacity: 1;
-
-    clip-path: inset(0 0 0 0);
-
-}
-
-
-.ending-strand {
-
-    fill: none;
-
-    stroke: url(#branch-gradient);
-
-    stroke-width: 0.8px;
-
-    stroke-linecap: round;
-
-    vector-effect: non-scaling-stroke;
-
-    filter:
-        drop-shadow(0 0 5px #E1060055) drop-shadow(0 0 9px #D9B58333);
-
-    transition: opacity 2s ease;
-
-}
-
-
-/* Smooth changes in thread colors */
-
-#ink stop,
-#branch-gradient stop {
-
-    transition: stop-color 3s ease;
-
-}
-
-
-/* =========================================
-   TWO IMAGE CHOICES
-========================================= */
-
-.ending-choice {
-
-    position: absolute;
-
-    left: 77%;
-
-    transform: translate(-50%, -50%);
-
-    width: 32vw;
-
-    height: 35vh;
-
-    padding: 0;
-
-    border: none;
-
-    background: transparent;
-
-    box-shadow: none;
-
-    z-index: 5;
-
-    opacity: 0;
-
-    visibility: hidden;
-
+        opacity var(--fade-duration) ease-in-out,
+        filter var(--fade-duration) ease-in-out;
+    z-index: 1;
+    user-select: none;
     pointer-events: none;
-
-    transition:
-        opacity 2s ease,
-        transform 1.5s ease,
-        filter 1.5s ease;
-
 }
 
-
-/* Upper choice */
-
-.cycle-choice {
-
-    top: 22.5%;
-
-}
-
-
-/* Lower choice */
-
-.breaking-choice {
-
-    top: 71.25%;
-
-}
-
-
-/* Override the original scene image styling */
-
-#root .ending-choice img {
-
-    position: relative;
-
-    display: block;
-
-    left: auto;
-
-    top: auto;
-
-    transform: none;
-
-    width: 100%;
-
-    height: 85%;
-
-    max-height: none;
-
-    object-fit: contain;
-
+.scene:not(#root).active > img {
     opacity: 1;
-
-    filter: brightness(0.75);
-
-    clip-path: none;
-
-    -webkit-mask-image: radial-gradient(ellipse 50% 48% at center,
-            black 40%,
-            rgba(0, 0, 0, 0.7) 70%,
-            transparent 100%);
-
-    mask-image: radial-gradient(ellipse 50% 48% at center,
-            black 40%,
-            rgba(0, 0, 0, 0.7) 70%,
-            transparent 100%);
-
-    transition: filter 1.5s ease;
-
+    filter: brightness(0.95) saturate(0.85);
 }
 
-
-/* Choice labels */
-
-.ending-choice span {
-
-    display: block;
-
-    margin-top: 12px;
-
-    color: var(--ivory);
-
-    font-family: Georgia, serif;
-
-    font-size: clamp(13px, 1.2vw, 19px);
-
-    letter-spacing: 0.08em;
-
-    text-shadow: 0 0 10px black;
-
-    transition: color 1s ease;
-
+#parents img,
+#violence img,
+#friends img,
+#network img,
+#fall img,
+#couple img,
+#recognize img {
+    width: var(--image-size);
 }
 
-
-/* Reveal the images after the threads appear */
-
-#root.active.choices-ready .ending-choice {
-
-    opacity: 1;
-
-    visibility: visible;
-
-}
-
-
-/* Enable clicking after the animation */
-
-#root.active.choices-interactive .ending-choice {
-
-    pointer-events: auto;
-
-}
-
-
-/* =========================================
-   HOVER INTERACTION
-========================================= */
-
-#root .ending-choice:hover,
-#root .ending-choice:focus-visible {
-
-    transform: translate(-50%, -50%) scale(1.06);
-
-    box-shadow: none;
-
-}
-
-
-#root .ending-choice:hover img,
-#root .ending-choice:focus-visible img {
-
-    filter: brightness(1.2);
-
-}
-
-
-.cycle-choice:hover span {
-
-    color: var(--red);
-
-}
-
-
-.breaking-choice:hover span {
-
-    color: var(--gold);
-
-}
-
-
-/* =========================================
-   ENDING 01 — CONTINUE THE CYCLE
-========================================= */
-
-#root.ending-red #breaking-thread,
-#root.ending-red .breaking-choice {
-
-    opacity: 0;
-
-    pointer-events: none;
-
-}
-
-
-#root.ending-red .cycle-choice img {
-
-    filter:
-        brightness(1.1) saturate(1.4);
-
-}
-
-
-#root.ending-red .cycle-choice span {
-
-    color: var(--red);
-
-}
-
-
-/* =========================================
-   ENDING 02 — TRANSFORMATION
-========================================= */
-
-#root.ending-gold #cycle-thread,
-#root.ending-gold .cycle-choice {
-
-    opacity: 0;
-
-    pointer-events: none;
-
-}
-
-
-#root.ending-gold .breaking-choice img {
-
-    filter:
-        brightness(1.35) saturate(1.1);
-
-}
-
-
-#root.ending-gold .breaking-choice span {
-
-    color: var(--gold);
-
-}
-
-
-/* Prevent repeated interaction */
-
-#root.ending-red .ending-choice,
-#root.ending-gold .ending-choice {
-
-    pointer-events: none;
-
-}
-
-
-/* =========================================
-   FINAL SCREEN TRANSITION
-========================================= */
-
-.ending-overlay {
-
-    position: fixed;
-
-    inset: 0;
-
-    z-index: 200;
-
-    display: grid;
-
-    place-items: center;
-
-    padding: 10vw;
-
-    text-align: center;
-
-    opacity: 0;
-
-    pointer-events: none;
-
-    transition: opacity 3s ease;
-
-}
-
-
-.ending-overlay.show {
-
-    opacity: 1;
-
-    pointer-events: auto;
-
-}
-
-
-/* Dark ending */
-
-.ending-overlay.red {
-
-    background: #100B0C;
-
-    color: #E10600;
-
-}
-
-
-/* Compassion ending */
-
-.ending-overlay.gold {
-
-    background: #F2E8DE;
-
-    color: #80613A;
-
-}
-
-
-#ending-message {
-
-    font-family: Georgia, serif;
-
-    font-size: clamp(22px, 3vw, 40px);
-
-    font-style: italic;
-
-    line-height: 1.8;
-
-    letter-spacing: 0.05em;
-
-}
-
-
-body.ending-active footer {
-
-    visibility: hidden;
-
-}
-
-
-/* =========================================
-   MOBILE RESPONSIVENESS
-========================================= */
-
-@media (max-width: 600px) {
-
-    #root .mother-image {
-
-        left: 34%;
-
-        width: 38vw;
-
-        max-height: 40vh;
-
-    }
-
-    #root .mother-words {
-
-        left: 3%;
-
-        right: 40%;
-
-        bottom: 12%;
-
-    }
-
-    .ending-choice {
-
-        width: 40vw;
-
-        height: 25vh;
-
-    }
-
-    .ending-choice span {
-
-        font-size: 12px;
-
-        letter-spacing: 0.02em;
-
-    }
-
-}
-
-
-/* =========================================
-   REDUCED MOTION
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    #ending-threads,
-    .ending-choice,
-    .ending-overlay,
-    #ink stop,
-    #branch-gradient stop {
-
-        transition: none !important;
-
-    }
-
-}
-
-/* Hide the choice labels initially */
-
-#root .ending-choice span,
-#root .ending-question {
-
-    opacity: 0;
-
-    transition:
-        opacity 1.5s ease,
-        color 1s ease;
-
-}
-
-
-/* Reveal the choices after the images */
-
-#root.choices-interactive .ending-choice span,
-#root.choices-interactive .ending-question {
-
-    opacity: 1;
-
+#recognize img {
+    width: 58vw;
 }
 
 /* =========================================
-   MEMORY INTERACTIONS
-   WHAT HURT YOU, HURT ME
-   SCENE 01 — SCENE 07
-========================================= */
-
-
-/* =========================================
-   01. MEMORY LAYOUT
+   6. MEMORY STORY TEXT
 ========================================= */
 
 .scene:not(#root) .words {
-
-    bottom: 7%;
-
+    position: absolute;
+    top: 7%;
+    bottom: auto;
+    left: 50%;
+    width: min(88vw, 1150px);
+    transform: translateX(-50%);
+    text-align: center;
+    text-shadow: 0 2px 12px #000, 0 0 20px #000;
+    opacity: 0;
     z-index: 6;
-
-}
-
-
-/* Additional narrative text */
-
-.scene:not(#root) .words .memory-narrative {
-
-    max-width: 850px;
-
-    margin: 8px auto 0;
-
-    color: #C8B5AC;
-
-    font-size: clamp(12px, 1vw, 16px);
-
-    line-height: 1.6;
-
-    font-weight: normal;
-
-}
-
-
-/* =========================================
-   02. INTERACTION CONTAINER
-========================================= */
-
-.memory-interaction {
-
-    --choice-border: #690B13;
-
-    --choice-hover: #E10600;
-
-    --reflection-color: #E8B9AF;
-
-
-    position: relative;
-
-    width: min(900px, 88vw);
-
-    margin: 18px auto 0;
-
-    display: grid;
-
-    align-items: center;
-
-    opacity: 0;
-
-    visibility: hidden;
-
     pointer-events: none;
-
-    transition:
-
-        opacity 1.5s ease,
-
-        visibility 0s linear 1.5s;
-
-}
-
-
-/* Reveal after the memory appears */
-
-.scene.active .memory-interaction.is-ready {
-
-    opacity: 1;
-
-    visibility: visible;
-
-    transition:
-
-        opacity 1.5s ease,
-
-        visibility 0s;
-
-}
-
-
-/* =========================================
-   03. QUESTION AND OPTIONS
-========================================= */
-
-.memory-options,
-.memory-reflection {
-
-    grid-area: 1 / 1;
-
-}
-
-
-.memory-options {
-
-    opacity: 1;
-
-    transition: opacity 1.5s ease;
-
-}
-
-
-.memory-question {
-
-    margin: 0 auto 14px;
-
-    color: #C8B5AC;
-
-    font-family: Georgia, serif;
-
-    font-size: clamp(14px, 1.1vw, 18px);
-
-    font-weight: normal;
-
-    font-style: italic;
-
-    text-align: center;
-
-    line-height: 1.5;
-
-}
-
-
-/* Horizontal arrangement */
-
-.memory-buttons {
-
-    display: flex;
-
-    justify-content: center;
-
-    flex-wrap: wrap;
-
-    gap: 9px;
-
-}
-
-
-/* =========================================
-   04. OPTION BUTTONS
-========================================= */
-
-.memory-choice {
-
-    position: relative;
-
-    padding: 9px 15px;
-
-    background: rgba(16, 11, 12, 0.85);
-
-    border: 1px solid var(--choice-border);
-
-    border-radius: 2px;
-
-    color: #F2E8DE;
-
-    font-family: Georgia, serif;
-
-    font-size: clamp(12px, 0.95vw, 15px);
-
-    font-weight: normal;
-
-    line-height: 1.4;
-
-    cursor: pointer;
-
-    pointer-events: none;
-
-    transition:
-
-        background-color 0.5s ease,
-
-        border-color 0.5s ease,
-
-        color 0.5s ease,
-
-        box-shadow 0.5s ease;
-
-}
-
-
-/* Only active options can be clicked */
-
-.scene.active .memory-interaction.is-ready:not(.is-reflecting) .memory-choice:not(:disabled) {
-
-    pointer-events: auto;
-
-}
-
-
-/* Hover and keyboard interaction */
-
-.memory-choice:not(:disabled):hover,
-.memory-choice:not(:disabled):focus-visible {
-
-    color: #F2E8DE;
-
-    background: #690B1333;
-
-    border-color: var(--choice-hover);
-
-    box-shadow: 0 0 15px #E1060022;
-
-}
-
-
-.memory-choice:focus-visible {
-
-    outline: 1px solid #D9B583;
-
-    outline-offset: 3px;
-
-}
-
-
-/* =========================================
-   05. INNER REFLECTION
-========================================= */
-
-.memory-reflection {
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    min-height: 85px;
-
-    padding: 12px 20px;
-
-    color: var(--reflection-color);
-
-    font-family: Georgia, serif;
-
-    font-size: clamp(17px, 1.5vw, 25px);
-
-    font-weight: normal;
-
-    font-style: italic;
-
-    line-height: 1.6;
-
-    text-align: center;
-
-    text-shadow: 0 0 15px #690B1366;
-
-    opacity: 0;
-
-    visibility: hidden;
-
-    pointer-events: none;
-
-    transition:
-
-        opacity 1.5s ease,
-
-        visibility 0s linear 1.5s;
-
-}
-
-
-/* Hide options when a response is selected */
-
-.memory-interaction.is-reflecting .memory-options {
-
-    opacity: 0;
-
-    transition: opacity 0.8s ease;
-
-}
-
-
-/* Reveal the reflection */
-
-.memory-interaction.show-reflection .memory-reflection {
-
-    opacity: 1;
-
-    visibility: visible;
-
-    transition:
-
-        opacity 1.5s ease,
-
-        visibility 0s;
-
-}
-
-
-/* Slowly fade the reflection */
-
-.memory-interaction.fade-reflection .memory-reflection {
-
-    opacity: 0;
-
-    transition:
-
-        opacity 0.8s ease,
-
-        visibility 0s linear 0.8s;
-
-}
-
-
-/* =========================================
-   06. THE PATTERN — EMERGING WARMTH
-========================================= */
-
-#recognize .memory-interaction {
-
-    --choice-border: #9C573C;
-
-    --choice-hover: #D9B583;
-
-    --reflection-color: #D9B583;
-
-}
-
-
-#recognize .memory-question {
-
-    color: #D9B583;
-
-}
-
-
-#recognize .memory-choice:hover,
-#recognize .memory-choice:focus-visible {
-
-    background: #D9B58315;
-
-    box-shadow: 0 0 15px #D9B58322;
-
-}
-
-
-#recognize .memory-reflection {
-
-    text-shadow: 0 0 18px #D9B58333;
-
-}
-
-
-/* =========================================
-   07. BEFORE YOU — ADDITIONAL TEXT
-========================================= */
-
-#root .mother-words .mother-reflection {
-
-    max-width: 550px;
-
-    margin: 10px auto 0;
-
-    color: #C8B5AC;
-
-    font-size: clamp(12px, 1vw, 16px);
-
-    line-height: 1.6;
-
-}
-
-
-#root .ending-question {
-
-    margin-top: 18px;
-
-    color: #D9B583;
-
-    font-size: clamp(16px, 1.5vw, 23px);
-
-    font-style: italic;
-
-}
-
-
-/* =========================================
-   08. MOBILE RESPONSIVENESS
-========================================= */
-
-@media (max-width: 750px) {
-
-    .scene:not(#root) .words {
-
-        bottom: 7%;
-
-    }
-
-
-    .scene:not(#root) .words .memory-narrative {
-
-        font-size: 12px;
-
-        line-height: 1.5;
-
-    }
-
-
-    .memory-interaction {
-
-        width: 88vw;
-
-        margin-top: 12px;
-
-    }
-
-
-    .memory-buttons {
-
-        gap: 7px;
-
-    }
-
-
-    .memory-choice {
-
-        flex: 0 1 calc(50% - 7px);
-
-        padding: 8px 10px;
-
-        font-size: 12px;
-
-    }
-
-
-    .memory-question {
-
-        font-size: 13px;
-
-        margin-bottom: 10px;
-
-    }
-
-
-    .memory-reflection {
-
-        font-size: 17px;
-
-        padding: 10px;
-
-    }
-
-
-    #root .mother-words .mother-reflection {
-
-        font-size: 11px;
-
-        line-height: 1.4;
-
-    }
-
-
-    #root .ending-question {
-
-        font-size: 15px;
-
-    }
-
-}
-
-
-/* =========================================
-   09. SMALL VIEWPORTS
-========================================= */
-
-@media (max-height: 650px) {
-
-    .scene:not(#root) .words {
-
-        bottom: 5%;
-
-    }
-
-}
-
-/* =========================================
-   SEQUENTIAL MEMORY REVEAL — FASTER VERSION
-   SCENE 01 — SCENE 07
-========================================= */
-
-
-/* 01. PHOTO */
-
-.scene:not(#root) img {
-    transition-delay: 0s;
-}
-
-.scene:not(#root).active img {
-    transition: opacity 1s ease;
-}
-
-
-/* 02. TEXT CONTAINER */
-
-.scene:not(#root) .words {
-    opacity: 0;
-    transition: none;
 }
 
 .scene:not(#root).active .words {
     opacity: 1;
-    transition: none;
 }
-
-
-/* 03. TITLE */
 
 .scene:not(#root) .words h1,
 .scene:not(#root) .words h2 {
-
+    margin: 0 0 12px;
+    color: var(--ivory);
+    font-size: clamp(28px, 3.2vw, 46px);
+    font-weight: 400;
+    letter-spacing: 0.035em;
+    line-height: 1.2;
+    text-shadow: 0 0 15px #690B1344, 0 2px 8px var(--black);
     opacity: 0;
     transform: translateY(8px);
-
-    transition:
-        opacity 1s ease,
-        transform 1s ease;
+    transition: opacity 2.5s ease, transform 2.5s ease;
 }
 
 .scene:not(#root).active .words h1,
 .scene:not(#root).active .words h2 {
-
     opacity: 1;
     transform: translateY(0);
-
-    transition-delay: 1s;
+    transition-delay: 1.5s;
 }
 
-
-/* 04. DESCRIPTION */
-
 .scene:not(#root) .words p {
-
+    margin: 0 auto 8px;
+    max-width: 1000px;
+    color: var(--ivory);
+    font-size: clamp(16px, 1.5vw, 21px);
+    line-height: 1.6;
     opacity: 0;
     transform: translateY(8px);
-
-    transition:
-        opacity 1.5s ease,
-        transform 1.5s ease;
+    transition: opacity 3s ease, transform 3s ease;
 }
 
 .scene:not(#root).active .words p {
-
     opacity: 1;
     transform: translateY(0);
-
-    transition-delay: 2s;
+    transition-delay: 4s;
 }
-
-
-/* 05. INTERACTION CONTAINER */
-
-.scene:not(#root) .memory-interaction {
-    transition: none;
-}
-
-.scene:not(#root).active
-.memory-interaction.is-ready {
-
-    opacity: 1;
-    visibility: visible;
-
-    transition: none;
-}
-
-
-/* 06. QUESTION */
-
-.scene:not(#root) .memory-question {
-
-    opacity: 0;
-    transform: translateY(8px);
-
-    transition:
-        opacity 1.5s ease,
-        transform 1.5s ease;
-}
-
-.scene:not(#root).active
-.memory-interaction.is-ready
-.memory-question {
-
-    opacity: 1;
-    transform: translateY(0);
-}
-
-
-/* 07. OPTIONS */
-
-.scene:not(#root) .memory-buttons {
-
-    opacity: 0;
-    transform: translateY(8px);
-
-    transition:
-        opacity 2s ease,
-        transform 2s ease;
-}
-
-.scene:not(#root).active
-.memory-interaction.is-ready
-.memory-buttons {
-
-    opacity: 1;
-    transform: translateY(0);
-
-    transition-delay: 1.5s;
-}
-
-
-/* 08. REDUCED MOTION */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .scene:not(#root) img,
-    .scene:not(#root) .words,
-    .scene:not(#root) .words h1,
-    .scene:not(#root) .words h2,
-    .scene:not(#root) .words p,
-    .scene:not(#root) .memory-interaction,
-    .scene:not(#root) .memory-question,
-    .scene:not(#root) .memory-buttons {
-
-        animation: none !important;
-        transition: none !important;
-        transition-delay: 0s !important;
-
-    }
-}
-
-@media (max-height: 650px) {
-
-    .memory-interaction {
-
-        margin-top: 10px;
-
-    }
-
-
-    .memory-question {
-
-        margin-bottom: 8px;
-
-    }
-
-
-    .memory-choice {
-
-        padding: 6px 10px;
-
-    }
-
-}
-
-
-/* =========================================
-   10. REDUCED MOTION
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .memory-interaction,
-
-    .memory-options,
-
-    .memory-choice,
-
-    .memory-reflection {
-
-        animation: none !important;
-
-        transition: none !important;
-
-    }
-
-}
-
-/* =========================================
-   PAGE 2 — FINAL CINEMATIC LAYOUT
-   SCENE 01 — SCENE 07
-========================================= */
-
-
-/* =========================================
-   01. TITLE AND DESCRIPTION
-========================================= */
-
-.scene:not(#root) .words {
-
-    position: absolute;
-
-    top: 8%;
-
-    bottom: auto;
-
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    width: 88vw;
-
-    max-width: 1150px;
-
-    text-align: center;
-
-    z-index: 6;
-
-    pointer-events: none;
-
-}
-
-
-/* Scene title */
-
-.scene:not(#root) .words h2,
-.scene:not(#root) .words h1 {
-
-    font-size: clamp(28px, 3.2vw, 46px);
-
-    font-weight: normal;
-
-    line-height: 1.2;
-
-    letter-spacing: 0.035em;
-
-    color: #F2E8DE;
-
-    margin-bottom: 14px;
-
-    text-shadow:
-
-        0 0 15px #690B1344,
-
-        0 2px 8px #100B0C;
-
-}
-
-
-/* Main description */
-
-.scene:not(#root) .words p {
-
-    max-width: 1000px;
-
-    margin: 0 auto;
-
-    font-size: clamp(16px, 1.5vw, 21px);
-
-    line-height: 1.6;
-
-    color: #F2E8DE;
-
-}
-
-
-/* Additional narrative */
 
 .scene:not(#root) .words .memory-narrative {
-
     max-width: 950px;
-
     margin: 8px auto 0;
-
+    color: #C8B5AC;
     font-size: clamp(14px, 1.25vw, 18px);
-
     line-height: 1.5;
-
-    color: #C8B5AC;
-
 }
-
-
-/* =========================================
-   02. CENTER PHOTO
-========================================= */
-
-.scene:not(#root) img {
-
-    position: absolute;
-
-    top: 43%;
-    left: 50%;
-
-    transform: translate(-50%, -50%);
-
-    /* Enlarge the original image */
-
-    width: 80vw;
-    max-width: 1500px;
-    max-height: 60vh;
-
-    object-fit: contain;
-
-}
-
-
-/* =========================================
-   03. QUESTION AND CHOICES POSITION
-========================================= */
-
-.scene:not(#root) .memory-interaction {
-
-    position: absolute;
-
-    top: 68%;
-
-    bottom: auto;
-
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    width: 90vw;
-
-    max-width: 1400px;
-
-    margin: 0;
-
-    text-align: center;
-
-    z-index: 10;
-
-}
-
-
-/* Question */
-
-.scene:not(#root) .memory-question {
-
-    font-size: clamp(18px, 1.9vw, 26px);
-
-    font-style: italic;
-
-    line-height: 1.4;
-
-    color: #F2E8DE;
-
-    margin-bottom: 22px;
-
-    text-shadow: 0 2px 10px #100B0C;
-
-}
-
-
-/* =========================================
-   04. CHOICE BUTTONS
-========================================= */
-
-.scene:not(#root) .memory-buttons {
-
-    display: flex;
-
-    flex-direction: row;
-
-    flex-wrap: wrap;
-
-    justify-content: center;
-
-    align-items: stretch;
-
-    gap: 14px;
-
-}
-
-
-/* Individual choice */
-
-.scene:not(#root) .memory-choice {
-
-    flex: 0 1 260px;
-
-    min-height: 64px;
-
-    padding: 14px 18px;
-
-    border: 1px solid var(--choice-border);
-
-    border-radius: 6px;
-
-    background: rgba(16, 11, 12, 0.88);
-
-    color: #F2E8DE;
-
-    font-size: clamp(15px, 1.25vw, 20px);
-
-    font-family: Georgia, serif;
-
-    line-height: 1.45;
-
-    text-align: center;
-
-    white-space: normal;
-
-    box-shadow: 0 0 12px #690B1315;
-
-}
-
-
-/* Red hover glow */
-
-.scene:not(#root) .memory-choice:not(:disabled):hover {
-
-    background: #690B1333;
-
-    border-color: var(--choice-hover);
-
-    box-shadow:
-
-        0 0 12px #E1060033,
-
-        inset 0 0 10px #E1060011;
-
-}
-
-
-/* =========================================
-   05. FIVE OPTIONS — THE ECHO
-========================================= */
-
-#couple .memory-choice {
-
-    flex-basis: 220px;
-
-}
-
-
-/* =========================================
-   06. REFLECTION TEXT
-========================================= */
-
-.scene:not(#root) .memory-reflection {
-
-    min-height: 110px;
-
-    max-width: 950px;
-
-    margin: 0 auto;
-
-    padding: 12px 24px;
-
-    font-size: clamp(20px, 2vw, 27px);
-
-    font-style: italic;
-
-    line-height: 1.6;
-
-    text-align: center;
-
-    color: var(--reflection-color);
-
-    text-shadow:
-
-        0 0 15px #690B1366,
-
-        0 2px 8px #100B0C;
-
-}
-
-
-/* =========================================
-   07. THE PATTERN — GOLDEN TRANSITION
-========================================= */
-
-#recognize .words h2,
-#recognize .words h1 {
-
-    color: #D9B583;
-
-}
-
-
-#recognize .memory-question {
-
-    color: #D9B583;
-
-}
-
-
-#recognize .memory-choice:not(:disabled):hover {
-
-    background: #D9B58315;
-
-    border-color: #D9B583;
-
-    box-shadow: 0 0 18px #D9B58333;
-
-}
-
-
-#recognize .memory-reflection {
-
-    color: #D9B583;
-
-}
-
-
-/* =========================================
-   08. SCROLL INSTRUCTION
-========================================= */
-
-footer {
-
-    font-size: 15px;
-
-    letter-spacing: 0.12em;
-
-    color: #A89790;
-
-}
-
-
-/* Keep scroll instruction subtle */
-
-footer p,
-footer small,
-footer span {
-
-    font-size: inherit;
-
-    color: inherit;
-
-}
-
-
-/* =========================================
-   09. TABLET AND SMALL LAPTOP
-========================================= */
-
-@media (max-width: 1100px) {
-
-    .scene:not(#root) .words {
-
-        top: 7%;
-
-    }
-
-
-    .scene:not(#root) img {
-
-        width: 70vw;
-
-        max-height: 42vh;
-
-    }
-
-
-    .scene:not(#root) .memory-interaction {
-
-        top: 66%;
-
-    }
-
-
-    .scene:not(#root) .memory-choice {
-
-        flex-basis: 21%;
-
-        padding: 10px 12px;
-
-        font-size: 15px;
-
-    }
-
-
-    #couple .memory-choice {
-
-        flex-basis: 17%;
-
-    }
-
-}
-
-
-/* =========================================
-   10. MOBILE RESPONSIVENESS
-========================================= */
-
-@media (max-width: 750px) {
-
-    .scene:not(#root) .words {
-
-        top: 5%;
-
-        width: 90vw;
-
-    }
-
-
-    .scene:not(#root) .words h2,
-    .scene:not(#root) .words h1 {
-
-        font-size: 30px;
-
-        margin-bottom: 8px;
-
-    }
-
-
-    .scene:not(#root) .words p {
-
-        font-size: 15px;
-
-        line-height: 1.5;
-
-    }
-
-
-    .scene:not(#root) .words .memory-narrative {
-
-        font-size: 13px;
-
-        line-height: 1.4;
-
-    }
-
-
-    .scene:not(#root) img {
-
-        top: 41%;
-
-        width: 88vw;
-
-        max-height: 34vh;
-
-    }
-
-
-    .scene:not(#root) .memory-interaction {
-
-        top: 60%;
-
-        width: 90vw;
-
-    }
-
-
-    .scene:not(#root) .memory-question {
-
-        font-size: 18px;
-
-        margin-bottom: 14px;
-
-    }
-
-
-    .scene:not(#root) .memory-buttons {
-
-        gap: 8px;
-
-    }
-
-
-    .scene:not(#root) .memory-choice,
-    #couple .memory-choice {
-
-        flex: 0 1 calc(50% - 4px);
-
-        min-height: 48px;
-
-        padding: 8px 10px;
-
-        font-size: 13px;
-
-    }
-
-
-    .scene:not(#root) .memory-reflection {
-
-        font-size: 19px;
-
-        line-height: 1.5;
-
-        padding: 10px;
-
-    }
-
-
-    footer {
-
-        font-size: 11px;
-
-        letter-spacing: 0.08em;
-
-    }
-
-}
-
-
-/* =========================================
-   11. SHORT SCREENS
-========================================= */
-
-@media (max-height: 650px) {
-
-    .scene:not(#root) .words {
-
-        top: 4%;
-
-    }
-
-
-    .scene:not(#root) .words h2,
-    .scene:not(#root) .words h1 {
-
-        font-size: 28px;
-
-        margin-bottom: 5px;
-
-    }
-
-
-    .scene:not(#root) .words p {
-
-        font-size: 14px;
-
-    }
-
-
-    .scene:not(#root) .words .memory-narrative {
-
-        font-size: 12px;
-
-    }
-
-
-    .scene:not(#root) img {
-
-        top: 42%;
-
-        max-height: 32vh;
-
-    }
-
-
-    .scene:not(#root) .memory-interaction {
-
-        top: 60%;
-
-    }
-
-
-    .scene:not(#root) .memory-question {
-
-        font-size: 17px;
-
-        margin-bottom: 8px;
-
-    }
-
-
-    .scene:not(#root) .memory-choice {
-
-        min-height: 40px;
-
-        padding: 6px 10px;
-
-        font-size: 13px;
-
-    }
-
-}
-
-/* =========================================
-   RESPONSIVE IMAGE — FIX VISIBLE EDGES
-========================================= */
-
-.scene:not(#root) > img {
-
-    width: auto;
-
-    height: auto;
-
-    max-width: 85vw;
-
-    max-height: 55vh;
-
-    object-fit: contain;
-
-    --soft-mask: radial-gradient(
-        ellipse 49% 49% at center,
-        black 30%,
-        black 45%,
-        rgba(0, 0, 0, 0.75) 60%,
-        rgba(0, 0, 0, 0.35) 80%,
-        transparent 100%
-    );
-
-    -webkit-mask-image: var(--soft-mask);
-
-    mask-image: var(--soft-mask);
-
-    mask-size: 100% 100%;
-
-    mask-repeat: no-repeat;
-
-}
-
-/* Mobile */
-
-@media (max-width: 750px) {
-
-    .scene:not(#root) > img {
-
-        max-width: 95vw;
-
-        max-height: 38vh;
-
-    }
-
-}
-
-/* Short screens */
-
-@media (max-height: 650px) {
-
-    .scene:not(#root) > img {
-
-        max-height: 32vh;
-
-    }
-
-}
-
-/* =========================================
-   SCENE 08 — BEFORE YOU
-   FINAL CINEMATIC LAYOUT
-========================================= */
-
-
-/* =========================================
-   01. MOTHER IMAGE
-========================================= */
-
-#root .mother-image {
-
-    position: absolute;
-
-    left: 34%;
-    top: 46%;
-
-    transform: translate(-50%, -50%);
-
-    width: auto;
-    height: auto;
-
-    max-width: 38vw;
-    max-height: 65vh;
-
-    object-fit: contain;
-
-
-    /* Separate gradient for the mother */
-
-    --mother-mask: radial-gradient(
-
-        ellipse 49% 49% at center,
-
-        black 45%,
-
-        rgba(0, 0, 0, 0.98) 60%,
-
-        rgba(0, 0, 0, 0.75) 75%,
-
-        rgba(0, 0, 0, 0.3) 90%,
-
-        transparent 100%
-
-    );
-
-    -webkit-mask-image: var(--mother-mask);
-    mask-image: var(--mother-mask);
-
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-
-    mask-size: 100% 100%;
-
-    opacity: 0;
-
-    filter: brightness(0.9);
-
-    transition:
-
-        opacity 1.5s ease,
-
-        filter 2s ease;
-
-    z-index: 1;
-
-}
-
-
-/* Reveal the mother */
-
-#root.active .mother-image {
-
-    opacity: 1;
-
-    filter:
-
-        brightness(1.1)
-
-        contrast(1.04)
-
-        saturate(1.1);
-
-}
-
-
-/* =========================================
-   02. SOFT LIGHT BEHIND THE MOTHER
-========================================= */
-
-#root::before {
-
-    content: "";
-
-    position: absolute;
-
-    left: 34%;
-    top: 46%;
-
-    width: 45vw;
-    height: 75vh;
-
-    transform: translate(-50%, -50%);
-
-    background: radial-gradient(
-
-        ellipse at center,
-
-        rgba(217, 181, 131, 0.18) 0%,
-
-        rgba(156, 87, 60, 0.18) 25%,
-
-        rgba(105, 11, 19, 0.18) 45%,
-
-        rgba(105, 11, 19, 0.07) 65%,
-
-        transparent 78%
-
-    );
-
-    filter: blur(30px);
-
-    opacity: 0;
-
-    transition: opacity 3s ease;
-
-    pointer-events: none;
-
-    z-index: 0;
-
-}
-
-
-#root.active::before {
-
-    opacity: 1;
-
-}
-
-
-/* =========================================
-   03. TITLE AND DESCRIPTION — TOP CENTER
-========================================= */
-
-#root .mother-words {
-
-    position: absolute;
-
-    top: 5%;
-    bottom: auto;
-
-    left: 50%;
-    right: auto;
-
-    transform: translateX(-50%);
-
-    width: 90vw;
-
-    max-width: 1100px;
-
-    text-align: center;
-
-    z-index: 6;
-
-}
-
-
-/* Title */
-
-#root .mother-words h2 {
-
-    margin: 0 0 12px;
-
-    color: #D9B583;
-
-    font-size: clamp(28px, 3.2vw, 46px);
-
-    font-weight: normal;
-
-    line-height: 1.2;
-
-    letter-spacing: 0.035em;
-
-    text-shadow:
-
-        0 0 15px #B8874644,
-
-        0 0 30px #690B1344;
-
-}
-
-
-/* Description */
-
-#root .mother-words p {
-
-    margin: 0 auto;
-
-    color: #F2E8DE;
-
-    font-size: clamp(16px, 1.5vw, 21px);
-
-    line-height: 1.6;
-
-}
-
-
-/* =========================================
-   04. SEQUENTIAL TEXT REVEAL
-========================================= */
-
-#root .mother-words {
-
-    opacity: 0;
-
-    transition: none;
-
-}
-
-
-#root.active .mother-words {
-
-    opacity: 1;
-
-}
-
-
-#root .mother-words h2 {
-
-    opacity: 0;
-
-    transform: translateY(8px);
-
-    transition:
-
-        opacity 1s ease,
-
-        transform 1s ease;
-
-}
-
-
-#root.active .mother-words h2 {
-
-    opacity: 1;
-
-    transform: translateY(0);
-
-    transition-delay: 1.5s;
-
-}
-
-
-#root .mother-words p {
-
-    opacity: 0;
-
-    transform: translateY(8px);
-
-    transition:
-
-        opacity 1.5s ease,
-
-        transform 1.5s ease;
-
-}
-
-
-#root.active .mother-words p {
-
-    opacity: 1;
-
-    transform: translateY(0);
-
-    transition-delay: 2.5s;
-
-}
-
-
-/* =========================================
-   05. FINAL REFLECTION — BOTTOM CENTER
-========================================= */
-
-#root .root-reflection {
-
-    position: absolute;
-
-    left: 50%;
-    bottom: 10%;
-
-    transform: translateX(-50%);
-
-    width: 90vw;
-
-    max-width: 1200px;
-
-    text-align: center;
-
-    z-index: 6;
-
-    pointer-events: none;
-
-}
-
-
-#root .root-reflection p {
-
-    margin: 0 0 10px;
-
-    color: #F2E8DE;
-
-    font-size: clamp(15px, 1.3vw, 20px);
-
-    line-height: 1.6;
-
-    text-shadow: 0 2px 10px #100B0C;
-
-    opacity: 0;
-
-    transition: opacity 1.5s ease;
-
-}
-
-
-/* First reflection */
-
-#root.active .root-reflection p:nth-child(1) {
-
-    opacity: 1;
-
-    transition-delay: 4s;
-
-}
-
-
-/* Second reflection */
-
-#root.active .root-reflection p:nth-child(2) {
-
-    opacity: 1;
-
-    transition-delay: 5.5s;
-
-}
-
-
-/* =========================================
-   06. THE FINAL QUESTION
-========================================= */
-
-#root .root-reflection .ending-question {
-
-    margin-top: 18px;
-
-    color: #D9B583;
-
-    font-size: clamp(20px, 2.1vw, 32px);
-
-    font-style: italic;
-
-    line-height: 1.4;
-
-    text-shadow:
-
-        0 0 15px #D9B58333,
-
-        0 0 30px #B8874622;
-
-    opacity: 0;
-
-}
-
-
-#root.active.choices-interactive
-.root-reflection .ending-question {
-
-    opacity: 1;
-
-    transition-delay: 0.5s;
-
-}
-
-
-/* =========================================
-   07. TWO ENDING IMAGES
-========================================= */
-
-#root .ending-choice {
-
-    left: 84%;
-
-    width: 32vw;
-
-    height: 28vh;
-
-}
-
-
-/* Upper choice */
-
-#root .cycle-choice {
-
-    top: 25%;
-
-}
-
-
-/* Lower choice */
-
-#root .breaking-choice {
-
-    top: 62%;
-
-}
-
-
-/* Choice labels */
-
-#root .ending-choice span {
-
-    font-size: clamp(16px, 1.5vw, 22px);
-
-    letter-spacing: 0.06em;
-
-}
-
-
-/* =========================================
-   08. LIGHT TRANSFORMATION
-========================================= */
-
-
-/* Red ending */
-
-#root.active.ending-red::before {
-
-    background: radial-gradient(
-
-        ellipse at center,
-
-        #E1060033,
-
-        #690B1344 40%,
-
-        transparent 75%
-
-    );
-
-}
-
-
-/* Golden ending */
-
-#root.active.ending-gold::before {
-
-    background: radial-gradient(
-
-        ellipse at center,
-
-        #D9B58355,
-
-        #B8874633 40%,
-
-        transparent 75%
-
-    );
-
-}
-
-
-/* =========================================
-   09. MOBILE RESPONSIVENESS
-========================================= */
-
-@media (max-width: 750px) {
-
-    #root .mother-words {
-
-        top: 4%;
-
-    }
-
-    #root .mother-words h2 {
-
-        font-size: 30px;
-
-    }
-
-    #root .mother-words p {
-
-        font-size: 15px;
-
-    }
-
-    #root .mother-image {
-
-        left: 30%;
-
-        top: 43%;
-
-        max-width: 48vw;
-
-        max-height: 48vh;
-
-    }
-
-    #root::before {
-
-        left: 30%;
-
-        width: 65vw;
-
-        height: 55vh;
-
-    }
-
-    #root .ending-choice {
-
-        left: 76%;
-
-        width: 40vw;
-
-        height: 22vh;
-
-    }
-
-    #root .cycle-choice {
-
-        top: 28%;
-
-    }
-
-    #root .breaking-choice {
-
-        top: 55%;
-
-    }
-
-    #root .ending-choice span {
-
-        font-size: 13px;
-
-    }
-
-    #root .root-reflection {
-
-        bottom: 8%;
-
-        width: 92vw;
-
-    }
-
-    #root .root-reflection p {
-
-        font-size: 13px;
-
-        margin-bottom: 8px;
-
-    }
-
-    #root .root-reflection .ending-question {
-
-        font-size: 20px;
-
-    }
-
-}
-
-
-/* =========================================
-   10. REDUCED MOTION
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    #root::before,
-    #root .mother-image,
-    #root .mother-words,
-    #root .mother-words h2,
-    #root .mother-words p,
-    #root .root-reflection p {
-
-        transition: none !important;
-
-        transition-delay: 0s !important;
-
-        animation: none !important;
-
-    }
-
-}
-#root .ending-strand {
-
-    stroke-width: 1.2px;
-
-    filter:
-
-        drop-shadow(0 0 3px #E1060077)
-
-        drop-shadow(0 0 8px #D9B58366);
-
-}
-/* =========================================
-   BEYOND THE PAST — IMAGE AND GRADIENT
-========================================= */
-
-#root .breaking-choice {
-
-    left: 84%;
-    top: 58%;
-
-    width: 30vw;
-    height: 34vh;
-
-}
-
-
-/* Enlarge the image and soften its edges */
-
-#root .breaking-choice img {
-
-    width: 100%;
-    height: auto;
-
-    max-width: 100%;
-    max-height: none;
-
-    object-fit: contain;
-
-    -webkit-mask-image: radial-gradient(
-        ellipse 49% 49% at center,
-        black 40%,
-        black 55%,
-        rgba(0, 0, 0, 0.85) 70%,
-        rgba(0, 0, 0, 0.35) 85%,
-        transparent 100%
-    );
-
-    mask-image: radial-gradient(
-        ellipse 49% 49% at center,
-        black 40%,
-        black 55%,
-        rgba(0, 0, 0, 0.85) 70%,
-        rgba(0, 0, 0, 0.35) 85%,
-        transparent 100%
-    );
-
-    filter: brightness(1.05);
-
-}
-
-
-
-/* Position the label closer to the image */
-
-#root .breaking-choice span {
-
-    margin-top: 10px;
-
-}
-
-.door-description {
-    font-size: clamp(18px, 1.2vw, 20px);
-    color: #C8B5AC;
-    line-height: 1.6;
-    margin: 8px 0;
-    font-weight: normal;
-    font-style: normal;
-}
-
-.door-thought {
-    margin-bottom: 15px;
-}
-
-#open-door {
-    margin-top: 15px;
-}
-/* =========================================
-   DOOR — MYSTERIOUS TEXT REVEAL
-========================================= */
-
-
-/* Hide all text at the beginning */
-
-.door-thought,
-.door-description,
-#open-door {
-
-    opacity: 0;
-
-    filter: blur(8px);
-
-    transform: translateY(10px);
-
-}
-
-
-/* 01. Every thread has a beginning. */
-
-.door-content .door-thought {
-
-    animation: mysterious-reveal
-        2s ease-out 0.5s forwards;
-
-}
-
-
-/* 02. Yours began with a pain... */
-
-.door-content .door-description:nth-of-type(2) {
-
-    animation: mysterious-reveal
-        2s ease-out 3s forwards;
-
-}
-
-
-/* 03. Follow the thread... */
-
-.door-content .door-description:nth-of-type(3) {
-
-    animation: mysterious-reveal
-        2s ease-out 5.5s forwards;
-
-}
-
-
-/* 04. Open the door — appears last */
-
-#open-door {
-
-    visibility: hidden;
-
-    animation: mysterious-reveal
-        1.5s ease-out 8s forwards;
-
-}
-
-
-/* =========================================
-   MYSTERIOUS REVEAL ANIMATION
-========================================= */
-
-@keyframes mysterious-reveal {
-
-    from {
-
-        opacity: 0;
-
-        visibility: visible;
-
-        filter: blur(8px);
-
-        transform: translateY(10px);
-
-    }
-
-    to {
-
-        opacity: 1;
-
-        visibility: visible;
-
-        filter: blur(0);
-
-        transform: translateY(0);
-
-    }
-
-}
-
-
-/* =========================================
-   BUTTON — SUBTLE RED GLOW
-========================================= */
-
-#open-door {
-
-    animation:
-
-        mysterious-reveal
-        1.5s ease-out 8s forwards,
-
-        door-button-glow
-        3s ease-in-out 9.5s infinite;
-
-}
-
-
-@keyframes door-button-glow {
-
-    0%, 100% {
-
-        box-shadow: 0 0 5px #690B1333;
-
-    }
-
-    50% {
-
-        box-shadow: 0 0 20px #E1060055;
-
-    }
-
-}
-
-
-/* =========================================
-   REDUCED MOTION
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .door-thought,
-    .door-description,
-    #open-door {
-
-        animation: none !important;
-
-        opacity: 1;
-
-        visibility: visible;
-
-        filter: none;
-
-        transform: none;
-
-    }
-
-}
-/* =========================================
-   TITLE COLOR — EMOTIONAL PROGRESSION
-========================================= */
-
-
-/* 01. DOOR OPENING TITLE */
-
-#door-scene .door-content .door-thought {
-
-    color: var(--red);
-
-    text-shadow:
-        0 0 10px #E1060044,
-        0 0 25px #690B1366;
-
-}
-
-
-/* 02. SCENE 01–06 — PRESSURE RED */
 
 #parents.scene .words h1,
 #violence.scene .words h2,
@@ -4081,36 +331,1217 @@ footer span {
 #network.scene .words h2,
 #fall.scene .words h2,
 #couple.scene .words h2 {
-
     color: var(--red);
-
-    text-shadow:
-        0 0 10px #E1060044,
-        0 0 25px #690B1366;
-
+    text-shadow: 0 0 10px #E1060044, 0 0 25px #690B1366;
 }
-
-
-/* 03. SCENE 07 — AWARENESS */
 
 #recognize.scene .words h2 {
-
     color: var(--gold);
-
-    text-shadow:
-        0 0 15px #D9B58333;
-
+    text-shadow: 0 0 15px #D9B58333;
 }
 
+/* =========================================
+   7. MEMORY INTERACTION
+========================================= */
 
-/* 04. SCENE 08 — UNDERSTANDING */
+.memory-interaction {
+    --choice-border: var(--crimson);
+    --choice-hover: var(--red);
+    --reflection-color: #E8B9AF;
+    position: absolute;
+    top: 68%;
+    left: 50%;
+    width: min(90vw, 1400px);
+    margin: 0;
+    display: grid;
+    align-items: center;
+    text-align: center;
+    transform: translateX(-50%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 10;
+    transition: opacity 1.5s ease, visibility 0s linear 1.5s;
+}
 
-#root.scene .mother-words h2 {
+.scene.active .memory-interaction.is-ready {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 1.5s ease, visibility 0s;
+}
 
+.memory-options,
+.memory-reflection {
+    grid-area: 1 / 1;
+}
+
+.memory-options {
+    opacity: 1;
+    transition: opacity 0.8s ease;
+}
+
+.memory-question {
+    margin: 0 auto 22px;
+    color: var(--ivory);
+    font-family: Georgia, serif;
+    font-size: clamp(18px, 1.9vw, 26px);
+    font-style: italic;
+    line-height: 1.4;
+    text-shadow: 0 2px 10px var(--black);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 3.5s ease, transform 3.5s ease;
+}
+
+.scene.active .memory-interaction.is-ready .memory-question {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.memory-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 14px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 4s ease, transform 4s ease;
+}
+
+.scene.active .memory-interaction.is-ready .memory-buttons {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 3.5s;
+}
+
+.memory-choice {
+    flex: 0 1 260px;
+    min-height: 64px;
+    padding: 14px 18px;
+    background: rgba(16, 11, 12, 0.88);
+    border: 1px solid var(--choice-border);
+    border-radius: 6px;
+    color: var(--ivory);
+    font-family: Georgia, serif;
+    font-size: clamp(15px, 1.25vw, 20px);
+    line-height: 1.45;
+    text-align: center;
+    white-space: normal;
+    pointer-events: none;
+    box-shadow: 0 0 12px #690B1315;
+}
+
+.scene.active
+.memory-interaction.is-ready:not(.is-reflecting)
+.memory-choice:not(:disabled) {
+    pointer-events: auto;
+}
+
+.memory-choice:not(:disabled):hover,
+.memory-choice:not(:disabled):focus-visible {
+    color: var(--ivory);
+    background: #690B1333;
+    border-color: var(--choice-hover);
+    box-shadow: 0 0 12px #E1060033, inset 0 0 10px #E1060011;
+}
+
+.memory-choice:focus-visible {
+    outline: 1px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.memory-reflection {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 110px;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    color: var(--reflection-color);
+    font-family: Georgia, serif;
+    font-size: clamp(20px, 2vw, 27px);
+    font-style: italic;
+    line-height: 1.6;
+    text-align: center;
+    text-shadow: 0 0 15px #690B1366, 0 2px 8px var(--black);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 1.5s ease, visibility 0s linear 1.5s;
+}
+
+.memory-interaction.is-reflecting .memory-options {
+    opacity: 0;
+}
+
+.memory-interaction.show-reflection .memory-reflection {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 1.5s ease, visibility 0s;
+}
+
+.memory-interaction.fade-reflection .memory-reflection {
+    opacity: 0;
+    transition: opacity 2s ease, visibility 0s linear 2s;
+}
+
+#recognize .memory-interaction {
+    --choice-border: #9C573C;
+    --choice-hover: var(--gold);
+    --reflection-color: var(--gold);
+}
+
+#recognize .memory-question,
+#recognize .memory-reflection {
     color: var(--gold);
+}
 
-    text-shadow:
-        0 0 15px #D9B58344,
-        0 0 30px #B8874633;
+#recognize .memory-choice:not(:disabled):hover,
+#recognize .memory-choice:not(:disabled):focus-visible {
+    background: #D9B58315;
+    border-color: var(--gold);
+    box-shadow: 0 0 18px #D9B58333;
+}
 
+#couple .memory-choice {
+    flex-basis: 220px;
+}
+
+/* =========================================
+   8. SCENE 08 — BEFORE YOU
+========================================= */
+
+#root .mother-image {
+    position: absolute;
+    left: 34%;
+    top: 46%;
+    width: auto;
+    max-width: 38vw;
+    max-height: 65vh;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+    -webkit-mask-image: radial-gradient(
+        ellipse 49% 49% at center,
+        #000 45%,
+        rgba(0, 0, 0, 0.98) 60%,
+        rgba(0, 0, 0, 0.75) 75%,
+        rgba(0, 0, 0, 0.3) 90%,
+        transparent 100%
+    );
+    mask-image: radial-gradient(
+        ellipse 49% 49% at center,
+        #000 45%,
+        rgba(0, 0, 0, 0.98) 60%,
+        rgba(0, 0, 0, 0.75) 75%,
+        rgba(0, 0, 0, 0.3) 90%,
+        transparent 100%
+    );
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    opacity: 0;
+    filter: brightness(0.9);
+    transition: opacity 1.5s ease, filter 2s ease;
+    z-index: 1;
+}
+
+#root.active .mother-image {
+    opacity: 1;
+    filter: brightness(1.1) contrast(1.04) saturate(1.1);
+}
+
+#root::before {
+    content: "";
+    position: absolute;
+    left: 34%;
+    top: 46%;
+    width: 45vw;
+    height: 75vh;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+        ellipse at center,
+        rgba(217, 181, 131, 0.18) 0%,
+        rgba(156, 87, 60, 0.18) 25%,
+        rgba(105, 11, 19, 0.18) 45%,
+        rgba(105, 11, 19, 0.07) 65%,
+        transparent 78%
+    );
+    filter: blur(30px);
+    opacity: 0;
+    transition: opacity 3s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#root.active::before {
+    opacity: 1;
+}
+
+#root .mother-words {
+    position: absolute;
+    top: 5%;
+    left: 50%;
+    width: min(90vw, 1100px);
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 6;
+    opacity: 0;
+}
+
+#root.active .mother-words {
+    opacity: 1;
+}
+
+#root .mother-words h2 {
+    margin: 0 0 12px;
+    color: var(--gold);
+    font-size: clamp(28px, 3.2vw, 46px);
+    font-weight: 400;
+    letter-spacing: 0.035em;
+    line-height: 1.2;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+#root.active .mother-words h2 {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 1.5s;
+}
+
+#root .mother-words p {
+    margin: 0 auto 10px;
+    color: var(--ivory);
+    font-size: clamp(16px, 1.5vw, 21px);
+    line-height: 1.6;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+#root.active .mother-words p {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 2.5s;
+}
+
+#root .root-reflection {
+    position: absolute;
+    left: 50%;
+    bottom: 10%;
+    width: min(90vw, 1200px);
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 6;
+    pointer-events: none;
+}
+
+#root .root-reflection p {
+    margin: 0 0 10px;
+    color: var(--ivory);
+    font-size: clamp(15px, 1.3vw, 20px);
+    line-height: 1.6;
+    text-shadow: 0 2px 10px var(--black);
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+#root.active .root-reflection p:nth-child(1) {
+    opacity: 1;
+    transition-delay: 4s;
+}
+
+#root.active .root-reflection p:nth-child(2) {
+    opacity: 1;
+    transition-delay: 5.5s;
+}
+
+#root .root-reflection .ending-question {
+    margin-top: 18px;
+    color: var(--gold);
+    font-size: clamp(20px, 2.1vw, 32px);
+    font-style: italic;
+    line-height: 1.4;
+    text-shadow: 0 0 15px #D9B58333, 0 0 30px #B8874622;
+    opacity: 0;
+}
+
+#root.active.choices-interactive .root-reflection .ending-question {
+    opacity: 1;
+    transition-delay: 0.5s;
+}
+
+#ending-threads {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    overflow: visible;
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    -webkit-clip-path: inset(0 100% 0 0);
+    transition: opacity 1s ease, clip-path 3s ease-in-out;
+}
+
+#root.branches-ready #ending-threads {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    -webkit-clip-path: inset(0 0 0 0);
+}
+
+.ending-strand {
+    fill: none;
+    stroke: url(#branch-gradient);
+    stroke-width: 1.2px;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 0 3px #E1060077) drop-shadow(0 0 8px #D9B58366);
+    transition: opacity 2s ease;
+}
+
+#ink stop,
+#branch-gradient stop {
+    transition: stop-color 3s ease;
+}
+
+.ending-choice {
+    position: absolute;
+    left: 84%;
+    width: 32vw;
+    height: 28vh;
+    min-height: 150px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 5;
+    transition: opacity 2s ease, transform 1.5s ease, filter 1.5s ease;
+}
+
+.cycle-choice { top: 25%; }
+.breaking-choice { top: 58%; }
+
+#root .ending-choice img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 85%;
+    max-height: none;
+    object-fit: contain;
+    filter: brightness(0.75);
+    -webkit-mask-image: radial-gradient(
+        ellipse 49% 49% at center,
+        #000 40%,
+        #000 55%,
+        rgba(0, 0, 0, 0.85) 70%,
+        rgba(0, 0, 0, 0.35) 85%,
+        transparent 100%
+    );
+    mask-image: radial-gradient(
+        ellipse 49% 49% at center,
+        #000 40%,
+        #000 55%,
+        rgba(0, 0, 0, 0.85) 70%,
+        rgba(0, 0, 0, 0.35) 85%,
+        transparent 100%
+    );
+    transition: filter 1.5s ease;
+}
+
+.ending-choice span {
+    display: block;
+    margin-top: 10px;
+    color: var(--ivory);
+    font-family: Georgia, serif;
+    font-size: clamp(16px, 1.5vw, 22px);
+    letter-spacing: 0.06em;
+    text-shadow: 0 0 10px #000;
+    opacity: 0;
+    transition: opacity 1.5s ease, color 1s ease;
+}
+
+#root.active.choices-ready .ending-choice {
+    opacity: 1;
+    visibility: visible;
+}
+
+#root.active.choices-interactive .ending-choice {
+    pointer-events: auto;
+}
+
+#root.active.choices-interactive .ending-choice span,
+#root.active.choices-interactive .ending-question {
+    opacity: 1;
+}
+
+#root .ending-choice:hover,
+#root .ending-choice:focus-visible {
+    transform: translate(-50%, -50%) scale(1.06);
+}
+
+#root .ending-choice:hover img,
+#root .ending-choice:focus-visible img {
+    filter: brightness(1.2);
+}
+
+.cycle-choice:hover span { color: var(--red); }
+.breaking-choice:hover span { color: var(--gold); }
+
+#root.ending-red #breaking-thread,
+#root.ending-red .breaking-choice {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#root.ending-red .cycle-choice img {
+    filter: brightness(1.1) saturate(1.4);
+}
+
+#root.ending-red .cycle-choice span {
+    color: var(--red);
+}
+
+#root.ending-gold #cycle-thread,
+#root.ending-gold .cycle-choice {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#root.ending-gold .breaking-choice img {
+    filter: brightness(1.35) saturate(1.1);
+}
+
+#root.ending-gold .breaking-choice span {
+    color: var(--gold);
+}
+
+#root.ending-red .ending-choice,
+#root.ending-gold .ending-choice {
+    pointer-events: none;
+}
+
+/* =========================================
+   9. ENDING OVERLAY
+========================================= */
+
+.ending-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    place-items: center;
+    padding:
+        calc(10vw + env(safe-area-inset-top))
+        calc(10vw + env(safe-area-inset-right))
+        calc(10vw + env(safe-area-inset-bottom))
+        calc(10vw + env(safe-area-inset-left));
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 3s ease;
+}
+
+.ending-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.ending-overlay.red {
+    background: var(--black);
+    color: var(--red);
+}
+
+.ending-overlay.gold {
+    background: #F2E8DE;
+    color: #80613A;
+}
+
+#ending-message {
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 3vw, 40px);
+    font-style: italic;
+    line-height: 1.8;
+    letter-spacing: 0.05em;
+}
+
+/* =========================================
+   10. DARK HALLWAY AND DOOR
+========================================= */
+
+#door-scene {
+    position: fixed;
+    inset: 0;
+    height: 100vh;
+    height: 100dvh;
+    background: #050404;
+    overflow: hidden;
+    z-index: 100;
+    transition: opacity 1.5s ease;
+}
+
+#hallway {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse at 50% 55%,
+        #351012 0%,
+        #180B0C 30%,
+        #080506 55%,
+        #030303 85%
+    );
+    overflow: hidden;
+}
+
+.left-wall,
+.right-wall,
+.hallway-floor {
+    position: absolute;
+    inset: 0;
+}
+
+.left-wall {
+    background: linear-gradient(90deg, #020202 10%, #0B0808 65%, #2A1113 100%);
+    clip-path: polygon(0 0, 39% 18%, 39% 100%, 0 100%);
+    -webkit-clip-path: polygon(0 0, 39% 18%, 39% 100%, 0 100%);
+}
+
+.right-wall {
+    background: linear-gradient(90deg, #381416, #12090A 45%, #020202 95%);
+    clip-path: polygon(61% 18%, 100% 0, 100% 100%, 61% 100%);
+    -webkit-clip-path: polygon(61% 18%, 100% 0, 100% 100%, 61% 100%);
+}
+
+.hallway-floor {
+    background: linear-gradient(to bottom, #351012, #050404);
+    clip-path: polygon(39% 93%, 61% 93%, 100% 100%, 0 100%);
+    -webkit-clip-path: polygon(39% 93%, 61% 93%, 100% 100%, 0 100%);
+}
+
+#camera {
+    position: absolute;
+    inset: 0;
+    transform: scale(1);
+    transform-origin: 50% 58%;
+    -webkit-transform-origin: 50% 58%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transition: transform var(--door-duration) ease;
+}
+
+.doorway {
+    position: absolute;
+    top: 18%;
+    left: 50%;
+    width: clamp(130px, 23vw, 380px);
+    height: 82%;
+    transform: translateX(-50%);
+    border: 6px solid #321719;
+    background: var(--crimson);
+    perspective: 1000px;
+    -webkit-perspective: 1000px;
+    overflow: hidden;
+    box-shadow:
+        0 0 8px var(--red),
+        0 0 35px rgba(225, 6, 0, 0.35),
+        0 0 80px rgba(105, 11, 19, 0.4);
+}
+
+.room {
+    position: absolute;
+    inset: 0;
+    background: url("photos/parents.webp") center / auto 50% no-repeat var(--black);
+    opacity: 0;
+    transition: opacity 3s ease;
+}
+
+.room-light {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, var(--crimson), var(--red) 65%, #FF4940);
+    opacity: 1;
+    transition: opacity 5s ease;
+    pointer-events: none;
+}
+
+#door {
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 0.15) 3px, transparent 6px),
+        linear-gradient(100deg, #080505, #170C0D 85%, #301516);
+    border: 3px solid #211011;
+    transform-origin: left center;
+    -webkit-transform-origin: left center;
+    transform: rotateY(var(--door-angle));
+    -webkit-transform: rotateY(var(--door-angle));
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    box-shadow: 8px 0 25px rgba(0, 0, 0, 0.9), inset 0 0 50px #000;
+    transition: transform var(--door-duration) ease;
+}
+
+.door-panel {
+    position: absolute;
+    left: 12%;
+    width: 76%;
+    border: 2px solid #281416;
+    box-shadow: inset 0 0 20px #000, 0 0 5px #000;
+}
+
+.panel-top { top: 6%; height: 38%; }
+.panel-bottom { bottom: 6%; height: 38%; }
+
+.door-handle {
+    position: absolute;
+    top: 53%;
+    right: 5%;
+    width: 14px;
+    height: 7px;
+    border-radius: 3px;
+    background: #59403A;
+    box-shadow: 2px 3px 5px #000;
+}
+
+.hallway-shadow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse at 50% 55%,
+        transparent 18%,
+        rgba(0, 0, 0, 0.35) 50%,
+        rgba(0, 0, 0, 0.97) 100%
+    );
+    pointer-events: none;
+}
+
+.door-content {
+    position: absolute;
+    bottom: max(12%, calc(env(safe-area-inset-bottom) + 24px));
+    left: 50%;
+    width: min(90%, 900px);
+    transform: translateX(-50%);
+    text-align: center;
+    transition: opacity 1.5s ease;
+}
+
+.door-thought,
+.door-description,
+#open-door {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(10px);
+}
+
+.door-thought {
+    margin: 0 0 15px;
+    color: var(--red);
+    font-size: clamp(20px, 3vw, 32px);
+    font-style: italic;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #E1060044, 0 0 25px #690B1366;
+    animation: mysterious-reveal 2s ease-out 0.5s forwards;
+}
+
+.door-description {
+    margin: 8px 0;
+    color: #C8B5AC;
+    font-size: clamp(18px, 1.2vw, 20px);
+    line-height: 1.6;
+}
+
+.door-content .door-description:nth-of-type(2) {
+    animation: mysterious-reveal 2s ease-out 3s forwards;
+}
+
+.door-content .door-description:nth-of-type(3) {
+    animation: mysterious-reveal 2s ease-out 5.5s forwards;
+}
+
+#open-door {
+    margin-top: 15px;
+    padding: 14px 30px;
+    background: rgba(16, 11, 12, 0.75);
+    color: var(--ivory);
+    border: 1px solid var(--crimson);
+    letter-spacing: 3px;
+    visibility: hidden;
+    animation:
+        mysterious-reveal 1.5s ease-out 8s forwards,
+        door-button-glow 3s ease-in-out 9.5s infinite;
+}
+
+#open-door:hover {
+    background: var(--crimson);
+    border-color: var(--red);
+    box-shadow: 0 0 20px var(--crimson);
+}
+
+@keyframes mysterious-reveal {
+    from {
+        opacity: 0;
+        visibility: visible;
+        filter: blur(8px);
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        visibility: visible;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
+@keyframes door-button-glow {
+    0%, 100% { box-shadow: 0 0 5px #690B1333; }
+    50% { box-shadow: 0 0 20px #E1060055; }
+}
+
+#door-scene.open #camera {
+    transform: scale(var(--camera-zoom));
+    -webkit-transform: scale(var(--camera-zoom));
+}
+
+#door-scene.open #door {
+    transform: rotateY(-110deg);
+    -webkit-transform: rotateY(-110deg);
+}
+
+#door-scene.open .room { opacity: 1; }
+#door-scene.open .room-light { opacity: 0; }
+#door-scene.open .door-content {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#door-scene.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* =========================================
+   11. RESPONSIVE — TABLETS AND LAPTOPS
+========================================= */
+
+@media (max-width: 1100px) {
+    :root {
+        --image-size: 70vw;
+    }
+
+    .scene:not(#root) > img {
+        max-width: 78vw;
+        max-height: 44vh;
+        max-height: 44dvh;
+    }
+
+    .memory-interaction {
+        top: 66%;
+    }
+
+    .memory-choice {
+        flex-basis: 21%;
+        min-height: 56px;
+        padding: 10px 12px;
+        font-size: 15px;
+    }
+
+    #couple .memory-choice {
+        flex-basis: 17%;
+    }
+}
+
+/* =========================================
+   12. RESPONSIVE — MOBILE
+========================================= */
+
+@media (max-width: 750px) {
+    :root {
+        --image-size: 88vw;
+    }
+
+    .scene:not(#root) > img {
+        top: 41%;
+        max-width: 92vw;
+        max-height: 34vh;
+        max-height: 34dvh;
+    }
+
+    .scene:not(#root) .words {
+        top: 5%;
+        width: 90vw;
+    }
+
+    .scene:not(#root) .words h1,
+    .scene:not(#root) .words h2 {
+        font-size: clamp(22px, 7vw, 30px);
+        margin-bottom: 8px;
+    }
+
+    .scene:not(#root) .words p {
+        font-size: clamp(13px, 3.7vw, 15px);
+        line-height: 1.45;
+        margin-bottom: 6px;
+    }
+
+    .scene:not(#root) .words .memory-narrative {
+        font-size: clamp(11px, 3.2vw, 13px);
+        line-height: 1.35;
+    }
+
+    .memory-interaction {
+        top: 60%;
+        width: 92vw;
+    }
+
+    .memory-question {
+        margin-bottom: 10px;
+        font-size: clamp(14px, 4.2vw, 18px);
+    }
+
+    .memory-buttons {
+        gap: 7px;
+    }
+
+    .memory-choice,
+    #couple .memory-choice {
+        flex: 0 1 calc(50% - 4px);
+        min-height: 48px;
+        padding: 8px 10px;
+        font-size: clamp(12px, 3.4vw, 13px);
+    }
+
+    .memory-reflection {
+        min-height: 90px;
+        font-size: clamp(16px, 4.5vw, 19px);
+        line-height: 1.5;
+        padding: 10px;
+    }
+
+    #recognize .memory-buttons {
+        flex-wrap: nowrap;
+    }
+
+    #recognize .memory-choice {
+        flex: 1 1 21%;
+        min-width: 0;
+        padding-inline: 6px;
+    }
+
+    #root .mother-image {
+        left: 30%;
+        top: 43%;
+        max-width: 48vw;
+        max-height: 42vh;
+        max-height: 42dvh;
+    }
+
+    #root::before {
+        left: 30%;
+        width: 65vw;
+        height: 55vh;
+        height: 55dvh;
+    }
+
+    #root .mother-words {
+        top: 4%;
+    }
+
+    #root .mother-words h2 {
+        font-size: clamp(24px, 8vw, 30px);
+    }
+
+    #root .mother-words p {
+        max-width: 86vw;
+        font-size: clamp(12px, 3.6vw, 15px);
+    }
+
+    #root .root-reflection {
+        bottom: max(8%, calc(env(safe-area-inset-bottom) + 7px));
+        width: 92vw;
+    }
+
+    #root .root-reflection p {
+        margin-bottom: 7px;
+        font-size: clamp(11px, 3.2vw, 13px);
+        line-height: 1.45;
+    }
+
+    #root .root-reflection .ending-question {
+        font-size: clamp(17px, 5vw, 20px);
+    }
+
+    #root .ending-choice {
+        left: 76%;
+        width: 40vw;
+        height: 21vh;
+        min-height: 110px;
+    }
+
+    #root .cycle-choice { top: 28%; }
+    #root .breaking-choice { top: 55%; }
+
+    #root .ending-choice span {
+        font-size: clamp(11px, 3.2vw, 13px);
+        line-height: 1.2;
+    }
+
+    .doorway {
+        width: clamp(120px, 32vw, 220px);
+        height: 70%;
+        top: 18%;
+        border-width: 4px;
+    }
+
+    .door-content {
+        bottom: max(12%, calc(env(safe-area-inset-bottom) + 24px));
+    }
+
+    .door-thought {
+        font-size: clamp(17px, 6vw, 22px);
+    }
+
+    .door-description {
+        font-size: clamp(14px, 4vw, 17px);
+    }
+}
+
+/* Small phones */
+@media (max-width: 375px) {
+    .scene:not(#root) .words {
+        top: 4%;
+    }
+
+    .scene:not(#root) .words h1,
+    .scene:not(#root) .words h2 {
+        font-size: 22px;
+        margin-bottom: 5px;
+    }
+
+    .scene:not(#root) .words p {
+        font-size: 12px;
+        line-height: 1.35;
+    }
+
+    .scene:not(#root) .words .memory-narrative {
+        font-size: 11px;
+    }
+
+    .scene:not(#root) > img {
+        top: 39%;
+        max-height: 31vh;
+        max-height: 31dvh;
+    }
+
+    .memory-interaction {
+        top: 58%;
+        width: 94vw;
+    }
+
+    .memory-question {
+        font-size: 14px;
+        margin-bottom: 7px;
+    }
+
+    .memory-choice,
+    #couple .memory-choice {
+        min-height: 44px;
+        padding: 7px 8px;
+        font-size: 12px;
+    }
+
+    #root .mother-image {
+        max-width: 42vw;
+        max-height: 38vh;
+        max-height: 38dvh;
+    }
+}
+
+/* Short mobile viewports and mobile landscape */
+@media (max-height: 650px) {
+    .scene:not(#root) .words {
+        top: 4%;
+    }
+
+    .scene:not(#root) .words h1,
+    .scene:not(#root) .words h2 {
+        font-size: 24px;
+        margin-bottom: 5px;
+    }
+
+    .scene:not(#root) .words p {
+        font-size: 13px;
+        line-height: 1.35;
+    }
+
+    .scene:not(#root) .words .memory-narrative {
+        font-size: 11px;
+        line-height: 1.3;
+    }
+
+    .scene:not(#root) > img {
+        top: 40%;
+        max-height: 31vh;
+        max-height: 31dvh;
+    }
+
+    .memory-interaction {
+        top: 58%;
+    }
+
+    .memory-question {
+        margin-bottom: 7px;
+        font-size: 14px;
+    }
+
+    .memory-choice {
+        min-height: 42px;
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+
+    #root .mother-words {
+        top: 3%;
+    }
+
+    #root .mother-words h2 {
+        font-size: 24px;
+    }
+
+    #root .mother-image {
+        max-height: 38vh;
+        max-height: 38dvh;
+    }
+
+    #root .root-reflection {
+        bottom: 5%;
+    }
+
+    #root .root-reflection p {
+        margin-bottom: 4px;
+        font-size: 11px;
+    }
+
+    #root .ending-choice {
+        height: 18vh;
+        min-height: 90px;
+    }
+
+    .doorway {
+        width: clamp(110px, 22vw, 220px);
+        height: 68%;
+        top: 16%;
+    }
+
+    .door-content {
+        bottom: 8%;
+    }
+
+    .door-thought {
+        margin-bottom: 8px;
+        font-size: 18px;
+    }
+
+    .door-description {
+        margin: 4px 0;
+        font-size: 14px;
+    }
+
+    #open-door {
+        margin-top: 8px;
+        padding: 9px 20px;
+    }
+}
+
+/* =========================================
+   13. LARGE AND ULTRAWIDE SCREENS
+========================================= */
+
+@media (min-width: 1800px) {
+    .scene:not(#root) > img {
+        max-width: 1100px;
+    }
+
+    .memory-interaction {
+        max-width: 1500px;
+    }
+
+    #root .mother-image {
+        max-width: 680px;
+    }
+}
+
+/* =========================================
+   14. TOUCH DEVICES
+========================================= */
+
+@media (hover: none), (pointer: coarse) {
+    .memory-choice {
+        min-height: 48px;
+    }
+
+    .ending-choice {
+        min-height: 100px;
+    }
+
+    .strand,
+    .ending-strand {
+        filter: none;
+    }
+
+    #root::before {
+        filter: blur(18px);
+    }
+}
+
+/* =========================================
+   15. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        transition-delay: 0s !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .scene:not(#root) .words,
+    .scene:not(#root) .words h1,
+    .scene:not(#root) .words h2,
+    .scene:not(#root) .words p,
+    .memory-interaction,
+    .memory-question,
+    .memory-buttons,
+    .memory-reflection,
+    #root .mother-words,
+    #root .mother-words h2,
+    #root .mother-words p,
+    #root .root-reflection p,
+    #root .root-reflection .ending-question,
+    .ending-choice,
+    .ending-choice span,
+    .door-thought,
+    .door-description,
+    #open-door {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        filter: none;
+    }
+
+    .memory-interaction {
+        visibility: visible;
+    }
 }
