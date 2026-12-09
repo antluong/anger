@@ -32,11 +32,6 @@ const reduced = window.matchMedia(
 // 02. MAIN SETTINGS
 // =========================================
 
-
-// =========================================
-// 02. MAIN SETTINGS
-// =========================================
-
 // Door animation
 
 const DOOR_DURATION = 3000;
@@ -86,11 +81,9 @@ let animationId = null;
 
 let previousFrame = null;
 
+let viewportWidth = window.innerWidth;
 
 
-// =========================================
-// 03. ORGANIC RED THREAD SHAPES
-// =========================================
 
 // =========================================
 // 03. ORGANIC RED THREAD SHAPES
@@ -388,92 +381,6 @@ function easeInOut(value) {
 
 
 // =========================================
-// 05. CREATE THREAD GRADIENTS
-// =========================================
-
-// Each path has its own coordinate system.
-//
-// Therefore, each path needs its own color
-// instead of sharing one global gradient.
-
-function createGoldGradient() {
-
-    const defs = svg.querySelector("defs");
-
-    const oldGradient =
-        document.querySelector("#finalGradient");
-
-    if (oldGradient) {
-
-        oldGradient.remove();
-
-    }
-
-
-    const gradient = document.createElementNS(
-        NS,
-        "linearGradient"
-    );
-
-    gradient.setAttribute(
-        "id",
-        "finalGradient"
-    );
-
-    gradient.setAttribute(
-        "gradientUnits",
-        "userSpaceOnUse"
-    );
-
-    gradient.setAttribute("x1", "0");
-    gradient.setAttribute("y1", "0");
-
-    gradient.setAttribute("x2", "1100");
-    gradient.setAttribute("y2", "0");
-
-
-    const colors = [
-
-        ["0%", "#E10600"],
-
-        ["28%", "#E10600"],
-
-        ["45%", "#690B13"],
-
-        ["65%", "#9C573C"],
-
-        ["82%", "#B88746"],
-
-        ["100%", "#D9B583"]
-
-    ];
-
-
-    colors.forEach(([offset, color]) => {
-
-        const stop = document.createElementNS(
-            NS,
-            "stop"
-        );
-
-        stop.setAttribute("offset", offset);
-
-        stop.setAttribute(
-            "stop-color",
-            color
-        );
-
-        gradient.appendChild(stop);
-
-    });
-
-
-    defs.appendChild(gradient);
-
-}
-
-
-// =========================================
 // 06. FIND THE IMAGE REVEAL POINT
 // =========================================
 
@@ -484,7 +391,7 @@ function createGoldGradient() {
 
 function findRevealPoint(path, length) {
 
-    const steps = 1000;
+    const steps = 250;
 
     // Shorter reveal distance for the final memory.
 
@@ -570,12 +477,14 @@ function createThread() {
         // Sample the curves at small intervals.
         // This keeps the original shape visually smooth.
 
+        const samplingDivisor =
+            window.matchMedia("(pointer: coarse)").matches
+                ? 8
+                : 4;
+
         const steps = Math.max(
-
             1,
-
-            Math.ceil(length / 4)
-
+            Math.ceil(length / samplingDivisor)
         );
 
 
@@ -718,9 +627,12 @@ function drawAllThreads(position) {
 
     // Avoid unnecessary drawing.
 
-    if (progress === lastDrawPosition) return;
+    const meaningfulProgress =
+        Math.round(progress * 2000) / 2000;
 
-    lastDrawPosition = progress;
+    if (meaningfulProgress === lastDrawPosition) return;
+
+    lastDrawPosition = meaningfulProgress;
 
 
     // Start with an invisible thread.
@@ -846,186 +758,6 @@ function drawAllThreads(position) {
     continuousThread.setAttribute("d", d);
 
 }
-
-
-// function createThread() {
-
-//     rope.innerHTML = "";
-
-//     paths = [];
-
-
-//     createGoldGradient();
-
-
-//     shapes.forEach((shape, index) => {
-
-//         const path = document.createElementNS(
-//             NS,
-//             "path"
-//         );
-
-
-//         path.setAttribute("d", shape);
-
-
-//         // Position each path horizontally.
-
-//         path.setAttribute(
-
-//             "transform",
-
-//             `translate(${index * SCENE_WIDTH}, 0)`
-
-//         );
-
-
-//         path.setAttribute(
-//             "class",
-//             "strand"
-//         );
-
-
-//         // First six memories remain red.
-
-//         if (index < shapes.length - 1) {
-
-//             path.style.stroke = "#E10600";
-
-//         } else {
-
-//             // Final memory transforms into gold.
-
-//             path.style.stroke =
-//                 "url(#finalGradient)";
-
-//         }
-
-
-//         rope.appendChild(path);
-
-
-//         const length =
-//             path.getTotalLength();
-
-
-
-//         // Normalize the path length for animation.
-
-//         path.setAttribute("pathLength", "1000");
-
-//         path.style.strokeDasharray = "1000 1000";
-
-//         path.style.strokeDashoffset = "1000";
-//         // Hide the entire thread initially.
-
-
-
-//         path.style.visibility = "hidden";
-
-
-//         const revealPoint = findRevealPoint(
-//             path,
-//             length
-//         );
-
-
-//         paths.push({
-
-//             element: path,
-
-//             length: length,
-
-//             revealPoint: revealPoint
-
-//         });
-
-//     });
-
-// }
-
-
-// // =========================================
-// // 08. DRAW THE THREAD
-// // =========================================
-
-
-// function drawThread(index, amount) {
-
-//     const path = paths[index];
-
-//     if (!path) return;
-
-//     const progress = clamp(
-//         amount,
-//         0,
-//         1
-//     );
-
-//     // Hide the thread until drawing begins.
-
-//     if (progress <= 0) {
-
-//         path.element.style.visibility = "hidden";
-
-//         path.element.style.strokeDasharray =
-//             "1000 1000";
-
-//         path.element.style.strokeDashoffset =
-//             "1000";
-
-//         return;
-
-//     }
-
-//     path.element.style.visibility = "visible";
-
-
-//     // When the thread reaches the right edge,
-//     // display the entire continuous path.
-
-//     if (progress >= 1) {
-
-//         path.element.style.strokeDasharray =
-//             "none";
-
-//         path.element.style.strokeDashoffset =
-//             "0";
-
-//         return;
-
-//     }
-
-
-//     // Draw only from the beginning of the thread.
-
-//     path.element.style.strokeDasharray =
-//         "1000 1000";
-
-//     path.element.style.strokeDashoffset =
-//         1000 * (1 - progress);
-
-// }
-
-
-
-// // Draw all seven connected paths.
-
-// function drawAllThreads(position) {
-
-//     paths.forEach((path, index) => {
-
-//         drawThread(
-
-//             index,
-
-//             position - index
-
-//         );
-
-//     });
-
-// }
 
 
 // =========================================
@@ -1370,29 +1102,24 @@ function startAnimationLoop() {
 
             // Stop tiny movements.
 
-            if (
-
-                Math.abs(
-                    targetThread - currentThread
-                ) < 0.001
-
-            ) {
-
+            if (Math.abs(targetThread - currentThread) < 0.001) {
                 currentThread = targetThread;
-
             }
 
         }
 
 
         drawAllThreads(currentThread);
-
-
         updateMemory();
 
-
-        animationId =
-            requestAnimationFrame(animate);
+        if (Math.abs(targetThread - currentThread) > 0.0005) {
+            animationId = requestAnimationFrame(animate);
+        } else {
+            currentThread = targetThread;
+            drawAllThreads(currentThread);
+            previousFrame = null;
+            animationId = null;
+        }
 
     }
 
@@ -1410,8 +1137,10 @@ function startAnimationLoop() {
 journey.addEventListener(
 
     "scroll",
-
-    updateScroll,
+    () => {
+        updateScroll();
+        if (introFinished) startAnimationLoop();
+    },
 
     { passive: true }
 
@@ -1588,13 +1317,15 @@ window.addEventListener("resize", () => {
 
     if (!introFinished) return;
 
+    const nextViewportWidth = window.innerWidth;
 
-    journey.scrollLeft =
-
-        currentScene * journey.clientWidth;
-
-
-    updateScroll();
+    if (nextViewportWidth !== viewportWidth) {
+        viewportWidth = nextViewportWidth;
+        journey.scrollLeft =
+            currentScene * journey.clientWidth;
+        updateScroll();
+        startAnimationLoop();
+    }
 
 });
 
@@ -1652,302 +1383,208 @@ const argumentAudio =
 const heartbeatAudio =
     document.getElementById("heartbeat-audio");
 
-
-// =========================================
-// AUDIO SETTINGS
-// =========================================
-
 const MUSIC_VOLUME = 0.08;
-
-
 const AMBIENT_VOLUME = 0.05;
-
 const DOOR_VOLUME = 0.4;
-
 const ARGUMENT_VOLUME = 0.35;
-
 const HEARTBEAT_VOLUME = 0.25;
-
 const AUDIO_FADE_DURATION = 1500;
-
-
-// Initial audio volume
-
-backgroundMusic.volume = MUSIC_VOLUME;
-
-ambientAudio.volume = AMBIENT_VOLUME;
-
-doorAudio.volume = DOOR_VOLUME;
-
-argumentAudio.volume = 0;
-
-heartbeatAudio.volume = 0;
-
-
-// Audio states
 
 const soundEnabled = true;
 
 let doorOpened = false;
-
 let doorFinished = false;
+let audioContext = null;
+let audioRoutingReady = false;
+let audioInitializationFailed = false;
+const audioGains = new Map();
+const audioSources = new Map();
+const audioPlaybackErrors = new Set();
 
-let audioFadeFrame = null;
+// One source and gain route per HTML audio element.
+function initializeAudioRouting() {
+    if (audioRoutingReady) return true;
+    if (audioInitializationFailed) return false;
 
+    const AudioContextClass =
+        window.AudioContext ||
+        window.webkitAudioContext;
 
-// =========================================
-// SAFE AUDIO PLAYBACK
-// =========================================
-
-function safePlay(audio) {
-
-    if (!soundEnabled) return;
-
-    audio.play().catch(error => {
-
-        console.log(
-            "Audio unavailable:",
-            audio.id,
-            error
-        );
-
-    });
-
-}
-
-// =========================================
-// BACKGROUND MUSIC — SMOOTH FADE IN
-// =========================================
-
-
-
-
-// Stop all audio
-
-function stopAllAudio() {
-
-    if (audioFadeFrame !== null) {
-
-        cancelAnimationFrame(audioFadeFrame);
-
-        audioFadeFrame = null;
-
+    if (!AudioContextClass) {
+        audioInitializationFailed = true;
+        return false;
     }
 
-    backgroundMusic.pause();
-
-    ambientAudio.pause();
-
-    doorAudio.pause();
-
-    argumentAudio.pause();
-
-    heartbeatAudio.pause();
-
-}
-
-// =========================================
-// SMOOTH AUDIO TRANSITION
-// =========================================
-
-// Change argument and heartbeat volume
-// gradually instead of stopping suddenly.
-
-function fadeAudioMix(argumentTarget, heartbeatTarget) {
-
-    if (audioFadeFrame !== null) {
-
-        cancelAnimationFrame(audioFadeFrame);
-
-    }
-
-    if (!soundEnabled) {
-
-        audioFadeFrame = null;
-
-        return;
-
-    }
-
-    const argumentStart =
-        argumentAudio.volume;
-
-    const heartbeatStart =
-        heartbeatAudio.volume;
-
-    const startTime = performance.now();
-
-
-    function animateAudio(timestamp) {
-
-        const progress = clamp(
-
-            (timestamp - startTime) /
-            AUDIO_FADE_DURATION,
-
-            0,
-
-            1
-
-        );
-
-
-        argumentAudio.volume =
-
-            argumentStart +
-
-            (argumentTarget - argumentStart)
-
-            * progress;
-
-
-        heartbeatAudio.volume =
-
-            heartbeatStart +
-
-            (heartbeatTarget - heartbeatStart)
-
-            * progress;
-
-
-        if (progress < 1) {
-
-            audioFadeFrame =
-                requestAnimationFrame(animateAudio);
-
-        } else {
-
-            audioFadeFrame = null;
-
+    try {
+        if (!audioContext) {
+            audioContext = new AudioContextClass();
         }
 
+        const tracks = [
+            [backgroundMusic, "background"],
+            [ambientAudio, "ambient"],
+            [doorAudio, "door"],
+            [argumentAudio, "argument"],
+            [heartbeatAudio, "heartbeat"]
+        ];
+
+        tracks.forEach(([audio, name]) => {
+            if (!audio || audioSources.has(audio)) return;
+
+            const source =
+                audioContext.createMediaElementSource(audio);
+            const gain =
+                audioContext.createGain();
+
+            source.connect(gain);
+            gain.connect(audioContext.destination);
+
+            audioSources.set(audio, source);
+            audioGains.set(audio, gain);
+            gain.gain.value = 0;
+            audio.volume = 1;
+        });
+
+        audioRoutingReady = true;
+
+        if (audioContext.state === "suspended") {
+            audioContext.resume().catch(() => {});
+        }
+
+        return true;
+    } catch (error) {
+        audioInitializationFailed = true;
+        console.warn("Web Audio initialization unavailable.", error);
+        return false;
     }
-
-    audioFadeFrame =
-        requestAnimationFrame(animateAudio);
-
 }
 
+function getGain(audio) {
+    return audioRoutingReady
+        ? audioGains.get(audio)
+        : null;
+}
 
-// =========================================
-// AUDIO DURING EACH MEMORY
-// =========================================
+function logPlaybackError(audio, error) {
+    if (error && error.name === "AbortError") return;
 
-function updateJourneyAudio(index) {
+    if (!audioPlaybackErrors.has(audio.id)) {
+        audioPlaybackErrors.add(audio.id);
+        console.warn("Audio playback unavailable:", audio.id, error);
+    }
+}
 
+function safePlay(audio) {
+    if (!soundEnabled || !audio) return;
+
+    if (audio.paused) {
+        audio.play().catch(error => {
+            logPlaybackError(audio, error);
+        });
+    }
+}
+
+function rampGain(audio, target, duration = AUDIO_FADE_DURATION) {
+    if (!audio) return;
+
+    const gain = getGain(audio);
+
+    if (gain && audioContext) {
+        const now = audioContext.currentTime;
+        gain.gain.cancelScheduledValues(now);
+        gain.gain.setValueAtTime(
+            Math.max(0, gain.gain.value),
+            now
+        );
+        gain.gain.linearRampToValueAtTime(
+            Math.max(0, Math.min(1, target)),
+            now + (reduced.matches ? 0 : duration / 1000)
+        );
+
+        if (audio === argumentAudio || audio === heartbeatAudio) {
+            audio.muted = target <= 0.001;
+        }
+    } else {
+        audio.volume = target;
+        if (audio === argumentAudio || audio === heartbeatAudio) {
+            audio.muted = target <= 0.001;
+        }
+    }
+}
+
+function stopAllAudio() {
+    [backgroundMusic, ambientAudio, doorAudio, argumentAudio, heartbeatAudio]
+        .forEach(audio => {
+            if (!audio) return;
+            rampGain(audio, 0, 0);
+            audio.muted =
+                audio === argumentAudio ||
+                audio === heartbeatAudio;
+            audio.pause();
+        });
+}
+
+function fadeAudioMix(argumentTarget, heartbeatTarget) {
     if (!soundEnabled || !doorFinished) return;
 
+    rampGain(argumentAudio, argumentTarget);
+    rampGain(heartbeatAudio, heartbeatTarget);
 
-    let argumentTarget = 0;
-
-    let heartbeatTarget = 0;
-
-
-    switch (index) {
-
-        // Parents arguing
-
-        case 0:
-
-            argumentTarget = ARGUMENT_VOLUME;
-
-            heartbeatTarget = HEARTBEAT_VOLUME;
-
-            break;
-
-
-        // Childhood violence
-
-        case 1:
-
-            heartbeatTarget = 0.25;
-
-            break;
-
-
-        // School bullying
-
-        case 2:
-
-            heartbeatTarget = 0.2;
-
-            break;
-
-
-        // Social pressure
-
-        case 3:
-
-            heartbeatTarget = 0.18;
-
-            break;
-
-
-        // Losing yourself
-
-        case 4:
-
-            heartbeatTarget = 0.2;
-
-            break;
-
-
-        // Repeating the cycle
-        // The parents' argument returns as an echo.
-
-        case 5:
-
-            argumentTarget = 0.20;
-
-            heartbeatTarget = 0.30;
-
-            break;
-
-
-       // Recognizing the pattern
-
-case 6:
-
-    argumentTarget = 0;
-
-    heartbeatTarget = 0.12;
-
-    break;
-
-
-// Root of pain — Before you
-
-case 7:
-
-    argumentTarget = 0;
-
-    heartbeatTarget = 0.04;
-
-    break;
-
-        // Between memories
-
-        default:
-
-            argumentTarget = 0;
-
-            heartbeatTarget = 0;
-
+    if (argumentTarget > 0.001) {
+        argumentAudio.muted = false;
+        safePlay(argumentAudio);
+    } else {
+        argumentAudio.muted = true;
     }
 
-
-    fadeAudioMix(
-        argumentTarget,
-        heartbeatTarget
-    );
-
+    if (heartbeatTarget > 0.001) {
+        heartbeatAudio.muted = false;
+        safePlay(heartbeatAudio);
+    } else {
+        heartbeatAudio.muted = true;
+    }
 }
 
+function updateJourneyAudio(index) {
+    if (!soundEnabled || !doorFinished) return;
 
-// =========================================
-// SOUND ON / OFF
-// =========================================
+    let argumentTarget = 0;
+    let heartbeatTarget = 0;
 
+    switch (index) {
+        case 0:
+            argumentTarget = ARGUMENT_VOLUME;
+            heartbeatTarget = HEARTBEAT_VOLUME;
+            break;
+        case 1:
+            heartbeatTarget = 0.25;
+            break;
+        case 2:
+            heartbeatTarget = 0.20;
+            break;
+        case 3:
+            heartbeatTarget = 0.18;
+            break;
+        case 4:
+            heartbeatTarget = 0.20;
+            break;
+        case 5:
+            argumentTarget = 0.20;
+            heartbeatTarget = 0.30;
+            break;
+        case 6:
+            heartbeatTarget = 0.12;
+            break;
+        case 7:
+            heartbeatTarget = 0.04;
+            break;
+        default:
+            argumentTarget = 0;
+            heartbeatTarget = 0;
+    }
+
+    fadeAudioMix(argumentTarget, heartbeatTarget);
+}
 
 
 
@@ -1966,32 +1603,24 @@ function openMemoryDoor() {
 
     openDoorButton.disabled = true;
 
-
-    // Start audio through the viewer's click.
-    // This helps avoid browser autoplay blocking.
+    // Initialize Web Audio synchronously inside the trusted click.
+    initializeAudioRouting();
 
     if (soundEnabled) {
+        rampGain(backgroundMusic, MUSIC_VOLUME);
+        rampGain(ambientAudio, AMBIENT_VOLUME);
+        rampGain(doorAudio, DOOR_VOLUME);
+        rampGain(argumentAudio, 0, 0);
+        rampGain(heartbeatAudio, 0, 0);
 
+        argumentAudio.muted = true;
+        heartbeatAudio.muted = true;
+
+        safePlay(backgroundMusic);
         safePlay(ambientAudio);
 
-
-        // Play the door opening sound once.
-
         doorAudio.currentTime = 0;
-
         safePlay(doorAudio);
-
-
-        // Prepare the other audio tracks silently.
-
-        argumentAudio.volume = 0;
-
-        heartbeatAudio.volume = 0;
-
-        safePlay(argumentAudio);
-
-        safePlay(heartbeatAudio);
-
     }
 
 
@@ -2076,9 +1705,49 @@ window.addEventListener(
 
     "pagehide",
 
-    stopAllAudio
+    () => {
+        stopAllAudio();
+
+        if (animationId !== null) {
+            cancelAnimationFrame(animationId);
+            animationId = null;
+            previousFrame = null;
+        }
+    }
 
 );
+
+window.addEventListener("pageshow", event => {
+    if (!event.persisted) return;
+
+    if (doorFinished) {
+        rampGain(backgroundMusic, MUSIC_VOLUME);
+        rampGain(ambientAudio, AMBIENT_VOLUME);
+        safePlay(backgroundMusic);
+        safePlay(ambientAudio);
+        updateJourneyAudio(currentScene);
+    }
+
+    startAnimationLoop();
+});
+
+document.addEventListener("visibilitychange", () => {
+    if (!audioContext) return;
+
+    if (document.hidden) {
+        if (audioContext.state === "running") {
+            audioContext.suspend().catch(() => {});
+        }
+        if (animationId !== null) {
+            cancelAnimationFrame(animationId);
+            animationId = null;
+            previousFrame = null;
+        }
+    } else if (audioContext.state === "suspended") {
+        audioContext.resume().catch(() => {});
+        startAnimationLoop();
+    }
+});
 
 
 // =========================================
@@ -2105,6 +1774,12 @@ createThread();
 // AUTOPLAY BACKGROUND MUSIC
 // =========================================
 
+backgroundMusic.volume = MUSIC_VOLUME;
+ambientAudio.volume = AMBIENT_VOLUME;
+doorAudio.volume = DOOR_VOLUME;
+argumentAudio.volume = 0;
+heartbeatAudio.volume = 0;
+
 safePlay(backgroundMusic);
 
 
@@ -2112,11 +1787,9 @@ safePlay(backgroundMusic);
 
 document.addEventListener("click", () => {
 
-    if (backgroundMusic.paused) {
-
-        safePlay(backgroundMusic);
-
-    }
+    initializeAudioRouting();
+    rampGain(backgroundMusic, MUSIC_VOLUME);
+    safePlay(backgroundMusic);
 
 }, { once: true });
 
@@ -2148,8 +1821,6 @@ const endingMessage =
 // Ending settings.
 
 // Final memory animation settings.
-
-const BRANCH_DURATION = 4500;
 
 const CHOICE_REVEAL_DELAY = 2000;
 
@@ -2292,59 +1963,16 @@ function transformThread(color) {
 // =========================================
 
 function fadeEndingAudio(duration = 2000) {
+    [backgroundMusic, ambientAudio, doorAudio, argumentAudio, heartbeatAudio]
+        .forEach(audio => rampGain(audio, 0, duration));
 
-    if (audioFadeFrame !== null) {
+    argumentAudio.muted = true;
+    heartbeatAudio.muted = true;
 
-        cancelAnimationFrame(audioFadeFrame);
-
-        audioFadeFrame = null;
-
-    }
-
-    const tracks = [
-        backgroundMusic,
-        ambientAudio,
-        doorAudio,
-        argumentAudio,
-        heartbeatAudio
-    ];
-
-    const startVolumes =
-        tracks.map(audio => audio.volume);
-
-    const startTime = performance.now();
-
-
-    function animateFade(timestamp) {
-
-        const progress = clamp(
-            (timestamp - startTime) / duration,
-            0,
-            1
-        );
-
-
-        tracks.forEach((audio, index) => {
-
-            audio.volume =
-                startVolumes[index] * (1 - progress);
-
-        });
-
-
-        if (progress < 1) {
-
-            requestAnimationFrame(animateFade);
-
-        } else {
-
-            tracks.forEach(audio => audio.pause());
-
-        }
-
-    }
-
-    requestAnimationFrame(animateFade);
+    setTimeout(() => {
+        [backgroundMusic, ambientAudio, doorAudio, argumentAudio, heartbeatAudio]
+            .forEach(audio => audio.pause());
+    }, reduced.matches ? 0 : duration);
 
 }
 
@@ -3545,13 +3173,8 @@ breakingChoice.addEventListener("click", () => {
         window.addEventListener(
             "pagehide",
             () => {
-
                 clearTimers();
-
-                observer.disconnect();
-
-            },
-            { once: true }
+            }
         );
 
     }

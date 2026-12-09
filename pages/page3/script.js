@@ -19,7 +19,7 @@ const finalSentence =
 
 // 02. AUDIO SETTINGS
 
-const MUSIC_VOLUME = 0.08;
+const MUSIC_VOLUME = 0.15;
 
 const MUSIC_FADE_DURATION = 4000;
 
