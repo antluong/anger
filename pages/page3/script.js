@@ -248,7 +248,7 @@ function startFinalAudio() {
 // Wait for the final sentence to finish
 
 finalSentence.addEventListener(
-    "animationend",
+    "animationstart",
     event => {
 
         if (
