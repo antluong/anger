@@ -41,7 +41,14 @@ body {
 }
 
 body {
-    min-height: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding:
+        env(safe-area-inset-top)
+        env(safe-area-inset-right)
+        env(safe-area-inset-bottom)
+        env(safe-area-inset-left);
+        
 }
 
 [hidden] {
@@ -77,18 +84,16 @@ a:focus-visible,
 ========================================= */
 
 #journey {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    height: 100dvh;
+    position: absolute;
+    inset: 0;
     overflow-x: auto;
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
     touch-action: pan-x;
+    height: 100vh;
+    height: 100dvh;
 }
 
 #journey::-webkit-scrollbar {
@@ -99,7 +104,7 @@ a:focus-visible,
     position: relative;
     width: 800vw;
     height: 100%;
-    min-height: 0;
+    min-height: 0vh;
     background: var(--black);
     isolation: isolate;
 }
@@ -109,7 +114,7 @@ a:focus-visible,
     top: 0;
     width: 100vw;
     height: 100%;
-    min-height: 0;
+    min-height: 0vh;
     pointer-events: none;
     overflow: hidden;
 }
@@ -154,8 +159,7 @@ footer small {
 }
 
 body.door-active footer,
-body.ending-active footer,
-body.final-scene-active footer {
+body.ending-active footer {
     visibility: hidden;
 }
 
@@ -201,7 +205,8 @@ body.final-scene-active footer {
     width: auto;
     height: auto;
     max-width: 85vw;
-    max-height: 50%;
+    max-height: 50vh;
+    max-height: 50dvh;
     object-fit: contain;
     opacity: 0;
     filter: brightness(0.85);
@@ -513,10 +518,10 @@ body.final-scene-active footer {
 #root .mother-image {
     position: absolute;
     left: 34%;
-    top: 51.5%;
+    top: 46%;
     width: auto;
     max-width: 38vw;
-    max-height: 65%;
+    max-height: 65vh;
     object-fit: contain;
     transform: translate(-50%, -50%);
     -webkit-mask-image: radial-gradient(
@@ -554,9 +559,9 @@ body.final-scene-active footer {
     content: "";
     position: absolute;
     left: 34%;
-    top: 51.5%;
+    top: 46%;
     width: 45vw;
-    height: 75%;
+    height: 75vh;
     transform: translate(-50%, -50%);
     background: radial-gradient(
         ellipse at center,
@@ -709,9 +714,10 @@ body.final-scene-active footer {
 
 .ending-choice {
     position: absolute;
+    left: 84%;
     width: 32vw;
-    height: 28%;
-    min-height: 0;
+    height: 28vh;
+    min-height: 150px;
     padding: 0;
     border: none;
     background: transparent;
@@ -724,8 +730,8 @@ body.final-scene-active footer {
     transition: opacity 2s ease, transform 1.5s ease, filter 1.5s ease;
 }
 
-.cycle-choice { top: 22.5%; left: 77.2727%; }
-.breaking-choice { top: 58.125%; left: 84%; }
+.cycle-choice { top: 25%; }
+.breaking-choice { top: 58%; }
 
 #root .ending-choice img {
     position: relative;
@@ -1135,7 +1141,8 @@ body.final-scene-active footer {
 
     .scene:not(#root) > img {
         max-width: 78vw;
-        max-height: 44%;
+        max-height: 44vh;
+        max-height: 44dvh;
     }
 
     .memory-interaction {
@@ -1166,11 +1173,12 @@ body.final-scene-active footer {
     .scene:not(#root) > img {
         top: 41%;
         max-width: 92vw;
-        max-height: 34%;
+        max-height: 34vh;
+        max-height: 34dvh;
     }
 
     .scene:not(#root) .words {
-        top: max(5%, calc(env(safe-area-inset-top) + 8px));
+        top: 5%;
         width: 90vw;
     }
 
@@ -1220,27 +1228,33 @@ body.final-scene-active footer {
         padding: 10px;
     }
 
+    #recognize .memory-buttons {
+        flex-wrap: nowrap;
+    }
+
     #recognize .memory-choice {
-        flex: 1 1 calc(33.333% - 5px);
+        flex: 1 1 21%;
         min-width: 0;
         padding-inline: 6px;
     }
 
     #root .mother-image {
-        left: 34%;
-        top: 51.5%;
+        left: 30%;
+        top: 43%;
         max-width: 48vw;
-        max-height: 42%;
+        max-height: 42vh;
+        max-height: 42dvh;
     }
 
     #root::before {
-        left: 34%;
+        left: 30%;
         width: 65vw;
-        height: 55%;
+        height: 55vh;
+        height: 55dvh;
     }
 
     #root .mother-words {
-        top: max(4%, calc(env(safe-area-inset-top) + 8px));
+        top: 4%;
     }
 
     #root .mother-words h2 {
@@ -1268,29 +1282,18 @@ body.final-scene-active footer {
     }
 
     #root .ending-choice {
-        width: min(32vw, 180px);
-        height: clamp(74px, 12%, 118px);
-        min-height: 0;
+        left: 76%;
+        width: 40vw;
+        height: 21vh;
+        min-height: 110px;
     }
 
-    #root .cycle-choice {
-        left: 77.2727%;
-        top: var(--cycle-choice-y, 22.5%);
-    }
-
-    #root .breaking-choice {
-        left: 84%;
-        top: var(--breaking-choice-y, 58.125%);
-    }
+    #root .cycle-choice { top: 28%; }
+    #root .breaking-choice { top: 55%; }
 
     #root .ending-choice span {
-        margin-top: 3px;
         font-size: clamp(11px, 3.2vw, 13px);
         line-height: 1.2;
-    }
-
-    #root .ending-choice img {
-        height: 75%;
     }
 
     .doorway {
@@ -1314,9 +1317,9 @@ body.final-scene-active footer {
 }
 
 /* Small phones */
-@media (max-width: 380px) {
+@media (max-width: 375px) {
     .scene:not(#root) .words {
-        top: max(4%, calc(env(safe-area-inset-top) + 8px));
+        top: 4%;
     }
 
     .scene:not(#root) .words h1,
@@ -1336,11 +1339,12 @@ body.final-scene-active footer {
 
     .scene:not(#root) > img {
         top: 39%;
-        max-height: 27%;
+        max-height: 31vh;
+        max-height: 31dvh;
     }
 
     .memory-interaction {
-        top: 55%;
+        top: 58%;
         width: 94vw;
     }
 
@@ -1358,42 +1362,15 @@ body.final-scene-active footer {
 
     #root .mother-image {
         max-width: 42vw;
-        max-height: 38%;
-    }
-}
-
-@media (max-aspect-ratio: 11 / 8) {
-    #root .ending-choice {
-        width: min(32vw, 180px);
-        height: clamp(74px, 12%, 118px);
-        min-height: 0;
-    }
-
-    #root .ending-choice img {
-        height: 75%;
-    }
-
-    #root .ending-choice span {
-        margin-top: 3px;
-        font-size: clamp(11px, 3.2vw, 16px);
-        line-height: 1.2;
-    }
-
-    #root .cycle-choice {
-        left: 77.2727%;
-        top: var(--cycle-choice-y, 22.5%);
-    }
-
-    #root .breaking-choice {
-        left: 84%;
-        top: var(--breaking-choice-y, 58.125%);
+        max-height: 38vh;
+        max-height: 38dvh;
     }
 }
 
 /* Short mobile viewports and mobile landscape */
 @media (max-height: 650px) {
     .scene:not(#root) .words {
-        top: max(4%, calc(env(safe-area-inset-top) + 8px));
+        top: 4%;
     }
 
     .scene:not(#root) .words h1,
@@ -1414,11 +1391,12 @@ body.final-scene-active footer {
 
     .scene:not(#root) > img {
         top: 40%;
-        max-height: 27%;
+        max-height: 31vh;
+        max-height: 31dvh;
     }
 
     .memory-interaction {
-        top: 54%;
+        top: 58%;
     }
 
     .memory-question {
@@ -1433,7 +1411,7 @@ body.final-scene-active footer {
     }
 
     #root .mother-words {
-        top: max(3%, calc(env(safe-area-inset-top) + 8px));
+        top: 3%;
     }
 
     #root .mother-words h2 {
@@ -1441,11 +1419,12 @@ body.final-scene-active footer {
     }
 
     #root .mother-image {
-        max-height: 38%;
+        max-height: 38vh;
+        max-height: 38dvh;
     }
 
     #root .root-reflection {
-        bottom: max(5%, calc(env(safe-area-inset-bottom) + 7px));
+        bottom: 5%;
     }
 
     #root .root-reflection p {
@@ -1454,8 +1433,8 @@ body.final-scene-active footer {
     }
 
     #root .ending-choice {
-        height: clamp(74px, 12%, 118px);
-        min-height: 0;
+        height: 18vh;
+        min-height: 90px;
     }
 
     .doorway {
@@ -1484,22 +1463,6 @@ body.final-scene-active footer {
     }
 }
 
-@media (orientation: landscape) and (max-height: 650px) {
-    #root .ending-choice {
-        height: clamp(74px, 21%, 100px);
-    }
-
-    #root .ending-choice img {
-        height: 72%;
-    }
-
-    #root .ending-choice span {
-        margin-top: 3px;
-        font-size: clamp(11px, 3.2vw, 14px);
-        line-height: 1.2;
-    }
-}
-
 /* =========================================
    13. LARGE AND ULTRAWIDE SCREENS
 ========================================= */
@@ -1525,6 +1488,10 @@ body.final-scene-active footer {
 @media (hover: none), (pointer: coarse) {
     .memory-choice {
         min-height: 48px;
+    }
+
+    .ending-choice {
+        min-height: 100px;
     }
 
     .strand,

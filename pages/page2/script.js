@@ -2306,7 +2306,7 @@ breakingChoice.addEventListener("click", () => {
 
     const SETTINGS = {
 
-        revealDelay: 3500,
+        revealDelay: 7500,
 
         optionsFade: 800,
 
