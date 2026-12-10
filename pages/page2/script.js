@@ -21,12 +21,17 @@ const scenes = [
 
 const svg = document.querySelector("#threads");
 
+const endingThreadsSvg =
+    document.querySelector("#ending-threads");
+
+const endingSceneElement =
+    document.querySelector("#root");
+
 const NS = "http://www.w3.org/2000/svg";
 
 const reduced = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
 );
-
 
 // =========================================
 // 02. MAIN SETTINGS
@@ -82,6 +87,44 @@ let animationId = null;
 let previousFrame = null;
 
 let viewportWidth = window.innerWidth;
+let viewportHeight = journey.clientHeight;
+
+function updateThreadCoordinateMapping() {
+    const width = journey.clientWidth || window.innerWidth;
+    const height = journey.clientHeight || window.innerHeight;
+    if (!width || !height) return;
+
+    const portraitAspect = width / height < SCENE_WIDTH / 800;
+
+    if (portraitAspect) {
+        const viewHeight = height * SCENE_WIDTH / width;
+        const viewTop = 400 - viewHeight / 2;
+        const scale = width / SCENE_WIDTH;
+
+        svg.setAttribute(
+            "viewBox",
+            `0 ${viewTop} 8800 ${viewHeight}`
+        );
+        endingThreadsSvg.setAttribute(
+            "viewBox",
+            `0 ${viewTop} 1100 ${viewHeight}`
+        );
+
+        endingSceneElement.style.setProperty(
+            "--cycle-choice-y",
+            `${height / 2 + (180 - 400) * scale}px`
+        );
+        endingSceneElement.style.setProperty(
+            "--breaking-choice-y",
+            `${height / 2 + (465 - 400) * scale}px`
+        );
+    } else {
+        svg.setAttribute("viewBox", "0 0 8800 800");
+        endingThreadsSvg.setAttribute("viewBox", "0 0 1100 800");
+        endingSceneElement.style.removeProperty("--cycle-choice-y");
+        endingSceneElement.style.removeProperty("--breaking-choice-y");
+    }
+}
 
 
 
@@ -448,7 +491,7 @@ function createThread() {
     lastDrawPosition = -1;
 
 
-    // Measure the seven original shapes.
+    // Measure the eight scene shapes.
 
     shapes.forEach((shape, index) => {
 
@@ -769,6 +812,10 @@ function showScene(index) {
     if (active === index) return;
 
     active = index;
+    document.body.classList.toggle(
+        "final-scene-active",
+        index === scenes.length - 1
+    );
 
     scenes.forEach((scene, i) => {
 
@@ -1117,6 +1164,7 @@ function startAnimationLoop() {
         } else {
             currentThread = targetThread;
             drawAllThreads(currentThread);
+            updateMemory();
             previousFrame = null;
             animationId = null;
         }
@@ -1313,21 +1361,47 @@ journey.addEventListener("keydown", event => {
 // 19. RESPONSIVE RESIZE
 // =========================================
 
-window.addEventListener("resize", () => {
+let viewportResizeFrame = null;
 
-    if (!introFinished) return;
+function handleViewportResize() {
+    if (viewportResizeFrame !== null) return;
 
-    const nextViewportWidth = window.innerWidth;
+    viewportResizeFrame = requestAnimationFrame(() => {
+        viewportResizeFrame = null;
 
-    if (nextViewportWidth !== viewportWidth) {
+        const nextViewportWidth =
+            journey.clientWidth || window.innerWidth;
+        const nextViewportHeight =
+            journey.clientHeight || window.innerHeight;
+
+        if (
+            nextViewportWidth === viewportWidth &&
+            nextViewportHeight === viewportHeight
+        ) return;
+
         viewportWidth = nextViewportWidth;
-        journey.scrollLeft =
-            currentScene * journey.clientWidth;
+        viewportHeight = nextViewportHeight;
+        updateThreadCoordinateMapping();
+
+        if (!introFinished) return;
+
+        journey.scrollLeft = Math.min(
+            currentScene * journey.clientWidth,
+            journey.scrollWidth - journey.clientWidth
+        );
         updateScroll();
         startAnimationLoop();
-    }
+    });
+}
 
-});
+window.addEventListener("resize", handleViewportResize);
+
+if (window.visualViewport) {
+    window.visualViewport.addEventListener(
+        "resize",
+        handleViewportResize
+    );
+}
 
 
 reduced.addEventListener("change", () => {
@@ -1397,6 +1471,7 @@ let doorFinished = false;
 let audioContext = null;
 let audioRoutingReady = false;
 let audioInitializationFailed = false;
+let audioResumeWarningLogged = false;
 const audioGains = new Map();
 const audioSources = new Map();
 const audioPlaybackErrors = new Set();
@@ -1431,25 +1506,39 @@ function initializeAudioRouting() {
         tracks.forEach(([audio, name]) => {
             if (!audio || audioSources.has(audio)) return;
 
-            const source =
-                audioContext.createMediaElementSource(audio);
             const gain =
                 audioContext.createGain();
-
-            source.connect(gain);
-            gain.connect(audioContext.destination);
+            const source =
+                audioContext.createMediaElementSource(audio);
 
             audioSources.set(audio, source);
-            audioGains.set(audio, gain);
             gain.gain.value = 0;
             audio.volume = 1;
+
+            try {
+                source.connect(gain);
+                gain.connect(audioContext.destination);
+                audioGains.set(audio, gain);
+            } catch (error) {
+                try {
+                    source.disconnect();
+                    gain.disconnect();
+                    source.connect(audioContext.destination);
+                } catch (fallbackError) {
+                    console.warn(
+                        "Direct audio routing fallback unavailable.",
+                        fallbackError
+                    );
+                }
+
+                throw error;
+            }
+
         });
 
         audioRoutingReady = true;
 
-        if (audioContext.state === "suspended") {
-            audioContext.resume().catch(() => {});
-        }
+        resumeAudioContext();
 
         return true;
     } catch (error) {
@@ -1460,9 +1549,25 @@ function initializeAudioRouting() {
 }
 
 function getGain(audio) {
-    return audioRoutingReady
-        ? audioGains.get(audio)
-        : null;
+    return audioGains.get(audio) || null;
+}
+
+function resumeAudioContext() {
+    if (!audioContext || audioContext.state === "running") return;
+
+    try {
+        audioContext.resume().catch(error => {
+            if (!audioResumeWarningLogged) {
+                audioResumeWarningLogged = true;
+                console.warn("AudioContext could not resume.", error);
+            }
+        });
+    } catch (error) {
+        if (!audioResumeWarningLogged) {
+            audioResumeWarningLogged = true;
+            console.warn("AudioContext could not resume.", error);
+        }
+    }
 }
 
 function logPlaybackError(audio, error) {
@@ -1475,12 +1580,17 @@ function logPlaybackError(audio, error) {
 }
 
 function safePlay(audio) {
-    if (!soundEnabled || !audio) return;
+    if (!soundEnabled || !audio || !audio.paused) {
+        return Promise.resolve();
+    }
 
-    if (audio.paused) {
-        audio.play().catch(error => {
+    try {
+        return Promise.resolve(audio.play()).catch(error => {
             logPlaybackError(audio, error);
         });
+    } catch (error) {
+        logPlaybackError(audio, error);
+        return Promise.resolve();
     }
 }
 
@@ -1512,6 +1622,23 @@ function rampGain(audio, target, duration = AUDIO_FADE_DURATION) {
     }
 }
 
+function authorizeSilentTrack(audio) {
+    rampGain(audio, 0, 0);
+
+    if (getGain(audio)) {
+        audio.muted = false;
+        safePlay(audio);
+        return;
+    }
+
+    audio.volume = 0;
+    audio.muted = true;
+    safePlay(audio).then(() => {
+        audio.pause();
+        audio.currentTime = 0;
+    });
+}
+
 function stopAllAudio() {
     [backgroundMusic, ambientAudio, doorAudio, argumentAudio, heartbeatAudio]
         .forEach(audio => {
@@ -1527,6 +1654,7 @@ function stopAllAudio() {
 function fadeAudioMix(argumentTarget, heartbeatTarget) {
     if (!soundEnabled || !doorFinished) return;
 
+    resumeAudioContext();
     rampGain(argumentAudio, argumentTarget);
     rampGain(heartbeatAudio, heartbeatTarget);
 
@@ -1605,16 +1733,14 @@ function openMemoryDoor() {
 
     // Initialize Web Audio synchronously inside the trusted click.
     initializeAudioRouting();
+    resumeAudioContext();
 
     if (soundEnabled) {
         rampGain(backgroundMusic, MUSIC_VOLUME);
         rampGain(ambientAudio, AMBIENT_VOLUME);
         rampGain(doorAudio, DOOR_VOLUME);
-        rampGain(argumentAudio, 0, 0);
-        rampGain(heartbeatAudio, 0, 0);
-
-        argumentAudio.muted = true;
-        heartbeatAudio.muted = true;
+        authorizeSilentTrack(argumentAudio);
+        authorizeSilentTrack(heartbeatAudio);
 
         safePlay(backgroundMusic);
         safePlay(ambientAudio);
@@ -1696,6 +1822,12 @@ memoryDoor.addEventListener(
 
 );
 
+document.addEventListener(
+    "pointerdown",
+    resumeAudioContext,
+    { passive: true }
+);
+
 
 // =========================================
 // STOP AUDIO WHEN LEAVING PAGE 2
@@ -1720,6 +1852,8 @@ window.addEventListener(
 window.addEventListener("pageshow", event => {
     if (!event.persisted) return;
 
+    resumeAudioContext();
+
     if (doorFinished) {
         rampGain(backgroundMusic, MUSIC_VOLUME);
         rampGain(ambientAudio, AMBIENT_VOLUME);
@@ -1743,9 +1877,9 @@ document.addEventListener("visibilitychange", () => {
             animationId = null;
             previousFrame = null;
         }
-    } else if (audioContext.state === "suspended") {
-        audioContext.resume().catch(() => {});
-        startAnimationLoop();
+    } else {
+        resumeAudioContext();
+        if (introFinished) startAnimationLoop();
     }
 });
 
@@ -1770,6 +1904,7 @@ journey.inert = true;
 // Prepare the red thread.
 
 createThread();
+updateThreadCoordinateMapping();
 // =========================================
 // AUTOPLAY BACKGROUND MUSIC
 // =========================================
